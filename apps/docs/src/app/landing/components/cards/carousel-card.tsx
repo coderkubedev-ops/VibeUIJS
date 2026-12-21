@@ -24,7 +24,7 @@ export function CarouselDemoCard() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <Carousel className="w-full max-w-[200px] mx-auto">
+        <Carousel aria-label="Media gallery" className="w-full max-w-[200px] mx-auto">
           <CarouselContent>
             {Array.from({ length: 5 }).map((_, index) => (
               <CarouselItem key={index}>

@@ -21,7 +21,7 @@ export function AnalyticsCard() {
           <CardTitle className="text-base font-semibold">Analytics</CardTitle>
           <CardDescription className="flex items-center gap-1.5 text-xs">
             418.2K Visitors
-            <Badge className="h-4 px-1.5 text-[9px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-500 border-none font-semibold">
+            <Badge className="h-4 px-1.5 text-[9px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-none font-semibold">
               +10%
             </Badge>
           </CardDescription>

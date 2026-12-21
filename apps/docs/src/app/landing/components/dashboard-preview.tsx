@@ -8,9 +8,9 @@ export function DashboardPreview() {
   return (
     <section className="block md:hidden w-full my-8 space-y-4 px-2">
       <div className="text-center space-y-1">
-        <h3 className="text-sm font-semibold tracking-wider uppercase text-muted-foreground">
+        <h2 className="text-sm font-semibold tracking-wider uppercase text-muted-foreground">
           Interactive Mockups
-        </h3>
+        </h2>
         <p className="text-xs text-muted-foreground">
           Toggle layouts to preview production interfaces on mobile.
         </p>

@@ -22,7 +22,11 @@ export function ProgressDemoCard() {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <Progress value={68} className="w-full h-2" />
+        <Progress
+          value={68}
+          aria-label="System update progress"
+          className="w-full h-2"
+        />
         <div className="flex items-center justify-between text-[10px] text-muted-foreground">
           <span className="font-medium text-foreground">68% completed</span>
           <span>1.2 GB / 1.8 GB</span>

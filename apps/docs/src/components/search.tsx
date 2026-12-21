@@ -1239,9 +1239,15 @@ export function SearchDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button className="hidden sm:flex items-center gap-2 h-9 w-64 rounded-lg border border-input bg-background/50 px-3 text-sm text-muted-foreground/80 hover:bg-muted/50 hover:text-foreground transition-all duration-200 cursor-pointer">
-          <Search className="h-4 w-4 shrink-0 text-muted-foreground/55" />
-          <span className="flex-1 text-left text-xs text-muted-foreground/75 whitespace-nowrap truncate">
+        <button
+          type="button"
+          className="hidden sm:flex items-center gap-2 h-9 w-64 rounded-lg border border-input bg-background/50 px-3 text-sm text-muted-foreground hover:bg-muted/50 hover:text-foreground transition-all duration-200 cursor-pointer"
+        >
+          <Search
+            className="h-4 w-4 shrink-0 text-muted-foreground/75"
+            aria-hidden="true"
+          />
+          <span className="flex-1 text-left text-xs text-muted-foreground whitespace-nowrap truncate">
             Search documentation...
           </span>
           <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-0.5 rounded border bg-muted px-1.5 font-mono text-[9px] font-medium text-muted-foreground opacity-100 shadow-sm">

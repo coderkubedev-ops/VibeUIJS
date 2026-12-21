@@ -35,7 +35,7 @@ export function ClaimableBalance() {
         <div className="flex">
           <Badge
             variant="outline"
-            className="gap-1.5 py-0.5 border-amber-500/20 text-amber-600 dark:text-amber-500"
+            className="gap-1.5 py-0.5 border-amber-500/20 text-amber-700 dark:text-amber-400"
           >
             <span className="size-1.5 rounded-full bg-amber-500" />
             Pending Setup

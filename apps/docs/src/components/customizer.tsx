@@ -163,19 +163,26 @@ export function Customizer() {
     <>
       {/* Floating Toggle Button */}
       <button
+        type="button"
         onClick={() => setIsOpen(true)}
         className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-background border border-border shadow-[0_4px_20px_rgba(0,0,0,0.15)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.5)] hover:scale-105 active:scale-95 transition-all cursor-pointer group"
         title="Customize Theme"
+        aria-label="Open theme customizer"
       >
         <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-primary/10 to-violet-500/10 opacity-50 group-hover:opacity-100 transition-opacity duration-300" />
         <PaintbrushIcon className="h-5 w-5 text-foreground group-hover:text-primary transition-colors duration-200" />
       </button>
 
       {/* Slide-out Customizer Drawer */}
-      <div
+      <aside
+        aria-label="Theme Customizer"
+        aria-hidden={!isOpen}
+        inert={!isOpen ? true : undefined}
         className={cn(
           'fixed inset-0 z-50 flex justify-end transition-all duration-300',
-          isOpen ? 'pointer-events-auto' : 'pointer-events-none',
+          isOpen
+            ? 'pointer-events-auto visible'
+            : 'pointer-events-none invisible',
         )}
       >
         {/* Backdrop Overlay */}
@@ -203,7 +210,9 @@ export function Customizer() {
               </h2>
             </div>
             <button
+              type="button"
               onClick={() => setIsOpen(false)}
+              aria-label="Close theme customizer"
               className="rounded-lg p-1.5 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <XIcon className="h-4 w-4" />
@@ -284,7 +293,10 @@ export function Customizer() {
             {/* Glassmorphism Blur Slider */}
             <div className="space-y-3.5">
               <div className="flex items-center justify-between">
-                <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
+                <label
+                  htmlFor="customizer-blur-slider"
+                  className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest"
+                >
                   Glass Backdrop Blur
                 </label>
                 <span className="font-mono text-xs text-primary font-bold bg-primary/10 px-2 py-0.5 rounded-full">
@@ -293,9 +305,11 @@ export function Customizer() {
               </div>
               <div className="relative flex items-center">
                 <input
+                  id="customizer-blur-slider"
                   type="range"
                   min="0"
                   max="24"
+                  aria-label="Glass backdrop blur"
                   value={blurIntensity}
                   onChange={(e) => setBlurIntensity(e.target.value)}
                   style={{
@@ -344,7 +358,7 @@ export function Customizer() {
             Changes apply instantly to this documentation workspace.
           </div>
         </div>
-      </div>
+      </aside>
     </>
   )
 }

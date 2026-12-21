@@ -151,6 +151,7 @@ export function CardsDemo({
 
   return (
     <section className="w-full border-t border-border/40 py-8 sm:py-12 md:py-16 dark:bg-background">
+      <h2 className="sr-only">Component Showcase</h2>
       <div className="relative">{gridContent}</div>
     </section>
   )

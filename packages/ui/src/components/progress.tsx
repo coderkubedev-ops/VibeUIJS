@@ -63,7 +63,15 @@ const Progress = React.forwardRef<
   ProgressProps
 >(
   (
-    { className, value, variant = 'default', indicatorVariant, ...props },
+    {
+      className,
+      value,
+      variant = 'default',
+      indicatorVariant,
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
+      ...props
+    },
     ref,
   ) => {
     const numValue = typeof value === 'string' ? parseFloat(value) : value
@@ -71,6 +79,8 @@ const Progress = React.forwardRef<
       <ProgressPrimitive.Root
         ref={ref}
         data-slot="progress"
+        aria-label={ariaLabel ?? (!ariaLabelledBy ? 'Progress' : undefined)}
+        aria-labelledby={ariaLabelledBy}
         className={cn(progressVariants({ variant }), className)}
         value={numValue}
         {...props}

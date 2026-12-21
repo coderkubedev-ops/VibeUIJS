@@ -50,10 +50,18 @@ export function UIElements() {
         {/* Form elements */}
         <div className="space-y-2.5">
           <div className="relative">
-            <Input placeholder="Search..." className="h-8 text-xs pr-8" />
-            <Search className="absolute right-2.5 top-2.5 size-3.5 text-muted-foreground" />
+            <Input
+              aria-label="Search"
+              placeholder="Search..."
+              className="h-8 text-xs pr-8"
+            />
+            <Search
+              aria-hidden="true"
+              className="absolute right-2.5 top-2.5 size-3.5 text-muted-foreground"
+            />
           </div>
           <Textarea
+            aria-label="Message"
             placeholder="Message"
             className="resize-none min-h-[60px] text-xs p-2.5"
           />
@@ -69,13 +77,36 @@ export function UIElements() {
               Secondary
             </Badge>
           </div>
-          <RadioGroup defaultValue="apple" className="flex gap-2">
-            <RadioGroupItem value="apple" id="apple" className="size-3.5" />
-            <RadioGroupItem value="banana" id="banana" className="size-3.5" />
+          <RadioGroup
+            defaultValue="apple"
+            aria-label="Favorite fruit"
+            className="flex gap-2"
+          >
+            <RadioGroupItem
+              value="apple"
+              id="apple"
+              aria-label="Apple"
+              className="size-3.5"
+            />
+            <RadioGroupItem
+              value="banana"
+              id="banana"
+              aria-label="Banana"
+              className="size-3.5"
+            />
           </RadioGroup>
           <div className="flex items-center gap-2">
-            <Checkbox defaultChecked id="enable-alerts" className="size-3.5" />
-            <Switch defaultChecked id="compact-alerts" />
+            <Checkbox
+              defaultChecked
+              id="enable-alerts"
+              aria-label="Enable alerts"
+              className="size-3.5"
+            />
+            <Switch
+              defaultChecked
+              id="compact-alerts"
+              aria-label="Compact alerts"
+            />
           </div>
         </div>
 
@@ -117,6 +148,7 @@ export function UIElements() {
                 <Button
                   variant="outline"
                   size="icon"
+                  aria-label="More group actions"
                   className="size-8 !w-8 !px-0"
                 >
                   <ChevronDown className="size-3.5" />

@@ -16,6 +16,7 @@ describe('Tabs Component', () => {
       </Tabs>,
     )
 
+    expect(screen.getByRole('tablist')).toBeInTheDocument()
     expect(screen.getByText('Content 1')).toBeInTheDocument()
     expect(screen.queryByText('Content 2')).not.toBeInTheDocument()
   })

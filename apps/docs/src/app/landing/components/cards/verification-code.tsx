@@ -73,7 +73,12 @@ export function VerificationCodeCard() {
           </div>
         ) : (
           <div className="flex flex-col items-center gap-2">
-            <InputOTP maxLength={6} value={otpValue} onChange={setOtpValue}>
+            <InputOTP
+              maxLength={6}
+              value={otpValue}
+              onChange={setOtpValue}
+              aria-label="Verification code"
+            >
               <InputOTPGroup>
                 <InputOTPSlot index={0} className="size-9 text-xs" />
                 <InputOTPSlot index={1} className="size-9 text-xs" />

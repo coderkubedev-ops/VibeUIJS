@@ -30,7 +30,10 @@ export function TeamMembers() {
         <div className="flex items-center justify-between space-x-4">
           <div className="flex items-center space-x-3">
             <Avatar className="h-8 w-8">
-              <AvatarImage src="https://i.pravatar.cc/150?u=1" />
+              <AvatarImage
+                src="https://i.pravatar.cc/150?u=1"
+                alt="Sofia Davis"
+              />
               <AvatarFallback>SD</AvatarFallback>
             </Avatar>
             <div>
@@ -39,7 +42,10 @@ export function TeamMembers() {
             </div>
           </div>
           <Select defaultValue="owner">
-            <SelectTrigger className="ml-auto w-[90px] h-7 text-xs">
+            <SelectTrigger
+              aria-label="Role for Sofia Davis"
+              className="ml-auto w-[90px] h-7 text-xs"
+            >
               <SelectValue placeholder="Select" />
             </SelectTrigger>
             <SelectContent>
@@ -51,7 +57,10 @@ export function TeamMembers() {
         <div className="flex items-center justify-between space-x-4">
           <div className="flex items-center space-x-3">
             <Avatar className="h-8 w-8">
-              <AvatarImage src="https://i.pravatar.cc/150?u=2" />
+              <AvatarImage
+                src="https://i.pravatar.cc/150?u=2"
+                alt="Jackson Lee"
+              />
               <AvatarFallback>JL</AvatarFallback>
             </Avatar>
             <div>
@@ -60,7 +69,10 @@ export function TeamMembers() {
             </div>
           </div>
           <Select defaultValue="member">
-            <SelectTrigger className="ml-auto w-[90px] h-7 text-xs">
+            <SelectTrigger
+              aria-label="Role for Jackson Lee"
+              className="ml-auto w-[90px] h-7 text-xs"
+            >
               <SelectValue placeholder="Select" />
             </SelectTrigger>
             <SelectContent>

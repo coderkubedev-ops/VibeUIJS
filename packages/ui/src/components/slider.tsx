@@ -93,6 +93,8 @@ const Slider = React.forwardRef<
       tooltipFormat,
       marks,
       orientation = 'horizontal',
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
       ...props
     },
     ref,
@@ -207,6 +209,18 @@ const Slider = React.forwardRef<
             <SliderPrimitive.Thumb
               key={index}
               data-slot="slider-thumb"
+              aria-label={
+                ariaLabel
+                  ? localValue.length > 1
+                    ? `${ariaLabel} ${index + 1}`
+                    : ariaLabel
+                  : !ariaLabelledBy
+                    ? localValue.length > 1
+                      ? `Slider handle ${index + 1}`
+                      : 'Slider'
+                    : undefined
+              }
+              aria-labelledby={ariaLabelledBy}
               className={cn(sliderThumbVariants({ variant }))}
             >
               {showTooltip && (

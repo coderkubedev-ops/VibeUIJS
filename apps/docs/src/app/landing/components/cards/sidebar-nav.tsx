@@ -58,7 +58,7 @@ function SidebarSection({
 }) {
   return (
     <Card className={cn('w-full p-3 space-y-2', className)}>
-      <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/70 pl-1 select-none">
+      <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground pl-1 select-none">
         {label}
       </span>
       <div className="flex flex-col gap-0.5">{children}</div>

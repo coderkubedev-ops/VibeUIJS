@@ -260,6 +260,7 @@ const Uploader = React.forwardRef<HTMLDivElement, UploaderProps>(
       >
         <input
           type="file"
+          aria-label="Upload files"
           ref={fileInputRef}
           onChange={handleInputChange}
           className="hidden"
@@ -422,6 +423,8 @@ const Uploader = React.forwardRef<HTMLDivElement, UploaderProps>(
                         </div>
                       )}
                       <button
+                        type="button"
+                        aria-label={`Remove ${file.name}`}
                         onClick={(e) => {
                           e.stopPropagation()
                           removeFile(file.id)
@@ -448,6 +451,7 @@ const Uploader = React.forwardRef<HTMLDivElement, UploaderProps>(
                       </div>
                       <Progress
                         value={file.progress}
+                        aria-label={`Upload progress for ${file.name}`}
                         indicatorVariant={
                           variant === 'cyberpunk' ? 'default' : 'default'
                         }

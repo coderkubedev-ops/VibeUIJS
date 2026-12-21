@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { Command as CommandPrimitive } from 'cmdk'
+import { Command as CommandPrimitive, useCommandState } from 'cmdk'
 import { Search } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle } from './dialog'
 import { tv } from 'tailwind-variants'
@@ -36,7 +36,7 @@ const Command = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof CommandPrimitive> & {
     variant?: 'default' | 'glass' | 'retro' | 'glow' | 'cyberpunk'
   }
->(({ className, variant = 'default', ...props }, ref) => {
+>(({ className, variant = 'default', label, ...props }, ref) => {
   const containerRef = React.useRef<HTMLDivElement>(null)
   React.useImperativeHandle(ref, () => containerRef.current!)
 
@@ -79,6 +79,7 @@ const Command = React.forwardRef<
         ref={containerRef}
         data-slot="command"
         data-variant={variant}
+        label={label ?? props['aria-label'] ?? 'Command menu'}
         className={cn(commandVariants({ variant }), className)}
         {...props}
       />
@@ -205,13 +206,18 @@ const CommandGroup = React.forwardRef<
 CommandGroup.displayName = CommandPrimitive.Group.displayName
 
 const CommandSeparator = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Separator>,
+  HTMLDivElement,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Separator>
->(({ className, ...props }, ref) => {
+>(({ className, alwaysRender, ...props }, ref) => {
   const { variant } = React.useContext(CommandContext)
+  const hasSearch = useCommandState((state) => Boolean(state.search))
+  if (!alwaysRender && hasSearch) return null
   return (
-    <CommandPrimitive.Separator
+    <div
       ref={ref}
+      cmdk-separator=""
+      role="presentation"
+      aria-hidden="true"
       className={cn(
         '-mx-1 h-px bg-border',
         variant === 'retro' && 'h-0.5 bg-foreground',

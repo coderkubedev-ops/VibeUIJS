@@ -5,9 +5,11 @@ import userEvent from '@testing-library/user-event'
 import { Slider } from '../slider'
 
 describe('Slider Component', () => {
-  it('renders slider and thumbs correctly with default attributes', () => {
-    render(<Slider defaultValue={[50]} min={0} max={100} />)
-    const slider = screen.getByRole('slider')
+  it('renders slider and thumbs correctly with default accessible attributes', () => {
+    render(
+      <Slider defaultValue={[50]} min={0} max={100} aria-label="Master volume" />,
+    )
+    const slider = screen.getByRole('slider', { name: 'Master volume' })
     expect(slider).toBeInTheDocument()
     expect(slider).toHaveAttribute('aria-valuenow', '50')
   })

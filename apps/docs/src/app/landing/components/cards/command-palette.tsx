@@ -39,8 +39,11 @@ export function CommandPaletteCard() {
         </CardDescription>
       </CardHeader>
       <CardContent className="p-0 border-t">
-        <Command className="rounded-b-xl border-none">
-          <CommandInput placeholder="Type a command or search..." />
+        <Command label="Quick actions" className="rounded-b-xl border-none">
+          <CommandInput
+            aria-label="Search commands"
+            placeholder="Type a command or search..."
+          />
           <CommandList>
             <CommandEmpty>No results found.</CommandEmpty>
             <CommandGroup heading="Suggestions">

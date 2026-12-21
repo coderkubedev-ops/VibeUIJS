@@ -239,10 +239,12 @@ export function Header() {
                 href="https://github.com/jenishCoderkube/Vibe-uI"
                 target="_blank"
                 rel="noreferrer"
+                aria-label="GitHub repository"
                 data-slot="header-action"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background/50 hover:bg-muted text-foreground/80 hover:text-foreground transition-all duration-200"
               >
                 <svg
+                  aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
                   fill="none"

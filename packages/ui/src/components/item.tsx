@@ -35,6 +35,8 @@ const itemVariants = tv({
   },
 })
 
+const ItemGroupContext = React.createContext(false)
+
 export interface ItemProps
   extends
     React.HTMLAttributes<HTMLDivElement>,
@@ -43,11 +45,13 @@ export interface ItemProps
 }
 
 const Item = React.forwardRef<HTMLDivElement, ItemProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
+  ({ className, variant, size, asChild = false, role, ...props }, ref) => {
+    const inGroup = React.useContext(ItemGroupContext)
     const Comp = asChild ? Slot : 'div'
     return (
       <Comp
         ref={ref}
+        role={role ?? (inGroup ? 'listitem' : undefined)}
         data-slot="item"
         className={cn(itemVariants({ variant, size }), className)}
         {...props}
@@ -60,15 +64,19 @@ Item.displayName = 'Item'
 export interface ItemGroupProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 const ItemGroup = React.forwardRef<HTMLDivElement, ItemGroupProps>(
-  ({ className, ...props }, ref) => {
+  ({ className, children, ...props }, ref) => {
     return (
-      <div
-        ref={ref}
-        role="list"
-        data-slot="item-group"
-        className={cn('group/item-group flex flex-col gap-2.5', className)}
-        {...props}
-      />
+      <ItemGroupContext.Provider value={true}>
+        <div
+          ref={ref}
+          role="list"
+          data-slot="item-group"
+          className={cn('group/item-group flex flex-col gap-2.5', className)}
+          {...props}
+        >
+          {children}
+        </div>
+      </ItemGroupContext.Provider>
     )
   },
 )

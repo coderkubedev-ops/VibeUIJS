@@ -61,9 +61,9 @@ export function Footer() {
           {/* Links Columns */}
           <div className="mt-12 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0 sm:grid-cols-3">
             <div>
-              <h3 className="text-sm font-semibold text-foreground tracking-wider uppercase">
+              <h2 className="text-sm font-semibold text-foreground tracking-wider uppercase">
                 Product
-              </h3>
+              </h2>
               <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
                 <li>
                   <Link
@@ -124,9 +124,9 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-foreground tracking-wider uppercase">
+              <h2 className="text-sm font-semibold text-foreground tracking-wider uppercase">
                 Support
-              </h3>
+              </h2>
               <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
                 <li>
                   <Link
@@ -157,9 +157,9 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-foreground tracking-wider uppercase">
+              <h2 className="text-sm font-semibold text-foreground tracking-wider uppercase">
                 Socials
-              </h3>
+              </h2>
               <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
                 <li>
                   <Link

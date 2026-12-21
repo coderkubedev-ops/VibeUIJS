@@ -23,14 +23,26 @@ export function SliderDemoCard() {
             <span className="text-xs font-medium">Master</span>
             <span className="text-xs text-muted-foreground">75%</span>
           </div>
-          <Slider defaultValue={[75]} max={100} step={1} className="w-full" />
+          <Slider
+            defaultValue={[75]}
+            max={100}
+            step={1}
+            aria-label="Master volume"
+            className="w-full"
+          />
         </div>
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium">System</span>
             <span className="text-xs text-muted-foreground">40%</span>
           </div>
-          <Slider defaultValue={[40]} max={100} step={1} className="w-full" />
+          <Slider
+            defaultValue={[40]}
+            max={100}
+            step={1}
+            aria-label="System volume"
+            className="w-full"
+          />
         </div>
       </CardContent>
     </Card>

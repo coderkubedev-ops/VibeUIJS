@@ -187,6 +187,7 @@ const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
     return (
       <div
         ref={setRef}
+        role="tablist"
         data-slot="tabs-list"
         data-variant={variant || 'default'}
         onKeyDown={handleKeyDown}

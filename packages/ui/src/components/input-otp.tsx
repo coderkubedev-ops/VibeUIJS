@@ -86,6 +86,9 @@ const InputOTP = React.forwardRef<
     ref,
   ) => {
     const maxLength = customMaxLength || length || 6
+    const fallbackAriaLabel =
+      props['aria-label'] ??
+      (props['aria-labelledby'] ? undefined : 'One-time password')
 
     // 1. If custom render function is provided
     if (customRender) {
@@ -94,6 +97,7 @@ const InputOTP = React.forwardRef<
           <OTPInput
             ref={ref}
             data-slot="input-otp"
+            aria-label={fallbackAriaLabel}
             value={value}
             onChange={onChange}
             type={type}
@@ -118,6 +122,7 @@ const InputOTP = React.forwardRef<
           <OTPInput
             ref={ref}
             data-slot="input-otp"
+            aria-label={fallbackAriaLabel}
             value={value}
             onChange={onChange}
             type={type}
@@ -142,6 +147,7 @@ const InputOTP = React.forwardRef<
         <OTPInput
           ref={ref}
           data-slot="input-otp"
+          aria-label={fallbackAriaLabel}
           value={value}
           onChange={onChange}
           maxLength={maxLength}

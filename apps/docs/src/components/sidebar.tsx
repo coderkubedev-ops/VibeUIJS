@@ -70,9 +70,9 @@ export function Sidebar({ open }: { open?: boolean }) {
       <div className="py-6 pr-4 lg:py-8">
         {docsConfig.sidebarNav.map((item, index) => (
           <div key={index} className="pb-5">
-            <h4 className="mb-2 px-2.5 text-[0.75rem] font-medium tracking-tight text-muted-foreground">
+            <div className="mb-2 px-2.5 text-[0.75rem] font-medium tracking-tight text-muted-foreground">
               {item.title}
-            </h4>
+            </div>
             {item.items?.length > 0 && (
               <div className="grid grid-flow-row auto-rows-max gap-0.5">
                 {item.items.map((subItem, subIndex) => {

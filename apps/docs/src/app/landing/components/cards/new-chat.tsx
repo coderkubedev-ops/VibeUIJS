@@ -80,15 +80,23 @@ export function NewChat() {
           <div className="flex items-center gap-1 text-[10px] text-muted-foreground leading-none h-4">
             <span>Ask me about</span>
             <WordRotate
+              as="span"
               words={['routing', 'styling', 'state', 'motion']}
               className="text-primary font-bold"
               duration={2000}
+              motionProps={{
+                initial: { y: -20 },
+                animate: { y: 0 },
+                exit: { y: 20 },
+                transition: { duration: 0.22, ease: 'easeOut' },
+              }}
             />
           </div>
         </div>
         <Button
           variant="ghost"
           size="icon"
+          aria-label="Reset conversation"
           onClick={handleReset}
           className="size-6 text-muted-foreground hover:text-foreground hover:bg-muted/80 rounded-md"
         >
@@ -103,7 +111,7 @@ export function NewChat() {
         <MessageScrollerViewport className="p-3.5 select-text overflow-y-auto scrollbar-none flex flex-col">
           <MessageScrollerContent className="gap-3 flex flex-col w-full h-fit">
             {messages.length === 0 ? (
-              <div className="flex flex-col items-center justify-center h-full min-h-[150px] text-center p-2 space-y-1.5 opacity-80 select-none">
+              <div className="flex flex-col items-center justify-center h-full min-h-[150px] text-center p-2 space-y-1.5 select-none">
                 <div className="size-7 rounded-full bg-muted flex items-center justify-center border border-border/40">
                   <MessageSquareDashed className="size-3.5 text-muted-foreground" />
                 </div>
@@ -165,6 +173,7 @@ export function NewChat() {
                 type="button"
                 variant="ghost"
                 size="icon"
+                aria-label="Attach file"
                 className="size-6.5 text-muted-foreground shrink-0 p-0 rounded-md"
               >
                 <Paperclip className="size-3.5" />
@@ -188,12 +197,14 @@ export function NewChat() {
           <Input
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
+            aria-label="Chat message"
             placeholder="Type a message..."
             className="h-7 text-[11px] flex-grow px-2"
           />
           <Button
             type="submit"
             size="icon"
+            aria-label="Send message"
             className="size-7 shrink-0 rounded-md"
           >
             <Send className="size-3" />
