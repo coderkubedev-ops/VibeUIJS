@@ -108,14 +108,19 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build CLI package
-        run: pnpm --filter vibeuijs build
+      - name: Build CLI and registry
+        run: |
+          pnpm --filter vibeuijs build
+          pnpm --filter @vibeuijs/registry build
 
-      - name: Verify CLI list command
-        run: node packages/cli/dist/index.js list
-
-      - name: Verify CLI info command (component)
-        run: node packages/cli/dist/index.js info button
-
-      - name: Verify CLI info command (block)
-        run: node packages/cli/dist/index.js info chat-01
+      - name: Verify CLI list and info commands against local registry
+        env:
+          VIBEUIJS_REGISTRY_URL: http://127.0.0.1:3334/registry
+        run: |
+          python3 -m http.server 3334 --directory apps/docs/public >/dev/null 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+          sleep 2
+          node packages/cli/dist/index.js list
+          node packages/cli/dist/index.js info button
+          node packages/cli/dist/index.js info chat-01
