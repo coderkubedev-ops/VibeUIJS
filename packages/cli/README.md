@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="https://img.shields.io/npm/v/vibe-ui-kit.svg?style=for-the-badge&color=a855f7&labelColor=09090b&label=NPM" alt="npm version" />
-  <img src="https://img.shields.io/npm/dm/vibe-ui-kit.svg?style=for-the-badge&color=6366f1&labelColor=09090b&label=Downloads" alt="downloads" />
-  <img src="https://img.shields.io/website?up_message=live&url=https%3A%2F%2Fvibe-ui-kit.vercel.app&style=for-the-badge&color=10b981&labelColor=09090b&label=Docs" alt="docs" />
+  <img src="https://img.shields.io/npm/v/vibeuijs.svg?style=for-the-badge&color=a855f7&labelColor=09090b&label=NPM" alt="npm version" />
+  <img src="https://img.shields.io/npm/dm/vibeuijs.svg?style=for-the-badge&color=6366f1&labelColor=09090b&label=Downloads" alt="downloads" />
+  <img src="https://img.shields.io/website?up_message=live&url=https%3A%2F%2Fvibeuijs.com&style=for-the-badge&color=10b981&labelColor=09090b&label=Docs" alt="docs" />
   <img src="https://img.shields.io/github/license/jenishCoderkube/Vibe-uI?style=for-the-badge&color=3b82f6&labelColor=09090b" alt="license" />
 </p>
 
 <br/>
 
-<h1 align="center">✦ Vibe UI Kit ✦</h1>
+<h1 align="center">✦ VibeUIJS ✦</h1>
 
 <p align="center">
   <strong>The modern React & Tailwind CSS component library featuring 110+ accessible UI primitives, animations, WebGL background shaders, and application blocks.</strong><br/>
@@ -15,9 +15,9 @@
 </p>
 
 <p align="center">
-  <a href="https://vibe-ui-kit.vercel.app/"><b>📖 Vibe UI Documentation</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://vibe-ui-kit.vercel.app/docs/components"><b>🧩 110+ Components</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://vibe-ui-kit.vercel.app/studio"><b>🎨 Vibe Studio</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://vibeuijs.com/"><b>📖 VibeUIJS Documentation</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://vibeuijs.com/docs/components"><b>🧩 110+ Components</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://vibeuijs.com/studio"><b>🎨 VibeUIJS Studio</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://github.com/jenishCoderkube/Vibe-uI"><b>⭐ GitHub</b></a>
 </p>
 
@@ -25,13 +25,13 @@
 
 ---
 
-## 💡 Why Vibe UI?
+## 💡 Why VibeUIJS?
 
 Most component libraries install into `node_modules` — you get **zero design control** and heavy bundle overhead.
 
-**Vibe UI is different.** Components are installed **directly into your source code** via the CLI. You own every line, customize freely, and ship only what you use.
+**VibeUIJS is different.** Components are installed **directly into your source code** via the CLI. You own every line, customize freely, and ship only what you use.
 
-| Feature              | Vibe UI                                               | Traditional Libraries                    |
+| Feature              | VibeUIJS                                               | Traditional Libraries                    |
 | :------------------- | :---------------------------------------------------- | :--------------------------------------- |
 | **Components Count** | **110+ premium, production-ready**                    | Typically 15-20                          |
 | **Install Location** | Your local `src/components/ui/` folder                | Bundled inside `node_modules/`           |
@@ -50,14 +50,14 @@ Get up and running in **under 2 minutes**:
 
 1. **Initialize project layout & theme:**
    ```bash
-   npx vibe-ui-kit init
+   npx vibeuijs init
    ```
 2. **Add a component:**
    ```bash
-   npx vibe-ui-kit add button
+   npx vibeuijs add button
    ```
 
-> 💡 **Tip:** Run `npx vibe-ui-kit add` without any arguments to open the **interactive multi-select picker** to choose multiple components.
+> 💡 **Tip:** Run `npx vibeuijs add` without any arguments to open the **interactive multi-select picker** to choose multiple components.
 
 <br/>
 
@@ -91,22 +91,22 @@ export default defineConfig({
 })
 ```
 
-### Step 3 — Add Vibe UI Components
+### Step 3 — Add VibeUIJS Components
 
 Pick individual components:
 
 ```bash
 # Add a single component
-npx vibe-ui-kit add button
+npx vibeuijs add button
 
 # Add another
-npx vibe-ui-kit add switch
+npx vibeuijs add switch
 ```
 
 Or use the **interactive picker** to select multiple:
 
 ```bash
-npx vibe-ui-kit add
+npx vibeuijs add
 ```
 
 _The CLI auto-creates `src/components/ui/` and the shared utility helper at `src/lib/utils.ts`._
@@ -130,7 +130,7 @@ npm add @radix-ui/react-accordion @radix-ui/react-alert-dialog \
 
 ### Step 5 — Apply the Theme
 
-Replace the contents of `src/index.css` with the Vibe UI theme variables:
+Replace the contents of `src/index.css` with the VibeUIJS theme variables:
 
 ```css
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
@@ -180,7 +180,7 @@ my-vibe-app/
 ├── src/
 │   ├── components/
 │   │   └── ui/
-│   │       ├── button.tsx          ← Vibe UI components
+│   │       ├── button.tsx          ← VibeUIJS components
 │   │       ├── card.tsx
 │   │       ├── dialog.tsx
 │   │       ├── table.tsx
@@ -209,100 +209,100 @@ my-vibe-app/
 
 | Component        | Description                                              |                                 Docs                                  |
 | :--------------- | :------------------------------------------------------- | :-------------------------------------------------------------------: |
-| **Button**       | 10+ style presets — Glow, Retro, Glass, Outline, etc.    |    [View →](https://vibe-ui-kit.vercel.app/docs/components/button)    |
-| **Input**        | Text fields with validation states and icon support      |    [View →](https://vibe-ui-kit.vercel.app/docs/components/input)     |
-| **Textarea**     | Multi-line text areas with validation states             |   [View →](https://vibe-ui-kit.vercel.app/docs/components/textarea)   |
-| **Checkbox**     | Responsive toggle list items                             |   [View →](https://vibe-ui-kit.vercel.app/docs/components/checkbox)   |
-| **Switch**       | Animated toggle switches with 4 visual presets           |    [View →](https://vibe-ui-kit.vercel.app/docs/components/switch)    |
-| **Slider**       | Smooth range inputs with tooltip preview                 |    [View →](https://vibe-ui-kit.vercel.app/docs/components/slider)    |
-| **Radio Group**  | Single-choice selection with styled indicators           | [View →](https://vibe-ui-kit.vercel.app/docs/components/radio-group)  |
-| **Select**       | Custom styled select dropdowns                           |    [View →](https://vibe-ui-kit.vercel.app/docs/components/select)    |
-| **Multi-Select** | Multi-value select with tags and search                  | [View →](https://vibe-ui-kit.vercel.app/docs/components/multi-select) |
-| **Input OTP**    | Access code inputs with focus loops and cursor lines     |  [View →](https://vibe-ui-kit.vercel.app/docs/components/input-otp)   |
-| **Toggle**       | Two-state toggle buttons with icon configurations        |    [View →](https://vibe-ui-kit.vercel.app/docs/components/toggle)    |
-| **Uploader**     | Drag-and-drop dropzone uploader with file state previews |   [View →](https://vibe-ui-kit.vercel.app/docs/components/uploader)   |
-| **Command**      | Command palette / search interface                       |   [View →](https://vibe-ui-kit.vercel.app/docs/components/command)    |
+| **Button**       | 10+ style presets — Glow, Retro, Glass, Outline, etc.    |    [View →](https://vibeuijs.com/docs/components/button)    |
+| **Input**        | Text fields with validation states and icon support      |    [View →](https://vibeuijs.com/docs/components/input)     |
+| **Textarea**     | Multi-line text areas with validation states             |   [View →](https://vibeuijs.com/docs/components/textarea)   |
+| **Checkbox**     | Responsive toggle list items                             |   [View →](https://vibeuijs.com/docs/components/checkbox)   |
+| **Switch**       | Animated toggle switches with 4 visual presets           |    [View →](https://vibeuijs.com/docs/components/switch)    |
+| **Slider**       | Smooth range inputs with tooltip preview                 |    [View →](https://vibeuijs.com/docs/components/slider)    |
+| **Radio Group**  | Single-choice selection with styled indicators           | [View →](https://vibeuijs.com/docs/components/radio-group)  |
+| **Select**       | Custom styled select dropdowns                           |    [View →](https://vibeuijs.com/docs/components/select)    |
+| **Multi-Select** | Multi-value select with tags and search                  | [View →](https://vibeuijs.com/docs/components/multi-select) |
+| **Input OTP**    | Access code inputs with focus loops and cursor lines     |  [View →](https://vibeuijs.com/docs/components/input-otp)   |
+| **Toggle**       | Two-state toggle buttons with icon configurations        |    [View →](https://vibeuijs.com/docs/components/toggle)    |
+| **Uploader**     | Drag-and-drop dropzone uploader with file state previews |   [View →](https://vibeuijs.com/docs/components/uploader)   |
+| **Command**      | Command palette / search interface                       |   [View →](https://vibeuijs.com/docs/components/command)    |
 
 ### 📐 Layout & Structure (10)
 
 | Component        | Description                                                      |                                 Docs                                  |
 | :--------------- | :--------------------------------------------------------------- | :-------------------------------------------------------------------: |
-| **Card**         | Glass containers with backdrop filters and border effects        |     [View →](https://vibe-ui-kit.vercel.app/docs/components/card)     |
-| **Accordion**    | Collapsible content sections with smooth animations              |  [View →](https://vibe-ui-kit.vercel.app/docs/components/accordion)   |
-| **Tabs**         | Seamless sliding tab views with animated indicator               |     [View →](https://vibe-ui-kit.vercel.app/docs/components/tabs)     |
-| **Table**        | Data tables with glass variants, sortable headers & striped rows |    [View →](https://vibe-ui-kit.vercel.app/docs/components/table)     |
-| **Separator**    | Visual content dividers (horizontal & vertical)                  |  [View →](https://vibe-ui-kit.vercel.app/docs/components/separator)   |
-| **Label**        | Accessible form-control labels                                   |    [View →](https://vibe-ui-kit.vercel.app/docs/components/label)     |
-| **Scroll Area**  | Custom scrollbars with smooth overflow scrolling                 | [View →](https://vibe-ui-kit.vercel.app/docs/components/scroll-area)  |
-| **Aspect Ratio** | Fixed size ratios for pictures and visual blocks                 | [View →](https://vibe-ui-kit.vercel.app/docs/components/aspect-ratio) |
-| **Collapsible**  | Accordion style expanders for hidden details                     | [View →](https://vibe-ui-kit.vercel.app/docs/components/collapsible)  |
-| **Layout Shell** | Grid layouts with interactive sidebars and headers               | [View →](https://vibe-ui-kit.vercel.app/docs/components/layout-shell) |
+| **Card**         | Glass containers with backdrop filters and border effects        |     [View →](https://vibeuijs.com/docs/components/card)     |
+| **Accordion**    | Collapsible content sections with smooth animations              |  [View →](https://vibeuijs.com/docs/components/accordion)   |
+| **Tabs**         | Seamless sliding tab views with animated indicator               |     [View →](https://vibeuijs.com/docs/components/tabs)     |
+| **Table**        | Data tables with glass variants, sortable headers & striped rows |    [View →](https://vibeuijs.com/docs/components/table)     |
+| **Separator**    | Visual content dividers (horizontal & vertical)                  |  [View →](https://vibeuijs.com/docs/components/separator)   |
+| **Label**        | Accessible form-control labels                                   |    [View →](https://vibeuijs.com/docs/components/label)     |
+| **Scroll Area**  | Custom scrollbars with smooth overflow scrolling                 | [View →](https://vibeuijs.com/docs/components/scroll-area)  |
+| **Aspect Ratio** | Fixed size ratios for pictures and visual blocks                 | [View →](https://vibeuijs.com/docs/components/aspect-ratio) |
+| **Collapsible**  | Accordion style expanders for hidden details                     | [View →](https://vibeuijs.com/docs/components/collapsible)  |
+| **Layout Shell** | Grid layouts with interactive sidebars and headers               | [View →](https://vibeuijs.com/docs/components/layout-shell) |
 
 ### 🪟 Overlays & Dialogs (7)
 
 | Component         | Description                                |                                  Docs                                  |
 | :---------------- | :----------------------------------------- | :--------------------------------------------------------------------: |
-| **Dialog**        | Modal overlay boxes with backdrop blur     |    [View →](https://vibe-ui-kit.vercel.app/docs/components/dialog)     |
-| **Alert Dialog**  | Confirmation dialogs for critical actions  | [View →](https://vibe-ui-kit.vercel.app/docs/components/alert-dialog)  |
-| **Drawer**        | Slide-in panel overlays from any edge      |    [View →](https://vibe-ui-kit.vercel.app/docs/components/drawer)     |
-| **Dropdown Menu** | Contextual menus with keyboard navigation  | [View →](https://vibe-ui-kit.vercel.app/docs/components/dropdown-menu) |
-| **Popover**       | Floating panels anchored to triggers       |    [View →](https://vibe-ui-kit.vercel.app/docs/components/popover)    |
-| **Hover Card**    | Rich hover previews with metadata          |  [View →](https://vibe-ui-kit.vercel.app/docs/components/hover-card)   |
-| **Menubar**       | Top horizontal menus for layout navigation |    [View →](https://vibe-ui-kit.vercel.app/docs/components/menubar)    |
+| **Dialog**        | Modal overlay boxes with backdrop blur     |    [View →](https://vibeuijs.com/docs/components/dialog)     |
+| **Alert Dialog**  | Confirmation dialogs for critical actions  | [View →](https://vibeuijs.com/docs/components/alert-dialog)  |
+| **Drawer**        | Slide-in panel overlays from any edge      |    [View →](https://vibeuijs.com/docs/components/drawer)     |
+| **Dropdown Menu** | Contextual menus with keyboard navigation  | [View →](https://vibeuijs.com/docs/components/dropdown-menu) |
+| **Popover**       | Floating panels anchored to triggers       |    [View →](https://vibeuijs.com/docs/components/popover)    |
+| **Hover Card**    | Rich hover previews with metadata          |  [View →](https://vibeuijs.com/docs/components/hover-card)   |
+| **Menubar**       | Top horizontal menus for layout navigation |    [View →](https://vibeuijs.com/docs/components/menubar)    |
 
 ### 🔔 Feedback & Status (11)
 
 | Component    | Description                                        |                               Docs                                |
 | :----------- | :------------------------------------------------- | :---------------------------------------------------------------: |
-| **Progress** | Animated progress bars with gradient indicators    | [View →](https://vibe-ui-kit.vercel.app/docs/components/progress) |
-| **Skeleton** | Content loading placeholders with shimmer effects  | [View →](https://vibe-ui-kit.vercel.app/docs/components/skeleton) |
-| **Badge**    | Status indicators with glow and preset variations  |  [View →](https://vibe-ui-kit.vercel.app/docs/components/badge)   |
-| **Alert**    | Callout messages with severity states              |  [View →](https://vibe-ui-kit.vercel.app/docs/components/alert)   |
-| **Tooltip**  | Hover informational overlays                       | [View →](https://vibe-ui-kit.vercel.app/docs/components/tooltip)  |
-| **Toast**    | Notification toasts with actions and swipe dismiss |  [View →](https://vibe-ui-kit.vercel.app/docs/components/toast)   |
-| **Calendar** | Date picker calendar with range and day states     | [View →](https://vibe-ui-kit.vercel.app/docs/components/calendar) |
-| **Kbd**      | Inline keyboard shortcut indicators                |   [View →](https://vibe-ui-kit.vercel.app/docs/components/kbd)    |
-| **Marker**   | Highlighting triggers for alerts and search scopes |  [View →](https://vibe-ui-kit.vercel.app/docs/components/marker)  |
-| **Message**  | Chat notification bubbles and messages             | [View →](https://vibe-ui-kit.vercel.app/docs/components/message)  |
-| **Spinner**  | Shimmer loaders and spinner indicator icons        | [View →](https://vibe-ui-kit.vercel.app/docs/components/spinner)  |
+| **Progress** | Animated progress bars with gradient indicators    | [View →](https://vibeuijs.com/docs/components/progress) |
+| **Skeleton** | Content loading placeholders with shimmer effects  | [View →](https://vibeuijs.com/docs/components/skeleton) |
+| **Badge**    | Status indicators with glow and preset variations  |  [View →](https://vibeuijs.com/docs/components/badge)   |
+| **Alert**    | Callout messages with severity states              |  [View →](https://vibeuijs.com/docs/components/alert)   |
+| **Tooltip**  | Hover informational overlays                       | [View →](https://vibeuijs.com/docs/components/tooltip)  |
+| **Toast**    | Notification toasts with actions and swipe dismiss |  [View →](https://vibeuijs.com/docs/components/toast)   |
+| **Calendar** | Date picker calendar with range and day states     | [View →](https://vibeuijs.com/docs/components/calendar) |
+| **Kbd**      | Inline keyboard shortcut indicators                |   [View →](https://vibeuijs.com/docs/components/kbd)    |
+| **Marker**   | Highlighting triggers for alerts and search scopes |  [View →](https://vibeuijs.com/docs/components/marker)  |
+| **Message**  | Chat notification bubbles and messages             | [View →](https://vibeuijs.com/docs/components/message)  |
+| **Spinner**  | Shimmer loaders and spinner indicator icons        | [View →](https://vibeuijs.com/docs/components/spinner)  |
 
 ### 📊 Data Display & Navigation (10)
 
 | Component            | Description                                                |                                   Docs                                    |
 | :------------------- | :--------------------------------------------------------- | :-----------------------------------------------------------------------: |
-| **Avatar**           | User avatars with glow rings and initial fallbacks         |      [View →](https://vibe-ui-kit.vercel.app/docs/components/avatar)      |
-| **Breadcrumb**       | Responsive navigation breadcrumbs with separators          |    [View →](https://vibe-ui-kit.vercel.app/docs/components/breadcrumb)    |
-| **Pagination**       | Page navigation with active states and ellipsis            |    [View →](https://vibe-ui-kit.vercel.app/docs/components/pagination)    |
-| **Carousel**         | Slide carousels with autoplay and navigation               |     [View →](https://vibe-ui-kit.vercel.app/docs/components/carousel)     |
-| **Infinite Scroll**  | Scroll loaders with pagination and dynamic checks          | [View →](https://vibe-ui-kit.vercel.app/docs/components/infinite-scroll)  |
-| **Item**             | Configurable catalog or items lists layouts                |       [View →](https://vibe-ui-kit.vercel.app/docs/components/item)       |
-| **Marquee**          | Sliding logo walls and loop marquees                       |     [View →](https://vibe-ui-kit.vercel.app/docs/components/marquee)      |
-| **Message Scroller** | Container streams with message history listings            | [View →](https://vibe-ui-kit.vercel.app/docs/components/message-scroller) |
-| **Text Glitch**      | Animated title headers with cyber glitch effects           |   [View →](https://vibe-ui-kit.vercel.app/docs/components/text-glitch)    |
-| **Theme Switcher**   | Toggles resolving dark/light settings across layout frames |  [View →](https://vibe-ui-kit.vercel.app/docs/components/theme-switcher)  |
+| **Avatar**           | User avatars with glow rings and initial fallbacks         |      [View →](https://vibeuijs.com/docs/components/avatar)      |
+| **Breadcrumb**       | Responsive navigation breadcrumbs with separators          |    [View →](https://vibeuijs.com/docs/components/breadcrumb)    |
+| **Pagination**       | Page navigation with active states and ellipsis            |    [View →](https://vibeuijs.com/docs/components/pagination)    |
+| **Carousel**         | Slide carousels with autoplay and navigation               |     [View →](https://vibeuijs.com/docs/components/carousel)     |
+| **Infinite Scroll**  | Scroll loaders with pagination and dynamic checks          | [View →](https://vibeuijs.com/docs/components/infinite-scroll)  |
+| **Item**             | Configurable catalog or items lists layouts                |       [View →](https://vibeuijs.com/docs/components/item)       |
+| **Marquee**          | Sliding logo walls and loop marquees                       |     [View →](https://vibeuijs.com/docs/components/marquee)      |
+| **Message Scroller** | Container streams with message history listings            | [View →](https://vibeuijs.com/docs/components/message-scroller) |
+| **Text Glitch**      | Animated title headers with cyber glitch effects           |   [View →](https://vibeuijs.com/docs/components/text-glitch)    |
+| **Theme Switcher**   | Toggles resolving dark/light settings across layout frames |  [View →](https://vibeuijs.com/docs/components/theme-switcher)  |
 
 ### 🧩 Full Application Blocks (8)
 
 | Block                  | Description                                                      |                                  Docs                                  |
 | :--------------------- | :--------------------------------------------------------------- | :--------------------------------------------------------------------: |
-| **Pricing 01**         | SaaS tiered pricing table with currency switcher & checkout      |     [View →](https://vibe-ui-kit.vercel.app/docs/blocks/pricing-01)     |
-| **Kanban 01**          | Agile sprint board with swimlanes, subtasks & sprint analytics   |     [View →](https://vibe-ui-kit.vercel.app/docs/blocks/kanban-01)      |
-| **Dashboard 01**       | Admin dashboard with lifecycle metrics & data table drawer       |    [View →](https://vibe-ui-kit.vercel.app/docs/blocks/dashboard-01)    |
-| **E-commerce 01**      | Modern storefront with shopping bag sheet & responsive catalog   |    [View →](https://vibe-ui-kit.vercel.app/docs/blocks/ecommerce-01)    |
-| **E-commerce 02**      | Minimalist product grid with category filters & review modal     |    [View →](https://vibe-ui-kit.vercel.app/docs/blocks/ecommerce-02)    |
-| **Chat 01**            | AI chat workspace with prompt chips, streaming UI & composer     |       [View →](https://vibe-ui-kit.vercel.app/docs/blocks/chat-01)       |
-| **Auth 01**            | Glassmorphism authentication with social logins & form validation|       [View →](https://vibe-ui-kit.vercel.app/docs/blocks/auth-01)       |
-| **Crypto Glass 01**    | Dark-mode DeFi portfolio tracker with live market charts         |   [View →](https://vibe-ui-kit.vercel.app/docs/blocks/crypto-glass-01)   |
+| **Pricing 01**         | SaaS tiered pricing table with currency switcher & checkout      |     [View →](https://vibeuijs.com/docs/blocks/pricing-01)     |
+| **Kanban 01**          | Agile sprint board with swimlanes, subtasks & sprint analytics   |     [View →](https://vibeuijs.com/docs/blocks/kanban-01)      |
+| **Dashboard 01**       | Admin dashboard with lifecycle metrics & data table drawer       |    [View →](https://vibeuijs.com/docs/blocks/dashboard-01)    |
+| **E-commerce 01**      | Modern storefront with shopping bag sheet & responsive catalog   |    [View →](https://vibeuijs.com/docs/blocks/ecommerce-01)    |
+| **E-commerce 02**      | Minimalist product grid with category filters & review modal     |    [View →](https://vibeuijs.com/docs/blocks/ecommerce-02)    |
+| **Chat 01**            | AI chat workspace with prompt chips, streaming UI & composer     |       [View →](https://vibeuijs.com/docs/blocks/chat-01)       |
+| **Auth 01**            | Glassmorphism authentication with social logins & form validation|       [View →](https://vibeuijs.com/docs/blocks/auth-01)       |
+| **Crypto Glass 01**    | Dark-mode DeFi portfolio tracker with live market charts         |   [View →](https://vibeuijs.com/docs/blocks/crypto-glass-01)   |
 
 ### 🌌 WebGL Background Shaders (5)
 
 | Shader             | Description                                                  |                                  Docs                                  |
 | :----------------- | :----------------------------------------------------------- | :--------------------------------------------------------------------: |
-| **Light Tunnel**   | Hyperspace ray-marched warp tunnel shader                    |  [View →](https://vibe-ui-kit.vercel.app/docs/backgrounds/light-tunnel)   |
-| **Lightfall**      | Ambient cyber digital rain with falling glowing particles    |    [View →](https://vibe-ui-kit.vercel.app/docs/backgrounds/lightfall)   |
-| **Scanner**        | Tron-style holographic glowing grid horizon                  |     [View →](https://vibe-ui-kit.vercel.app/docs/backgrounds/scanner)     |
-| **Sliced Waves**   | Smooth ribbon waves with custom gradient amplitudes          |   [View →](https://vibe-ui-kit.vercel.app/docs/backgrounds/sliced-waves)  |
-| **Web Threads**    | Intertwined neon laser lines with reactive mouse deflection  |   [View →](https://vibe-ui-kit.vercel.app/docs/backgrounds/web-threads)   |
+| **Light Tunnel**   | Hyperspace ray-marched warp tunnel shader                    |  [View →](https://vibeuijs.com/docs/backgrounds/light-tunnel)   |
+| **Lightfall**      | Ambient cyber digital rain with falling glowing particles    |    [View →](https://vibeuijs.com/docs/backgrounds/lightfall)   |
+| **Scanner**        | Tron-style holographic glowing grid horizon                  |     [View →](https://vibeuijs.com/docs/backgrounds/scanner)     |
+| **Sliced Waves**   | Smooth ribbon waves with custom gradient amplitudes          |   [View →](https://vibeuijs.com/docs/backgrounds/sliced-waves)  |
+| **Web Threads**    | Intertwined neon laser lines with reactive mouse deflection  |   [View →](https://vibeuijs.com/docs/backgrounds/web-threads)   |
 
 <br/>
 
@@ -344,7 +344,7 @@ export default function Example() {
 Initialize the workspace theme configuration and utils helper.
 
 ```bash
-npx vibe-ui-kit init [options]
+npx vibeuijs init [options]
 ```
 
 **Options:**
@@ -355,10 +355,10 @@ npx vibe-ui-kit init [options]
 
 ### 2. `add` — Install components
 
-Add one or more Vibe UI components to your project.
+Add one or more VibeUIJS components to your project.
 
 ```bash
-npx vibe-ui-kit add [components...] [options]
+npx vibeuijs add [components...] [options]
 ```
 
 **Arguments:**
@@ -381,7 +381,7 @@ npx vibe-ui-kit add [components...] [options]
 Some components may generate unused-parameter warnings (e.g., `context` in `avatar.tsx`). Make sure you're using the latest CLI version which resolves these:
 
 ```bash
-npx vibe-ui-kit@latest add avatar
+npx vibeuijs@latest add avatar
 ```
 
 </details>
@@ -434,11 +434,11 @@ Contributions are welcome! Check the [GitHub Repository](https://github.com/jeni
 
 ## 📄 License
 
-MIT © [Vibe UI](https://github.com/jenishCoderkube/Vibe-uI)
+MIT © [VibeUIJS](https://github.com/jenishCoderkube/Vibe-uI)
 
 <br/>
 
 <p align="center">
   <b>Built with ♥ for developers who care about design.</b><br/>
-  <a href="https://vibe-ui-kit.vercel.app/">Documentation</a> · <a href="https://github.com/jenishCoderkube/Vibe-uI">GitHub</a> · <a href="https://www.npmjs.com/package/vibe-ui-kit">npm</a>
+  <a href="https://vibeuijs.com/">Documentation</a> · <a href="https://github.com/jenishCoderkube/Vibe-uI">GitHub</a> · <a href="https://www.npmjs.com/package/vibeuijs">npm</a>
 </p>

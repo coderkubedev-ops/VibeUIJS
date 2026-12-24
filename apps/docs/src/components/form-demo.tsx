@@ -24,7 +24,7 @@ import {
   SelectValue,
   Slider,
   Checkbox,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 const formSchema = z.object({
   username: z.string().min(2, {

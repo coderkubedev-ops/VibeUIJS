@@ -84,7 +84,7 @@ export async function GET(
       if (firstParaMatch) {
         const insertIndex =
           headingEndIndex + firstParaMatch.index! + firstParaMatch[0].length
-        const installationBlock = `\n\n## Installation\n\nYou can install this component using the Vibe UI CLI:\n\n\`\`\`bash\nnpx vibe-ui-kit add ${cleanName}\n\`\`\``
+        const installationBlock = `\n\n## Installation\n\nYou can install this component using the VibeUIJS CLI:\n\n\`\`\`bash\nnpx vibeuijs add ${cleanName}\n\`\`\``
         cleanedMarkdown =
           cleanedMarkdown.slice(0, insertIndex) +
           installationBlock +

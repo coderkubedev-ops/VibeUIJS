@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Preview | Vibe UI',
+  title: 'Preview',
   robots: {
     index: false,
     follow: false,

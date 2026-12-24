@@ -2,19 +2,19 @@
 name: vibe-ui-component
 description: >-
   End-to-end blueprint for designing, structuring, styling, testing, registering,
-  and documenting Vibe UI components, animations, WebGL backgrounds, and blocks.
+  and documenting VibeUIJS components, animations, WebGL backgrounds, and blocks.
   Use whenever the user asks to create, scaffold, refactor, or add a new component
-  to Vibe UI so every design token, aesthetic variant, export, test, registry entry,
+  to VibeUIJS so every design token, aesthetic variant, export, test, registry entry,
   and docs page follows the exact repository conventions.
 ---
 
-# Vibe UI Component Authoring Guide
+# VibeUIJS Component Authoring Guide
 
-Follow this blueprint whenever building or updating a component in Vibe UI (grounded in 35+ existing components across UI primitives, forms, overlays, data/layout, Motion animations, OGL WebGL shaders, and application blocks) so every file stays consistent and passes CI (`pnpm test`, `pnpm lint`, `pnpm build`).
+Follow this blueprint whenever building or updating a component in VibeUIJS (grounded in 35+ existing components across UI primitives, forms, overlays, data/layout, Motion animations, OGL WebGL shaders, and application blocks) so every file stays consistent and passes CI (`pnpm test`, `pnpm lint`, `pnpm build`).
 
 ## Core Design Principles
 
-1. **Copy-and-Paste First**: Every file in `packages/ui/src/components/<name>.tsx` is distributed verbatim via `vibe-ui-kit add <name>`. Keep each component self-contained in one `.tsx` file. Import `cn` from `'../lib/utils'` and sibling components via `'./<name>'` (blocks under `apps/docs/src/components/blocks/` use `'@/components/ui/<name>'`).
+1. **Copy-and-Paste First**: Every file in `packages/ui/src/components/<name>.tsx` is distributed verbatim via `vibeuijs add <name>`. Keep each component self-contained in one `.tsx` file. Import `cn` from `'../lib/utils'` and sibling components via `'./<name>'` (blocks under `apps/docs/src/components/blocks/` use `'@/components/ui/<name>'`).
 2. **Multi-Aesthetic Variants (`tailwind-variants`)**: Define styling with `tv()` and `VariantProps<typeof ...>`.
    - Standard themed preset set: `default`, `glass`, `glow`, `retro`, `cyberpunk`.
    - Use `compoundVariants` in `tv()` when two variant axes interact (e.g., `side` + `variant` in `drawer.tsx`).
@@ -86,7 +86,7 @@ For exact preset recipes, CSS tokens, and category templates (UI primitive, Radi
 
 ### Step 5: Register Category & Build Registry
 - If the item belongs to `animations`, `backgrounds`, or `blocks`, add its slug to both `packages/cli/src/utils/categories.ts` and `packages/registry/src/css-presets.ts` (`components` is the default fallback).
-- Run `pnpm --filter @vibe-ui/registry build` (or `pnpm build`) so `packages/registry/src/index.ts`:
+- Run `pnpm --filter @vibeuijs/registry build` (or `pnpm build`) so `packages/registry/src/index.ts`:
   - Emits `apps/docs/public/registry/components/<name>.json` (with `type`, `title`, `cssVars`, `css`)
   - Updates `apps/docs/public/registry/index.json`, `apps/docs/public/registry.json`, `apps/docs/public/llms.txt`, and `apps/docs/public/mcp.json`
   - Runs `validateRegistry()` to verify zero broken transitive or relative imports.
@@ -104,7 +104,7 @@ See [Docs & Registry Wiring Guide](./references/docs-and-registry.md) for exact 
 
 Run from the repo root (`e:\Vibe-uI`) after completing all steps and confirm 0 errors:
 
-1. `pnpm test` — Vitest suites across `ui`, `cli`, `docs` + `@vibe-ui/registry` validation
+1. `pnpm test` — Vitest suites across `ui`, `cli`, `docs` + `@vibeuijs/registry` validation
 2. `pnpm lint` — ESLint across all workspaces (0 errors, 0 warnings)
 3. `pnpm build` — Registry compilation + CLI TypeScript build + Next.js production build
 4. `pnpm format` — Prettier formatting across workspace files

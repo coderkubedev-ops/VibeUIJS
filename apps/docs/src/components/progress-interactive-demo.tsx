@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Progress, CircularProgress, Slider } from 'vibe-ui'
+import { Progress, CircularProgress, Slider } from '@vibeuijs/ui'
 
 export function ProgressInteractiveDemo() {
   const [value, setValue] = useState([45])

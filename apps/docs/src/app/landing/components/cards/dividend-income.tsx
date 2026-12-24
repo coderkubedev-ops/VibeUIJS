@@ -14,7 +14,7 @@ import {
   ItemGroup,
   ItemTitle,
   ItemDescription,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 const HOLDINGS = [
   {

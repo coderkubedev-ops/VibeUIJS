@@ -30,7 +30,7 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 export function Payments() {
   return (

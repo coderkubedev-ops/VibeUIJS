@@ -15,7 +15,7 @@ describe('Terminal Component', () => {
   it('renders terminal chrome, title, lines, and command text', () => {
     const { container } = render(
       <Terminal title="bash" variant="cyberpunk">
-        <TerminalCommand speed={10}>$ npx vibe-ui-kit init</TerminalCommand>
+        <TerminalCommand speed={10}>$ npx vibeuijs init</TerminalCommand>
         <TerminalLine>Initialized workspace</TerminalLine>
       </Terminal>,
     )
@@ -30,7 +30,7 @@ describe('Terminal Component', () => {
     act(() => {
       vi.advanceTimersByTime(500)
     })
-    expect(screen.getByText('$ npx vibe-ui-kit init')).toBeInTheDocument()
+    expect(screen.getByText('$ npx vibeuijs init')).toBeInTheDocument()
   })
 
   it('forwards ref to the root terminal element', () => {

@@ -171,4 +171,4 @@ Modal Radix primitives (`@radix-ui/react-dialog`) can leave `data-scroll-locked`
 
 ### G. Application Blocks (`apps/docs/src/components/blocks/<blockName>/`)
 - Place entry point at `apps/docs/src/components/blocks/<blockName>/page.tsx` and subviews under `components/` (or sibling `.tsx` files).
-- Import UI primitives via `'@/components/ui/<name>'` (never `'vibe-ui'` or `'../../../packages/ui'`) so `packages/registry/src/index.ts` automatically detects every `registryDependency` and end users can copy/install the block via `vibe-ui-kit add <blockName>`.
+- Import UI primitives via `'@/components/ui/<name>'` (never `'@vibeuijs/ui'` or `'../../../packages/ui'`) so `packages/registry/src/index.ts` automatically detects every `registryDependency` and end users can copy/install the block via `vibeuijs add <blockName>`.

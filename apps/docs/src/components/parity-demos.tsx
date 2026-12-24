@@ -55,7 +55,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   toast,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 const PRESET_LABELS = [
   { variant: 'glass', label: 'Glass', color: 'text-sky-500' },
@@ -407,7 +407,7 @@ export function SonnerBasicDemo() {
           size="sm"
           onClick={() =>
             toast.success('Deployment complete', {
-              description: 'All Vibe UI presets synced cleanly.',
+              description: 'All VibeUIJS presets synced cleanly.',
             })
           }
         >
@@ -751,7 +751,7 @@ export function AnimatedListBasicDemo() {
     <div className="w-full max-w-sm">
       <AnimatedList delay={900}>
         {[
-          { title: 'New component added', desc: 'vibe-ui-kit add animated-beam' },
+          { title: 'New component added', desc: 'vibeuijs add animated-beam' },
           { title: 'Registry verified', desc: 'All items 100% self-contained' },
           { title: 'Theme synced', desc: 'Exported OKLCH tokens cleanly' },
         ].map((item, idx) => (
@@ -816,7 +816,7 @@ export function AnimatedListRealWorldDemo() {
         {[
           { event: 'invoice.paid', detail: '$299.00 • Pro Annual Plan', time: '2s ago' },
           { event: 'deploy.ready', detail: 'production-us-east • v0.1.35', time: '14s ago' },
-          { event: 'member.joined', detail: 'alex@vibe-ui.dev accepted invite', time: '1m ago' },
+          { event: 'member.joined', detail: 'alex@vibeuijs.com accepted invite', time: '1m ago' },
         ].map((item, idx) => (
           <div
             key={idx}
@@ -844,7 +844,7 @@ export function AnimatedListRealWorldDemo() {
 export function OrbitingCirclesBasicDemo() {
   return (
     <div className="relative flex h-64 w-64 items-center justify-center">
-      <span className="text-sm font-bold tracking-tight">Vibe UI</span>
+      <span className="text-sm font-bold tracking-tight">VibeUIJS</span>
       <OrbitingCircles radius={58} duration={16}>
         <Badge>UI</Badge>
         <Badge variant="secondary">CLI</Badge>
@@ -916,8 +916,8 @@ export function OrbitingCirclesRealWorldDemo() {
 
 export function TerminalBasicDemo() {
   return (
-    <Terminal title="vibe-ui-kit">
-      <TerminalCommand>$ npx vibe-ui-kit init --preset glass</TerminalCommand>
+    <Terminal title="vibeuijs">
+      <TerminalCommand>$ npx vibeuijs init --preset glass</TerminalCommand>
       <TerminalLine delay={400}>✓ Created utilities helper</TerminalLine>
       <TerminalLine delay={800}>✓ Configured OKLCH tokens</TerminalLine>
       <TerminalLine delay={1200}>✓ Ready to add components</TerminalLine>
@@ -931,7 +931,7 @@ export function TerminalPresetsDemo() {
       {PRESET_LABELS.map(({ variant, label }) => (
         <Terminal key={variant} variant={variant} title={`${label.toLowerCase()}-shell`}>
           <TerminalCommand>
-            {`$ npx vibe-ui-kit init --preset ${variant}`}
+            {`$ npx vibeuijs init --preset ${variant}`}
           </TerminalCommand>
           <TerminalLine delay={200}>✓ Applied {label} design tokens</TerminalLine>
           <TerminalLine delay={500}>✓ Registry components ready</TerminalLine>
@@ -944,9 +944,9 @@ export function TerminalPresetsDemo() {
 export function TerminalRealWorldDemo() {
   return (
     <Terminal variant="cyberpunk" title="deploy-pipeline.sh" className="max-w-2xl">
-      <TerminalCommand>$ pnpm turbo run build --filter @vibe-ui/docs</TerminalCommand>
-      <TerminalLine delay={300}>• @vibe-ui/registry: Validated 110 self-contained items</TerminalLine>
-      <TerminalLine delay={600}>• vibe-ui-kit: Compiled TypeScript CLI bundle</TerminalLine>
+      <TerminalCommand>$ pnpm turbo run build --filter @vibeuijs/docs</TerminalCommand>
+      <TerminalLine delay={300}>• @vibeuijs/registry: Validated 110 self-contained items</TerminalLine>
+      <TerminalLine delay={600}>• vibeuijs: Compiled TypeScript CLI bundle</TerminalLine>
       <TerminalLine delay={900}>✓ Generating static pages (144/144)</TerminalLine>
       <TerminalLine delay={1200}>✓ Production build finished in 11.4s</TerminalLine>
     </Terminal>

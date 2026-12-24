@@ -1,9 +1,9 @@
 # Manual Setup Guide
 
-If you prefer not to use the CLI, you can manually configure **Vibe UI** into any React project in 4 simple steps.
+If you prefer not to use the CLI, you can manually configure **VibeUIJS** into any React project in 4 simple steps.
 
-<Callout type="warning" title="Important Notice">
-  Do <strong>not</strong> run <code>npm install vibe-ui</code>. The <code>vibe-ui</code> package on npm is an unrelated package. Follow the manual setup steps below.
+<Callout type="info" title="Copy-and-Paste Architecture">
+  VibeUIJS components live directly in your codebase. Prefer the CLI? Run <code>npx vibeuijs init</code> — otherwise, follow the manual setup steps below.
 </Callout>
 
 <Steps>
@@ -54,7 +54,7 @@ Make sure your project's `tsconfig.json` has the `@/*` alias mapped to `./src/*`
 
 <Step title="3. Configure Tailwind CSS Variables">
 
-Add the Vibe UI HSL design tokens and glassmorphism utilities to your main stylesheet (`src/app/globals.css` or `src/index.css`):
+Add the VibeUIJS HSL design tokens and glassmorphism utilities to your main stylesheet (`src/app/globals.css` or `src/index.css`):
 
 ```css
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
@@ -164,9 +164,9 @@ Add the Vibe UI HSL design tokens and glassmorphism utilities to your main style
 
 Create a `src/components/ui/` directory.
 
-You can copy component code directly from the **Code** tab on any component page on the [Vibe UI Documentation](https://vibe-ui-kit.vercel.app/), or fetch raw JSON from the registry at:
+You can copy component code directly from the **Code** tab on any component page on the [VibeUIJS Documentation](https://vibeuijs.com/), or fetch raw JSON from the registry at:
 ```
-https://vibe-ui-kit.vercel.app/registry/components/[component-name].json
+https://vibeuijs.com/registry/components/[component-name].json
 ```
 
 For instance, create `src/components/ui/button.tsx` and paste the Button component source.

@@ -1,6 +1,6 @@
 /*
- * Vibe UI Typeset System
- * Adapted from Vibe UI typeset.css
+ * VibeUIJS Typeset System
+ * Adapted from VibeUIJS typeset.css
  * Provides consistent typography rhythm for documentation content.
  */
 
@@ -301,7 +301,7 @@
       caption-side: bottom;
     }
 
-    /* Modern Vibe UI & Magic UI Tables. */
+    /* Modern VibeUIJS & Magic UI Tables. */
     &:where(table) {
       width: 100%;
       max-width: 100%;

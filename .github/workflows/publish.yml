@@ -39,12 +39,12 @@ jobs:
       - name: Build monorepo
         run: pnpm build
 
-      - name: Publish Vibe UI to NPM
-        run: pnpm --filter vibe-ui publish --no-git-checks
+      - name: Publish @vibeuijs/ui to NPM
+        run: pnpm --filter @vibeuijs/ui publish --no-git-checks
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
-      - name: Publish Vibe UI Kit (CLI) to NPM
-        run: pnpm --filter vibe-ui-kit publish --no-git-checks
+      - name: Publish VibeUIJS (CLI) to NPM
+        run: pnpm --filter vibeuijs publish --no-git-checks
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

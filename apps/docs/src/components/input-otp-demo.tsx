@@ -6,7 +6,7 @@ import {
   InputOTPGroup,
   InputOTPSlot,
   InputOTPSeparator,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 // 1. 4-Digit
 export function OTP4Digit() {

@@ -5,14 +5,14 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 export function CarouselDemoCard() {
   return (

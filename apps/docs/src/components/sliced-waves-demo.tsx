@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { SlicedWaves } from 'vibe-ui'
+import { SlicedWaves } from '@vibeuijs/ui'
 
 // 1. Basic Demo with Centered Glass Card (Pink / Purple theme)
 export function SlicedWavesBasicDemo() {

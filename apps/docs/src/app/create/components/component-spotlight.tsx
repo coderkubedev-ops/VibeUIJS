@@ -61,7 +61,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   toast,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 import type { VibeStyleName } from '../../../lib/vibe-preset'
 
 export interface ExplorerItemMeta {
@@ -140,7 +140,7 @@ export function ComponentSpotlight({
 }) {
   const [toggleVal, setToggleVal] = useState('center')
   const [sliderVal, setSliderVal] = useState([62])
-  const [email, setEmail] = useState('design@vibe-ui.dev')
+  const [email, setEmail] = useState('design@vibeuijs.com')
 
   const selectableItems = CREATE_EXPLORER_ITEMS.filter((i) => i.id !== 'all')
   const currentIdx = selectableItems.findIndex((i) => i.id === itemId)
@@ -361,7 +361,7 @@ export function ComponentSpotlight({
                 variant={variant}
                 onClick={() =>
                   toast.success('Deployment succeeded', {
-                    description: 'Vibe UI preset applied across 12 components.',
+                    description: 'VibeUIJS preset applied across 12 components.',
                   })
                 }
               >
@@ -371,7 +371,7 @@ export function ComponentSpotlight({
                 variant="outline"
                 onClick={() =>
                   toast.info('CLI Command Ready', {
-                    description: 'Run npx vibe-ui-kit init --preset ...',
+                    description: 'Run npx vibeuijs init --preset ...',
                   })
                 }
               >
@@ -423,7 +423,7 @@ export function ComponentSpotlight({
 
         {currentMeta.id === 'orbiting-circles' && (
           <div className="relative flex h-72 w-72 items-center justify-center">
-            <span className="text-sm font-bold tracking-tight">Vibe UI</span>
+            <span className="text-sm font-bold tracking-tight">VibeUIJS</span>
             <OrbitingCircles radius={64} duration={16}>
               <Badge variant={variant}>UI</Badge>
               <Badge variant={variant}>CSS</Badge>
@@ -437,8 +437,8 @@ export function ComponentSpotlight({
         )}
 
         {currentMeta.id === 'terminal' && (
-          <Terminal variant={variant} title="vibe-ui-kit">
-            <TerminalCommand>$ npx vibe-ui-kit init --preset glass</TerminalCommand>
+          <Terminal variant={variant} title="vibeuijs">
+            <TerminalCommand>$ npx vibeuijs init --preset glass</TerminalCommand>
             <TerminalLine delay={400}>✓ Created utilities helper</TerminalLine>
             <TerminalLine delay={800}>✓ Configured OKLCH tokens in globals.css</TerminalLine>
             <TerminalLine delay={1200}>✓ Installed dependencies</TerminalLine>

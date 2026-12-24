@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Toggle } from 'vibe-ui'
+import { Toggle } from '@vibeuijs/ui'
 import {
   Heart,
   Bold,

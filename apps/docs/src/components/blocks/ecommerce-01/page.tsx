@@ -253,7 +253,7 @@ export default function Ecommerce01Page() {
                 },
                 {
                   id: 'vibe-studio-speaker',
-                  name: 'Vibe Studio Speakers',
+                  name: 'VibeUIJS Studio Speakers',
                   price: 229,
                   desc: 'Sleek active bookshelf studio monitors with integrated dual class-D amps.',
                   badge: 'New Release',
@@ -510,7 +510,7 @@ export default function Ecommerce01Page() {
                 },
                 {
                   id: 'vibe-studio-earphones',
-                  name: 'Vibe Studio Buds',
+                  name: 'VibeUIJS Studio Buds',
                   price: 119,
                   originalPrice: 149,
                   desc: 'High-accuracy monitors with double dynamic armatures, gold jack connections.',

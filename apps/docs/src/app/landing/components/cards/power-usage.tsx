@@ -8,7 +8,7 @@ import {
   CardHeader,
   CardTitle,
   Separator,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 const chartData = [
   { hour: '6a', usage: 1.2 },

@@ -1,9 +1,9 @@
 {
-  "name": "vibe-ui",
+  "name": "@vibeuijs/ui",
   "version": "0.1.14",
-  "description": "A beautiful, modern, and accessible React component library built with Tailwind CSS, Radix UI, and Tailwind Variants featuring 110+ accessible components, animations, WebGL shaders, and application blocks.",
+  "description": "A beautiful, modern, and accessible React component library built with Tailwind CSS, Radix UI, and Tailwind Variants featuring 110+ accessible components, animations, WebGL shaders, and application blocks for VibeUIJS.",
   "license": "MIT",
-  "homepage": "https://vibe-ui-kit.vercel.app/",
+  "homepage": "https://vibeuijs.com/",
   "repository": {
     "type": "git",
     "url": "https://github.com/jenishCoderkube/Vibe-uI.git",

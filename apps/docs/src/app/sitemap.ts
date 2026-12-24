@@ -15,7 +15,7 @@ function getFileLastModified(filePath: string, fallback: Date): Date {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://vibe-ui-kit.vercel.app'
+  const baseUrl = 'https://vibeuijs.com'
   const defaultLastModified = new Date('2026-10-05T00:00:00Z')
   const appDir = path.join(process.cwd(), 'src/app')
 
@@ -85,6 +85,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/create`,
+      lastModified: getFileLastModified(
+        path.join(appDir, 'create/page.tsx'),
+        defaultLastModified,
+      ),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/contact`,
       lastModified: getFileLastModified(
         path.join(appDir, 'contact/page.tsx'),
@@ -134,13 +143,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return results
   }
 
+  // Redirected routes must not appear in sitemap.xml (/docs/components redirects 308 -> /docs/components/accordion)
+  const excludedPaths = new Set(['/docs/components'])
+
   try {
     const docEntries = getMdxFiles(docsDir)
     for (const { route: docPath, mtime } of docEntries) {
+      if (excludedPaths.has(docPath)) continue
       if (routes.some((r) => r.url === `${baseUrl}${docPath}`)) continue
 
       const isHub =
-        docPath === '/docs/components' ||
         docPath === '/docs/animations' ||
         docPath === '/docs/backgrounds'
       const isComponent = docPath.startsWith('/docs/components/')

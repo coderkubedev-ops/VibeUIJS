@@ -1,15 +1,15 @@
-# Getting Started with Vibe UI 🌟
+# Getting Started with VibeUIJS 🌟
 
-Welcome to **Vibe UI**! This guide walks you through integrating our premium, themed component library into your React & Tailwind CSS project.
+Welcome to **VibeUIJS**! This guide walks you through integrating our premium, themed component library into your React & Tailwind CSS project.
 
 ---
 
 > [!WARNING]
-> **Important Notice:** Do **not** run `npm i vibe-ui`. The `vibe-ui` package on npm is an unrelated package. Vibe UI is a copy-and-paste component system powered by the official CLI: **`npx vibe-ui-kit`**.
+> **Important Notice:** Use the official **VibeUIJS** CLI (`npx vibeuijs`) or `@vibeuijs/ui` package. Components are copied directly into your codebase with zero lock-in.
 
 ## Prerequisites
 
-Before initializing Vibe UI, make sure your project meets the following setup requirements:
+Before initializing VibeUIJS, make sure your project meets the following setup requirements:
 
 - **Framework**: React 18+ (Next.js, Vite, etc.)
 - **Styling**: Tailwind CSS (v4 is recommended, but v3 is fully supported)
@@ -20,12 +20,12 @@ Before initializing Vibe UI, make sure your project meets the following setup re
 
 ## Installation Steps
 
-### Step 1: Initialize Vibe UI
+### Step 1: Initialize VibeUIJS
 
 Open your project terminal and run the initializer command:
 
 ```bash
-npx vibe-ui-kit init
+npx vibeuijs init
 ```
 
 #### What this does:
@@ -44,7 +44,7 @@ npx vibe-ui-kit init
 > Skip interactive prompts with `--yes`, or apply a custom design system exported from `/create` (`--preset v...` or a named style like `glass`, `glow`, `retro`, `cyberpunk`):
 >
 > ```bash
-> npx vibe-ui-kit init --yes --preset glass
+> npx vibeuijs init --yes --preset glass
 > ```
 
 ---
@@ -54,18 +54,18 @@ npx vibe-ui-kit init
 Once initialized, you can add components to your project on-demand using the `add` command:
 
 ```bash
-npx vibe-ui-kit add [component-name]
+npx vibeuijs add [component-name]
 ```
 
 For example, to install the **Button**, **Switch**, and **Badge** components, run:
 
 ```bash
-npx vibe-ui-kit add button switch badge
+npx vibeuijs add button switch badge
 ```
 
 #### What this does:
 
-- Downloads the latest source code from the Vibe UI registry.
+- Downloads the latest source code from the VibeUIJS registry.
 - Places components directly into your local directory (e.g. `src/components/ui/`).
 - Automatically resolves and installs any unique subcomponent dependencies or package-level requirements.
 
@@ -73,7 +73,7 @@ npx vibe-ui-kit add button switch badge
 
 ### Step 3: Usage & Theme Presets
 
-Because Vibe UI components are written directly into your project's component folders, you can import and use them like standard components:
+Because VibeUIJS components are written directly into your project's component folders, you can import and use them like standard components:
 
 ```tsx
 import { Button } from '@/components/ui/button'
@@ -106,7 +106,7 @@ export default function Home() {
 The components are bound to your Tailwind CSS variables (`--primary`, `--radius`, `--chart-1..5`, and `--font-sans`). You can generate a custom OKLCH theme visually in the **`/create` Design System Builder**, copy its `--preset` code, and install it cleanly:
 
 ```bash
-npx vibe-ui-kit init --preset <your-preset-code>
+npx vibeuijs init --preset <your-preset-code>
 ```
 
 Or configure your CSS tokens directly inside `globals.css`:
@@ -118,4 +118,4 @@ Or configure your CSS tokens directly inside `globals.css`:
 }
 ```
 
-Enjoy building beautiful interfaces with Vibe UI! 🚀
+Enjoy building beautiful interfaces with VibeUIJS! 🚀

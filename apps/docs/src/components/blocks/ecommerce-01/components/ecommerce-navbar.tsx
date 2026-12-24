@@ -116,7 +116,7 @@ export function EcommerceNavbar({
     },
     {
       id: 'vibe-studio-speaker',
-      name: 'Vibe Studio Speakers',
+      name: 'VibeUIJS Studio Speakers',
       price: 229,
       image: 'https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?q=80&w=400&auto=format&fit=crop',
       href: '/preview/ecommerce-02',
@@ -151,7 +151,7 @@ export function EcommerceNavbar({
     },
     {
       id: 'vibe-studio-earphones',
-      name: 'Vibe Studio Buds',
+      name: 'VibeUIJS Studio Buds',
       price: 119,
       image: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?q=80&w=400&auto=format&fit=crop',
       href: '/preview/ecommerce-02',

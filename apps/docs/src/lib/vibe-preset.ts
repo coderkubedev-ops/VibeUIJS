@@ -165,7 +165,7 @@ export const CURATED_PRESETS: Array<{
 }> = [
   {
     name: 'Vibe Violet',
-    description: 'Signature Vibe UI studio aesthetic',
+    description: 'Signature VibeUIJS studio aesthetic',
     config: { style: 'default', baseColor: 'neutral', theme: 'violet', chartColor: 'cyan', font: 'geist', fontHeading: 'inherit', radius: 'default' },
   },
   {

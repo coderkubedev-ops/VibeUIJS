@@ -5,9 +5,9 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from 'vibe-ui'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from 'vibe-ui'
-import { Input, Label, Button } from 'vibe-ui'
+} from '@vibeuijs/ui'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@vibeuijs/ui'
+import { Input, Label, Button } from '@vibeuijs/ui'
 
 export function TabsDemoCard() {
   return (

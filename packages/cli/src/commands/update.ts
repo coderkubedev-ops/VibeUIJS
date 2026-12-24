@@ -10,7 +10,7 @@ export function registerUpdateCommand(program: Command): void {
   program
     .command('update [components...]')
     .description(
-      'Update installed Vibe UI components to the latest registry version',
+      'Update installed VibeUIJS components to the latest registry version',
     )
     .option('-a, --all', 'Update all installed components without prompting')
     .option('-y, --yes', 'Skip confirmation prompts')

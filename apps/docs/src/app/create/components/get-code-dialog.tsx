@@ -38,8 +38,8 @@ export function GetCodeDialog({
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
 
   const cssOutput = useMemo(() => generateVibeThemeCss(config), [config])
-  const cliInitCommand = `${PM_RUNNERS[pm]} vibe-ui-kit@latest init --preset ${presetCode}`
-  const cliAddCommand = `${PM_RUNNERS[pm]} vibe-ui-kit@latest add card button badge field input-group slider select progress switch`
+  const cliInitCommand = `${PM_RUNNERS[pm]} vibeuijs@latest init --preset ${presetCode}`
+  const cliAddCommand = `${PM_RUNNERS[pm]} vibeuijs@latest add card button badge field input-group slider select progress switch`
 
   const usageSnippet = useMemo(
     () => `import {
@@ -51,14 +51,14 @@ export function GetCodeDialog({
   CardFooter,
   Button,
   Badge,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 export function ExampleCard() {
   return (
     <Card variant="${config.style}">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle>Vibe UI Preset</CardTitle>
+          <CardTitle>VibeUIJS Preset</CardTitle>
           <Badge variant="${config.style}">${STYLE_META[config.style].label}</Badge>
         </div>
         <CardDescription>
@@ -92,7 +92,7 @@ export function ExampleCard() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `vibe-ui-${presetCode}.css`
+    a.download = `vibeuijs-${presetCode}.css`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -105,7 +105,7 @@ export function ExampleCard() {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Export Vibe UI Preset Code"
+        aria-label="Export VibeUIJS Preset Code"
         style={{
           backgroundColor: isDark ? '#141418' : '#ffffff',
           color: isDark ? '#f4f4f5' : '#09090b',
@@ -123,7 +123,7 @@ export function ExampleCard() {
         >
           <div>
             <div className="flex items-center gap-2.5">
-              <h2 className="text-base font-bold">Export Vibe UI System</h2>
+              <h2 className="text-base font-bold">Export VibeUIJS System</h2>
               <span
                 style={{
                   backgroundColor: isDark
@@ -217,7 +217,7 @@ export function ExampleCard() {
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs font-semibold">
                   <Terminal className="h-4 w-4 text-violet-500" />
-                  <span>1. Initialize Vibe UI with your preset</span>
+                  <span>1. Initialize VibeUIJS with your preset</span>
                 </div>
                 <div
                   style={{
@@ -395,7 +395,7 @@ export function ExampleCard() {
                   <code className="font-mono">
                     variant=&quot;{config.style}&quot;
                   </code>{' '}
-                  to any Vibe UI primitive to unlock full aesthetic styling.
+                  to any VibeUIJS primitive to unlock full aesthetic styling.
                 </span>
                 <button
                   type="button"

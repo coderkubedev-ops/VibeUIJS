@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Scanner } from 'vibe-ui'
+import { Scanner } from '@vibeuijs/ui'
 
 // 1. Basic Cyber Blue Scan
 export function ScannerBasicDemo() {

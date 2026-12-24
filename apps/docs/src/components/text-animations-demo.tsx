@@ -36,7 +36,7 @@ import {
   Text3DFlip,
   TextAnimate,
   VideoText,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 // HyperText Demos
 export function HyperTextBasicDemo() {
@@ -135,7 +135,7 @@ export function HyperTextTerminalDemo() {
 export function WordRotateDemo() {
   return (
     <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-4xl sm:text-6xl font-extrabold tracking-tighter text-foreground leading-none">
-      <span>Vibe UI is</span>
+      <span>VibeUIJS is</span>
       <WordRotate
         words={['interactive', 'premium', 'dynamic', 'animated', 'responsive']}
         className="text-primary font-black"
@@ -199,7 +199,7 @@ export function SparklesTextCustomDemo() {
 export function TextRevealDemo() {
   return (
     <div className="w-full relative">
-      <TextReveal children="Vibe UI brings your static user interfaces to life with premium, smooth text transitions." />
+      <TextReveal children="VibeUIJS brings your static user interfaces to life with premium, smooth text transitions." />
     </div>
   )
 }
@@ -208,7 +208,7 @@ export function TextRevealDemo() {
 export function AuroraTextDemo() {
   return (
     <h1 className="text-5xl sm:text-7xl font-extrabold tracking-tighter text-center select-none text-foreground leading-none">
-      Experience the <AuroraText>Vibe UI</AuroraText>
+      Experience the <AuroraText>VibeUIJS</AuroraText>
     </h1>
   )
 }
@@ -230,7 +230,7 @@ export function AnimatedShinyTextDemo() {
     <div className="z-10 flex items-center justify-center">
       <div className="group rounded-full border border-black/5 bg-neutral-100 dark:border-white/5 dark:bg-neutral-900 px-5 py-2 transition-all ease-in hover:cursor-pointer hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 animate-shiny-text bg-size-[100px_100%] bg-clip-text">
         <AnimatedShinyText className="inline-flex items-center justify-center transition ease-out hover:text-neutral-600 hover:duration-300 hover:dark:text-neutral-400 font-bold text-base sm:text-lg">
-          <span>✨ Introducing Vibe UI Shimmer</span>
+          <span>✨ Introducing VibeUIJS Shimmer</span>
         </AnimatedShinyText>
       </div>
     </div>
@@ -264,7 +264,7 @@ export function SpinningTextBadgeDemo() {
         duration={12}
         className="text-muted-foreground font-semibold text-xs sm:text-sm tracking-widest uppercase font-mono"
       >
-        {'• vibe ui design system • premium components '}
+        {'• vibeuijs design system • premium components '}
       </SpinningText>
 
       {/* Inner Circle (Counter-Clockwise) */}
@@ -711,7 +711,7 @@ export function NumberTickerMilestonesDemo() {
 export function AnimatedGradientTextDemo() {
   return (
     <AnimatedGradientText className="text-5xl sm:text-7xl font-extrabold tracking-tighter leading-none">
-      ✨ Introducing Vibe UI Gradient
+      ✨ Introducing VibeUIJS Gradient
     </AnimatedGradientText>
   )
 }
@@ -777,7 +777,7 @@ export function DiaTextRevealNeonDemo() {
 export function KineticTextDemo() {
   return (
     <KineticText
-      text="VIBE UI"
+      text="VIBEUIJS"
       className="text-6xl sm:text-7xl md:text-8xl font-extrabold tracking-tighter leading-none text-foreground"
     />
   )
@@ -816,7 +816,7 @@ export function LineShadowTextDemo() {
   return (
     <div className="flex min-h-[160px] w-full items-center justify-center text-center overflow-hidden p-4">
       <h1 className="text-6xl font-extrabold tracking-tighter sm:text-7xl md:text-8xl leading-none text-foreground select-none">
-        <LineShadowText shadowColor="#3b82f6">Vibe UI</LineShadowText>
+        <LineShadowText shadowColor="#3b82f6">VibeUIJS</LineShadowText>
       </h1>
     </div>
   )
@@ -827,7 +827,7 @@ export function LineShadowTextLeftDemo() {
     <div className="flex min-h-[160px] w-full items-center justify-center text-center overflow-hidden p-4">
       <h1 className="text-6xl font-extrabold tracking-tighter sm:text-7xl md:text-8xl leading-none text-foreground select-none">
         <LineShadowText shadowColor="#ec4899" direction="left">
-          Vibe UI
+          VibeUIJS
         </LineShadowText>
       </h1>
     </div>
@@ -839,7 +839,7 @@ export function LineShadowTextRightToLeftDemo() {
     <div className="flex min-h-[160px] w-full items-center justify-center text-center overflow-hidden p-4">
       <h1 className="text-6xl font-extrabold tracking-tighter sm:text-7xl md:text-8xl leading-none text-foreground select-none">
         <LineShadowText shadowColor="#10b981" animateDirection="right-to-left">
-          Vibe UI
+          VibeUIJS
         </LineShadowText>
       </h1>
     </div>
@@ -884,7 +884,7 @@ export function VideoTextDemo() {
   return (
     <div className="relative h-[200px] w-full flex items-center justify-center text-center">
       <VideoText src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
-        VIBE UI
+        VIBEUIJS
       </VideoText>
     </div>
   )

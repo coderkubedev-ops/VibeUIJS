@@ -5,8 +5,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from 'vibe-ui'
-import { Progress } from 'vibe-ui'
+} from '@vibeuijs/ui'
+import { Progress } from '@vibeuijs/ui'
 import { Download } from 'lucide-react'
 
 export function ProgressDemoCard() {

@@ -1,14 +1,14 @@
 'use client'
 
 import React, { useState } from 'react'
-import { TypingAnimation } from 'vibe-ui'
+import { TypingAnimation } from '@vibeuijs/ui'
 
 // 1. Basic Typing Animation
 export function TypingAnimationBasicDemo() {
   return (
     <div className="w-full flex items-center justify-center p-8 bg-zinc-950/20 rounded-xl border border-white/5 font-sans">
       <TypingAnimation className="text-3xl text-white font-bold tracking-tight">
-        Vibe UI text animation.
+        VibeUIJS text animation.
       </TypingAnimation>
     </div>
   )

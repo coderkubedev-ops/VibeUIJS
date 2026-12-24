@@ -145,7 +145,7 @@ export function registerAddCommand(program: Command): void {
               }
               isConfigLoaded = true
             } else if (config.language && config.paths) {
-              // Custom vibe-ui-kit configuration structure
+              // Custom VibeUIJS CLI configuration structure
               language = config.language
               componentPathInput = config.paths.components
               utilsPathInput = config.paths.utils

@@ -10,7 +10,7 @@ import {
   CardFooter,
   Calendar,
   Button,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 export function BookingCard() {
   const [date, setDate] = React.useState<Date | undefined>(new Date())

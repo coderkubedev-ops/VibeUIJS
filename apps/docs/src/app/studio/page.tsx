@@ -29,7 +29,7 @@ import {
   ButtonGroup,
   ButtonGroupItem,
   Lightfall,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 // Reusable card element for parameters inside the Studio sidebar (Theme-aware)
 const ParameterCard = ({
@@ -522,7 +522,7 @@ export default function LightTunnelDemo() {
       ${
         showDemoContent
           ? `<div className="relative z-10 text-white font-extrabold text-xl">
-        Vibe UI
+        VibeUIJS
       </div>`
           : ''
       }
@@ -557,7 +557,7 @@ export default function WebThreadsDemo() {
       ${
         showDemoContent
           ? `<div className="relative z-10 text-white font-extrabold text-xl">
-        Vibe UI
+        VibeUIJS
       </div>`
           : ''
       }
@@ -594,7 +594,7 @@ export default function SlicedWavesDemo() {
       ${
         showDemoContent
           ? `<div className="relative z-10 text-white font-extrabold text-xl">
-        Vibe UI
+        VibeUIJS
       </div>`
           : ''
       }
@@ -632,7 +632,7 @@ export default function ScannerDemo() {
       ${
         showDemoContent
           ? `<div className="relative z-10 text-white font-extrabold text-xl">
-        Vibe UI
+        VibeUIJS
       </div>`
           : ''
       }
@@ -668,7 +668,7 @@ export default function LightfallDemo() {
       ${
         showDemoContent
           ? `<div className="relative z-10 text-white font-extrabold text-xl">
-        Vibe UI
+        VibeUIJS
       </div>`
           : ''
       }
@@ -758,7 +758,7 @@ export default function LightfallDemo() {
           </Button>
           <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-800" />
           <h1 className="text-xs font-extrabold tracking-widest uppercase bg-gradient-to-r from-purple-600 via-indigo-500 to-pink-600 dark:from-purple-400 dark:via-indigo-300 dark:to-pink-400 bg-clip-text text-transparent select-none">
-            Vibe Studio
+            VibeUIJS Studio
           </h1>
         </div>
 
@@ -1442,7 +1442,7 @@ export default function LightfallDemo() {
           {showDemoContent && (
             <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none select-none">
               <span className="text-zinc-900 dark:text-white font-extrabold text-6xl tracking-tight opacity-90 drop-shadow-[0_4px_12px_rgba(0,0,0,0.15)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
-                Vibe UI
+                VibeUIJS
               </span>
             </div>
           )}

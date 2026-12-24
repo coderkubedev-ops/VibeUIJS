@@ -416,8 +416,8 @@ export default function Dashboard01Page() {
                 <div className="flex items-center gap-3 p-2.5">
                   <Avatar className="h-9 w-9 shrink-0">
                     <AvatarImage
-                      src="https://github.com/vibeui.png"
-                      alt="vibe ui"
+                      src="https://github.com/jenishCoderkube/Vibe-uI.png"
+                      alt="vibeuijs"
                     />
                     <AvatarFallback className="bg-muted-foreground/10 text-foreground font-bold text-sm">
                       VU
@@ -425,7 +425,7 @@ export default function Dashboard01Page() {
                   </Avatar>
                   <div className="flex flex-col min-w-0 leading-tight">
                     <span className="text-xs font-bold text-foreground truncate">
-                      vibe ui
+                      VibeUIJS
                     </span>
                     <span className="text-[10px] text-muted-foreground truncate">
                       m@example.com

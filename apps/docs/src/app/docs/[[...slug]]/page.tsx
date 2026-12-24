@@ -265,7 +265,7 @@ import {
   InputGroupText,
   InputGroupInput,
   InputGroupTextarea,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 import {
   AreaChartDemo,
   StackedAreaChartDemo,
@@ -858,7 +858,7 @@ const DrawerDemoMobileNav = () => {
         <div>
           <DrawerHeader className="text-left border-b border-border pb-4">
             <DrawerTitle className="font-black text-lg">
-              VIBE UI KIT
+              VIBEUIJS
             </DrawerTitle>
             <DrawerDescription>v0.1.4 Documentation Menu</DrawerDescription>
           </DrawerHeader>
@@ -1153,7 +1153,7 @@ const DrawerDemoChatTicket = () => {
               <span className="font-semibold block text-[10px] text-muted-foreground">
                 Support Agent
               </span>
-              How can we assist you with Vibe UI registration today?
+              How can we assist you with VibeUIJS registration today?
             </div>
             <div className="bg-primary/10 border border-primary/20 p-2.5 rounded-lg w-3/4 ml-auto text-right">
               <span className="font-semibold block text-[10px] text-primary/60">
@@ -1194,7 +1194,7 @@ const DrawerDemoInvoiceSummary = () => {
           </DrawerHeader>
           <div className="py-4 space-y-2 text-xs text-left px-4">
             <div className="flex justify-between">
-              <span>Vibe UI Enterprise Premium License (Monthly)</span>
+              <span>VibeUIJS Enterprise Premium License (Monthly)</span>
               <span>$49.00</span>
             </div>
             <div className="flex justify-between">
@@ -2638,11 +2638,27 @@ export async function generateStaticParams() {
   return params
 }
 
+function formatSeoDescription(raw: string, maxLength = 160): string {
+  const plain = raw
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+  if (plain.length <= maxLength) return plain
+  const truncated = plain.slice(0, maxLength - 1)
+  const lastSpace = truncated.lastIndexOf(' ')
+  return (lastSpace > 80 ? truncated.slice(0, lastSpace) : truncated).trim() + '…'
+}
+
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const resolvedParams = await params
-  const slug = resolvedParams.slug || ['introduction']
+  const isDocsRootAlias = !resolvedParams.slug || resolvedParams.slug.length === 0
+  const slug = isDocsRootAlias ? ['introduction'] : resolvedParams.slug!
 
   const docsDir = path.resolve(process.cwd(), 'src/content/docs')
   const mdxPath = path.resolve(docsDir, `${slug.join('/')}.mdx`)
@@ -2675,8 +2691,10 @@ export async function generateMetadata({
     const remaining = fileContent.slice(h1Match.index! + h1Match[0].length)
     const firstParaMatch = remaining.match(/^\s*([A-Za-z].*)/m)
     if (firstParaMatch) {
-      description = firstParaMatch[1].trim()
+      description = formatSeoDescription(firstParaMatch[1].trim())
     }
+  } else {
+    description = formatSeoDescription(description)
   }
 
   const category = slug.length > 1 ? slug[0] : 'Docs'
@@ -2686,7 +2704,7 @@ export async function generateMetadata({
     slug.length === 1 && slug[0] === 'introduction'
       ? '/docs/introduction'
       : `/docs/${slug.join('/')}`
-  const canonicalUrl = `https://vibe-ui-kit.vercel.app${canonicalPath}`
+  const canonicalUrl = `https://vibeuijs.com${canonicalPath}`
 
   const isComponent = slug[0] === 'components'
   const isAnimation = slug[0] === 'animations'
@@ -2705,7 +2723,7 @@ export async function generateMetadata({
 
   const pageTitle = `${title} - React & Tailwind CSS ${roleTitle}`
 
-  const ogUrl = `https://vibe-ui-kit.vercel.app/api/og?title=${encodeURIComponent(
+  const ogUrl = `https://vibeuijs.com/api/og?title=${encodeURIComponent(
     title,
   )}&category=${encodeURIComponent(categoryCapitalized)}&desc=${encodeURIComponent(
     description.slice(0, 120),
@@ -2714,10 +2732,18 @@ export async function generateMetadata({
   return {
     title: pageTitle,
     description: description,
+    ...(isDocsRootAlias
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+          },
+        }
+      : {}),
     keywords: [
-      'vibe ui',
-      'vibe ui kit',
-      `vibe ui ${title.toLowerCase()}`,
+      'vibeuijs',
+      'VibeUIJS kit',
+      `VibeUIJS ${title.toLowerCase()}`,
       `${title.toLowerCase()} react`,
       `${title.toLowerCase()} tailwind`,
       `${title.toLowerCase()} tailwind css`,
@@ -2739,16 +2765,16 @@ export async function generateMetadata({
       description: description,
       url: canonicalUrl,
       type: 'article',
-      siteName: 'Vibe UI',
+      siteName: 'VibeUIJS',
       authors: ['https://github.com/jenishCoderkube'],
       section: categoryCapitalized,
-      tags: [title, 'React', 'Tailwind CSS', 'Vibe UI', 'Next.js'],
+      tags: [title, 'React', 'Tailwind CSS', 'VibeUIJS', 'Next.js'],
       images: [
         {
           url: ogUrl,
           width: 1200,
           height: 630,
-          alt: `${title} - Vibe UI`,
+          alt: `${title} - VibeUIJS`,
         },
       ],
     },
@@ -2756,6 +2782,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: pageTitle,
       description: description,
+      creator: '@vibeuijs',
       images: [ogUrl],
     },
   }
@@ -2804,6 +2831,40 @@ export default async function DocsPage({ params }: PageProps) {
     if (slug[0] === 'animations') groupTitle = 'Animations'
     else if (slug[0] === 'backgrounds') groupTitle = 'Backgrounds'
 
+    const breadcrumbCategory =
+      slug[0] === 'components'
+        ? {
+            name: 'Components',
+            item: 'https://vibeuijs.com/docs/components/accordion',
+          }
+        : slug[0] === 'animations'
+          ? {
+              name: 'Animations',
+              item: 'https://vibeuijs.com/docs/animations',
+            }
+          : slug[0] === 'backgrounds'
+            ? {
+                name: 'Backgrounds',
+                item: 'https://vibeuijs.com/docs/backgrounds',
+              }
+            : slug[0] === 'blocks'
+              ? {
+                  name: 'Blocks',
+                  item: 'https://vibeuijs.com/blocks',
+                }
+              : {
+                  name: 'Documentation',
+                  item: 'https://vibeuijs.com/docs/introduction',
+                }
+
+    const seoDescription = formatSeoDescription(description)
+    const canonicalDocUrl = `https://vibeuijs.com/docs/${slug.join('/')}`
+    const docOgUrl = `https://vibeuijs.com/api/og?title=${encodeURIComponent(
+      title,
+    )}&category=${encodeURIComponent(breadcrumbCategory.name)}&desc=${encodeURIComponent(
+      seoDescription.slice(0, 120),
+    )}`
+
     const componentNavItems =
       docsConfig.sidebarNav.find((group) => group.title === groupTitle)
         ?.items || []
@@ -2843,26 +2904,42 @@ export default async function DocsPage({ params }: PageProps) {
                     __html: JSON.stringify({
                       '@context': 'https://schema.org',
                       '@type': 'BreadcrumbList',
-                      itemListElement: [
-                        {
-                          '@type': 'ListItem',
-                          position: 1,
-                          name: 'Home',
-                          item: 'https://vibe-ui-kit.vercel.app',
-                        },
-                        {
-                          '@type': 'ListItem',
-                          position: 2,
-                          name: groupTitle,
-                          item: `https://vibe-ui-kit.vercel.app/docs/${slug[0] || 'introduction'}`,
-                        },
-                        {
-                          '@type': 'ListItem',
-                          position: 3,
-                          name: title,
-                          item: `https://vibe-ui-kit.vercel.app/docs/${slug.join('/')}`,
-                        },
-                      ],
+                      itemListElement:
+                        slug.length > 1
+                          ? [
+                              {
+                                '@type': 'ListItem',
+                                position: 1,
+                                name: 'Home',
+                                item: 'https://vibeuijs.com',
+                              },
+                              {
+                                '@type': 'ListItem',
+                                position: 2,
+                                name: breadcrumbCategory.name,
+                                item: breadcrumbCategory.item,
+                              },
+                              {
+                                '@type': 'ListItem',
+                                position: 3,
+                                name: title,
+                                item: canonicalDocUrl,
+                              },
+                            ]
+                          : [
+                              {
+                                '@type': 'ListItem',
+                                position: 1,
+                                name: 'Home',
+                                item: 'https://vibeuijs.com',
+                              },
+                              {
+                                '@type': 'ListItem',
+                                position: 2,
+                                name: title,
+                                item: canonicalDocUrl,
+                              },
+                            ],
                     }),
                   }}
                 />
@@ -2873,8 +2950,10 @@ export default async function DocsPage({ params }: PageProps) {
                       '@context': 'https://schema.org',
                       '@type': 'TechArticle',
                       headline: `${title} - React & Tailwind CSS Component`,
-                      description: description,
-                      url: `https://vibe-ui-kit.vercel.app/docs/${slug.join('/')}`,
+                      description: seoDescription,
+                      image: docOgUrl,
+                      mainEntityOfPage: canonicalDocUrl,
+                      url: canonicalDocUrl,
                       author: {
                         '@type': 'Person',
                         name: 'Jenish Sabhadiya',
@@ -2882,8 +2961,12 @@ export default async function DocsPage({ params }: PageProps) {
                       },
                       publisher: {
                         '@type': 'Organization',
-                        name: 'Vibe UI',
-                        url: 'https://vibe-ui-kit.vercel.app',
+                        name: 'VibeUIJS',
+                        url: 'https://vibeuijs.com',
+                        logo: {
+                          '@type': 'ImageObject',
+                          url: 'https://vibeuijs.com/icon.svg',
+                        },
                       },
                     }),
                   }}
@@ -2897,26 +2980,26 @@ export default async function DocsPage({ params }: PageProps) {
                       mainEntity: [
                         {
                           '@type': 'Question',
-                          name: `How do I install the Vibe UI ${title} component?`,
+                          name: `How do I install the VibeUIJS ${title} component?`,
                           acceptedAnswer: {
                             '@type': 'Answer',
-                            text: `You can install ${title} into your React or Next.js project using the Vibe UI CLI: run "npx vibe-ui-kit add ${slug[slug.length - 1]}" in your terminal.`,
+                            text: `You can install ${title} into your React or Next.js project using the VibeUIJS CLI: run "npx vibeuijs add ${slug[slug.length - 1]}" in your terminal.`,
                           },
                         },
                         {
                           '@type': 'Question',
-                          name: `Does Vibe UI ${title} support Tailwind CSS v4?`,
+                          name: `Does VibeUIJS ${title} support Tailwind CSS v4?`,
                           acceptedAnswer: {
                             '@type': 'Answer',
-                            text: `Yes, Vibe UI natively supports both modern Tailwind CSS v4 (@theme directives) and Tailwind CSS v3 with zero configuration.`,
+                            text: `Yes, VibeUIJS natively supports both modern Tailwind CSS v4 (@theme directives) and Tailwind CSS v3 with zero configuration.`,
                           },
                         },
                         {
                           '@type': 'Question',
-                          name: `Is the Vibe UI ${title} component accessible?`,
+                          name: `Is the VibeUIJS ${title} component accessible?`,
                           acceptedAnswer: {
                             '@type': 'Answer',
-                            text: `Yes, Vibe UI primitives are built upon WAI-ARIA compliant Radix UI primitives with full keyboard navigation and screen reader support.`,
+                            text: `Yes, VibeUIJS primitives are built upon WAI-ARIA compliant Radix UI primitives with full keyboard navigation and screen reader support.`,
                           },
                         },
                       ],

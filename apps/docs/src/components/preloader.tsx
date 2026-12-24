@@ -24,7 +24,7 @@ export function Preloader() {
 
   if (!loading) return null
 
-  const letters = 'Vibe UI'.split('')
+  const letters = 'VibeUIJS'.split('')
 
   return (
     <div
@@ -84,7 +84,7 @@ export function Preloader() {
         {/* Subtitle */}
         <div className="flex items-center space-x-2 text-xs font-medium text-muted-foreground">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary animate-ping" />
-          <span>Initializing Vibe UI System...</span>
+          <span>Initializing VibeUIJS System...</span>
         </div>
       </div>
     </div>

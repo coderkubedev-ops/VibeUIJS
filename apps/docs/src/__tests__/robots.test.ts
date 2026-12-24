@@ -5,8 +5,8 @@ describe('Robots Configuration', () => {
   it('should return valid robots configuration matching SEO rules', () => {
     const config = robots()
     expect(config).toBeDefined()
-    expect(config.host).toBe('https://vibe-ui-kit.vercel.app')
-    expect(config.sitemap).toBe('https://vibe-ui-kit.vercel.app/sitemap.xml')
+    expect(config.host).toBe('https://vibeuijs.com')
+    expect(config.sitemap).toBe('https://vibeuijs.com/sitemap.xml')
 
     const rules = Array.isArray(config.rules) ? config.rules : [config.rules]
     expect(rules.length).toBeGreaterThan(0)

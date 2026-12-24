@@ -48,8 +48,8 @@ import {
   WebThreads,
   SlicedWaves,
   Scanner,
-} from 'vibe-ui'
-import type { AnimationVariant, SlicedWavesOrientation, ScanDirection, FanMode } from 'vibe-ui'
+} from '@vibeuijs/ui'
+import type { AnimationVariant, SlicedWavesOrientation, ScanDirection, FanMode } from '@vibeuijs/ui'
 import { Copy, Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { Highlight, themes } from 'prism-react-renderer'
@@ -242,7 +242,7 @@ export function ComponentPlayground({ component }: ComponentPlaygroundProps) {
   const [tgActive, setTgActive] = useState(true)
 
   // Typing Animation
-  const [taText, setTaText] = useState('Vibe UI text animation.')
+  const [taText, setTaText] = useState('VibeUIJS text animation.')
   const [taDuration, setTaDuration] = useState(100)
   const [taLoop, setTaLoop] = useState(true)
   const [taCursorStyle, setTaCursorStyle] = useState<
@@ -266,7 +266,7 @@ export function ComponentPlayground({ component }: ComponentPlaygroundProps) {
 
   // Text Reveal
   const [trText, setTrText] = useState(
-    'Vibe UI brings your static user interfaces to life.',
+    'VibeUIJS brings your static user interfaces to life.',
   )
 
   // Aurora Text
@@ -274,7 +274,7 @@ export function ComponentPlayground({ component }: ComponentPlaygroundProps) {
   const [atSpeed, setAtSpeed] = useState(1)
 
   // Animated Shiny Text
-  const [astText, setAstText] = useState('✨ Introducing Vibe UI Shimmer')
+  const [astText, setAstText] = useState('✨ Introducing VibeUIJS Shimmer')
   const [astWidth, setAstWidth] = useState(100)
 
   // Spinning Text
@@ -299,7 +299,7 @@ export function ComponentPlayground({ component }: ComponentPlaygroundProps) {
   const [ntDecimals, setNtDecimals] = useState(1)
 
   // Animated Gradient Text
-  const [agtText, setAgtText] = useState('✨ Introducing Vibe UI Gradient')
+  const [agtText, setAgtText] = useState('✨ Introducing VibeUIJS Gradient')
   const [agtSpeed, setAgtSpeed] = useState(1)
 
   // Comic Text
@@ -311,10 +311,10 @@ export function ComponentPlayground({ component }: ComponentPlaygroundProps) {
   const [dtrDuration, setDtrDuration] = useState(1.5)
 
   // Kinetic Text
-  const [ktText, setKtText] = useState('VIBE UI')
+  const [ktText, setKtText] = useState('VIBEUIJS')
 
   // Line Shadow Text
-  const [lstText, setLstText] = useState('Vibe UI')
+  const [lstText, setLstText] = useState('VibeUIJS')
   const [lstColor, setLstColor] = useState('#3b82f6')
   const [lstDirection, setLstDirection] = useState<'left' | 'right'>('right')
   const [lstAnimateDirection, setLstAnimateDirection] = useState<
@@ -337,7 +337,7 @@ export function ComponentPlayground({ component }: ComponentPlaygroundProps) {
   const [tanAnimation, setTanAnimation] = useState<AnimationVariant>('blurInUp')
 
   // Video Text
-  const [vtText, setVtText] = useState('VIBE UI')
+  const [vtText, setVtText] = useState('VIBEUIJS')
   const [vtSrc, setVtSrc] = useState(
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
   )
@@ -529,7 +529,7 @@ export default function MarqueeDemo() {
       direction="${mqDirection}" 
       speed={${mqSpeed}}${mqPauseOnHover ? '\n      pauseOnHover' : ''}${mqFade ? '\n      fade' : '\n      fade={false}'}${mqReverse ? '\n      reverse' : ''}
     >
-      {['Interactive', 'Dynamic', 'High Performance', 'Vibe UI'].map((item) => (
+      {['Interactive', 'Dynamic', 'High Performance', 'VibeUIJS'].map((item) => (
         <span key={item} className="px-4 py-2 border border-white/10 rounded-xl bg-white/5 text-xs font-semibold whitespace-nowrap">
           {item}
         </span>
@@ -804,7 +804,7 @@ export default function LightTunnelDemo() {
         />
       </div>
       <div className="relative z-10 text-white font-extrabold text-xl">
-        Vibe UI
+        VibeUIJS
       </div>
     </div>
   )
@@ -825,7 +825,7 @@ export default function WebThreadsDemo() {
         />
       </div>
       <div className="relative z-10 text-white font-extrabold text-xl">
-        Vibe UI
+        VibeUIJS
       </div>
     </div>
   )
@@ -849,7 +849,7 @@ export default function SlicedWavesDemo() {
         />
       </div>
       <div className="relative z-10 text-white font-extrabold text-xl">
-        Vibe UI
+        VibeUIJS
       </div>
     </div>
   )
@@ -875,7 +875,7 @@ export default function ScannerDemo() {
         />
       </div>
       <div className="relative z-10 text-white font-extrabold text-xl">
-        Vibe UI
+        VibeUIJS
       </div>
     </div>
   )
@@ -1111,7 +1111,7 @@ export default function ScannerDemo() {
                     'Interactive',
                     'Dynamic',
                     'High Performance',
-                    'Vibe UI',
+                    'VibeUIJS',
                   ].map((item, idx) => (
                     <span
                       key={idx}
@@ -1380,7 +1380,7 @@ export default function ScannerDemo() {
                     />
                   </div>
                   <div className="relative z-10 text-white font-extrabold text-xl select-none">
-                    Vibe UI
+                    VibeUIJS
                   </div>
                 </div>
               </div>
@@ -1399,7 +1399,7 @@ export default function ScannerDemo() {
                     />
                   </div>
                   <div className="relative z-10 text-white font-extrabold text-xl select-none">
-                    Vibe UI
+                    VibeUIJS
                   </div>
                 </div>
               </div>
@@ -1421,7 +1421,7 @@ export default function ScannerDemo() {
                     />
                   </div>
                   <div className="relative z-10 text-white font-extrabold text-xl select-none">
-                    Vibe UI
+                    VibeUIJS
                   </div>
                 </div>
               </div>
@@ -1445,7 +1445,7 @@ export default function ScannerDemo() {
                     />
                   </div>
                   <div className="relative z-10 text-white font-extrabold text-xl select-none">
-                    Vibe UI
+                    VibeUIJS
                   </div>
                 </div>
               </div>

@@ -21,7 +21,7 @@ import {
   Item,
   ItemContent,
   Separator,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 const FROM_ACCOUNTS = [
   { label: 'Main Checking (··8402) — $12,450.00', value: 'checking' },

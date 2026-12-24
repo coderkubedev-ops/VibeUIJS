@@ -1,23 +1,23 @@
 <div align="center">
 
-# 📦 vibe-ui-kit
+# 📦 @vibeuijs/ui
 
-### _The official React package distribution for Vibe UI components._
+### _The official React package distribution for VibeUIJS components._
 
-[![npm](https://img.shields.io/npm/v/vibe-ui-kit.svg?style=flat-square&color=black)](https://www.npmjs.com/package/vibe-ui-kit)
+[![npm](https://img.shields.io/npm/v/@vibeuijs/ui.svg?style=flat-square&color=black)](https://www.npmjs.com/package/@vibeuijs/ui)
 [![typescript](https://img.shields.io/badge/TypeScript-5.x-blue.svg?style=flat-square)](https://www.typescriptlang.org/)
 [![tailwind](https://img.shields.io/badge/Tailwind-3.x%20%7C%204.x-38bdf8.svg?style=flat-square)](https://tailwindcss.com/)
 [![license](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
 
 <br/>
 
-**[📖 Vibe UI Documentation](https://vibe-ui-kit.vercel.app/)** · **[🧩 110+ Components & Blocks](https://vibe-ui-kit.vercel.app/docs/components)** · **[🎨 Vibe Studio](https://vibe-ui-kit.vercel.app/studio)**
+**[📖 VibeUIJS Documentation](https://vibeuijs.com/)** · **[🧩 110+ Components & Blocks](https://vibeuijs.com/docs/components)** · **[🎨 VibeUIJS Studio](https://vibeuijs.com/studio)**
 
 </div>
 
 ---
 
-`vibe-ui-kit` is the official package distribution of Vibe UI. It contains **110+ beautiful, highly accessible React components, animations, WebGL background shaders, and blocks** built with **React 19**, **Radix UI**, and **Tailwind CSS v4**, featuring custom styling variants (`glass`, `glow`, `retro`, `cyberpunk`).
+`@vibeuijs/ui` is the official package distribution of VibeUIJS. It contains **110+ beautiful, highly accessible React components, animations, WebGL background shaders, and blocks** built with **React 19**, **Radix UI**, and **Tailwind CSS v4**, featuring custom styling variants (`glass`, `glow`, `retro`, `cyberpunk`).
 
 ## ⚙️ Installation
 
@@ -25,13 +25,13 @@ Install the package and its peer dependencies using your preferred package manag
 
 ```bash
 # npm
-npm install vibe-ui-kit lucide-react tailwind-variants
+npm install @vibeuijs/ui lucide-react tailwind-variants
 
 # pnpm
-pnpm add vibe-ui-kit lucide-react tailwind-variants
+pnpm add @vibeuijs/ui lucide-react tailwind-variants
 
 # yarn
-yarn add vibe-ui-kit lucide-react tailwind-variants
+yarn add @vibeuijs/ui lucide-react tailwind-variants
 ```
 
 ---
@@ -40,10 +40,10 @@ yarn add vibe-ui-kit lucide-react tailwind-variants
 
 ### 1. Standard Imports & Theme Variants
 
-Import components directly from `'vibe-ui-kit'`:
+Import components directly from `'@vibeuijs/ui'`:
 
 ```tsx
-import { Button } from 'vibe-ui-kit'
+import { Button } from '@vibeuijs/ui'
 
 export default function App() {
   return (
@@ -63,7 +63,7 @@ export default function App() {
 #### Simple Layout (Prototype Fast)
 
 ```tsx
-import { InputOTP } from 'vibe-ui-kit'
+import { InputOTP } from '@vibeuijs/ui'
 
 export default function Simple() {
   return <InputOTP length={6} value={otp} onChange={setOtp} />
@@ -78,7 +78,7 @@ import {
   InputOTPGroup,
   InputOTPSlot,
   InputOTPSeparator,
-} from 'vibe-ui-kit'
+} from '@vibeuijs/ui'
 
 export default function Composed() {
   return (
@@ -113,10 +113,10 @@ export default function Composed() {
 
 ## 📖 Documentation
 
-Check out the complete component list, variant guides, and API details on the [Vibe UI Documentation site](https://vibe-ui-kit.vercel.app/).
+Check out the complete component list, variant guides, and API details on the [VibeUIJS Documentation site](https://vibeuijs.com/).
 
 ---
 
 ## 📄 License
 
-MIT © [Vibe UI](https://github.com/jenishCoderkube/Vibe-uI)
+MIT © [VibeUIJS](https://github.com/jenishCoderkube/Vibe-uI)

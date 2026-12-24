@@ -67,7 +67,7 @@ export function ChartAnalytics() {
             <div className="h-full bg-foreground/75" style={{ width: '25%' }} />
           </div>
           <div className="flex justify-between text-[11px] text-muted-foreground mt-2">
-            <span>GitHub / vibe-ui</span>
+            <span>GitHub / vibeuijs</span>
             <span className="text-foreground font-bold">13%</span>
           </div>
           <div className="w-full bg-muted-foreground/10 h-1.5 rounded-full overflow-hidden">

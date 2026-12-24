@@ -1,8 +1,8 @@
 'use client'
 
 import React, { useState } from 'react'
-import { ThemeSwitcher, Card, Button, Badge, Switch } from 'vibe-ui'
-import type { VibeTheme } from 'vibe-ui'
+import { ThemeSwitcher, Card, Button, Badge, Switch } from '@vibeuijs/ui'
+import type { VibeTheme } from '@vibeuijs/ui'
 
 // 1. Default Theme Switcher Demo
 export function ThemeSwitcherDemo() {

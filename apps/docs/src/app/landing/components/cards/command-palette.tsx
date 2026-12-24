@@ -15,7 +15,7 @@ import {
   CommandItem,
   CommandShortcut,
   CommandSeparator,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 import {
   Calculator,
   Calendar,

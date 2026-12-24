@@ -48,7 +48,7 @@ const Safari = React.forwardRef<HTMLDivElement, SafariProps>(
     {
       imageSrc,
       videoSrc,
-      url = 'vibe-ui.dev',
+      url = 'vibeuijs.com',
       mode = 'default',
       variant = 'default',
       children,

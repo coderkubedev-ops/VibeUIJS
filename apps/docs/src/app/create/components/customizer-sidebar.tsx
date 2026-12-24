@@ -194,7 +194,7 @@ export function CustomizerSidebar({
   const handleOpenPresetSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!presetInput.trim()) {
-      setPresetError('Enter a preset code (e.g. v...) or Vibe UI style name.')
+      setPresetError('Enter a preset code (e.g. v...) or VibeUIJS style name.')
       return
     }
     const ok = applyPresetInput(presetInput)
@@ -212,7 +212,7 @@ export function CustomizerSidebar({
   return (
     <>
       <aside
-        aria-label="Vibe UI Design System Customizer"
+        aria-label="VibeUIJS Design System Customizer"
         style={{
           backgroundColor: '#111114',
           color: '#f4f4f5',
@@ -588,7 +588,7 @@ export function CustomizerSidebar({
           >
             <div className="flex items-center justify-between gap-4 mb-2">
               <h2 className="text-base font-bold text-white">
-                Open Vibe UI Preset
+                Open VibeUIJS Preset
               </h2>
               <button
                 type="button"
@@ -608,7 +608,7 @@ export function CustomizerSidebar({
               <code className="font-mono text-zinc-300">
                 /create?preset=...
               </code>{' '}
-              URL, or a Vibe UI style name (
+              URL, or a VibeUIJS style name (
               <code className="font-mono text-zinc-300">glass</code>,{' '}
               <code className="font-mono text-zinc-300">glow</code>,{' '}
               <code className="font-mono text-zinc-300">retro</code>,{' '}

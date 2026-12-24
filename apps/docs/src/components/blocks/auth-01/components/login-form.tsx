@@ -216,7 +216,7 @@ export function LoginForm({ onViewChange, onSubmitSuccess }: LoginFormProps) {
       </CardContent>
       <CardFooter className="justify-center border-t border-border/80 py-4.5 px-8">
         <p className="text-xs text-muted-foreground font-medium">
-          New to Vibe UI?{' '}
+          New to VibeUIJS?{' '}
           <button
             type="button"
             onClick={() => onViewChange('register')}

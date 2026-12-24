@@ -16,7 +16,7 @@ export function registerInfoCommand(program: Command): void {
           console.error(
             `\x1b[31mError: Component "${componentName}" not found in the registry.\x1b[0m`,
           )
-          console.log(`Run "vibe-ui-kit list" to see all available components.`)
+          console.log(`Run "vibeuijs list" to see all available components.`)
           process.exit(1)
         }
 
@@ -46,7 +46,7 @@ export function registerInfoCommand(program: Command): void {
           `  \x1b[1mNPM Dependencies:\x1b[0m      ${npmDeps.length > 0 ? npmDeps.join(', ') : 'none'}`,
         )
         console.log(
-          `\n  \x1b[1mInstallation:\x1b[0m\n    \x1b[32mnpx vibe-ui-kit add ${data.name}\x1b[0m\n`,
+          `\n  \x1b[1mInstallation:\x1b[0m\n    \x1b[32mnpx vibeuijs add ${data.name}\x1b[0m\n`,
         )
       } catch (err: any) {
         console.error('Error retrieving component info:', err.message)

@@ -55,7 +55,7 @@ const TooltipContent = React.forwardRef<
 ))
 TooltipContent.displayName = TooltipPrimitive.Content.displayName
 
-// Convenience wrapper for backward compatibility with Vibe UI's existing interface
+// Convenience wrapper for backward compatibility with VibeUIJS's existing interface
 export interface TooltipProps
   extends
     Omit<React.HTMLAttributes<HTMLDivElement>, 'content'>,

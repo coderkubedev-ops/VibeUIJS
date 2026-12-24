@@ -15,7 +15,7 @@ import {
   type VibePresetConfig,
 } from '../utils/preset'
 
-describe('Vibe UI Preset Codec & Theme Resolver', () => {
+describe('VibeUIJS Preset Codec & Theme Resolver', () => {
   it('encodes and decodes default preset round-trip cleanly', () => {
     const code = encodeVibePreset(DEFAULT_VIBE_PRESET)
     expect(isVibePresetCode(code)).toBe(true)
@@ -89,7 +89,7 @@ describe('Vibe UI Preset Codec & Theme Resolver', () => {
     expect(fromCode?.baseColor).toBe('stone')
 
     const fromUrl = resolveVibePresetInput(
-      `https://vibe-ui-kit.vercel.app/create?preset=${code}`,
+      `https://vibeuijs.com/create?preset=${code}`,
     )
     expect(fromUrl).toEqual(fromCode)
     expect(resolveVibePresetInput('invalid-preset-xyz')).toBeNull()

@@ -12,7 +12,7 @@ import {
   Item,
   ItemContent,
   ItemDescription,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 const chartData = [
   { month: 'Dec', amount: 800 },
@@ -39,7 +39,7 @@ export function ContributionHistory() {
           aria-label="Last 5 months of contribution activity"
         >
           {chartData.map((item, index) => {
-            // Colors matching Vibe UI's theme structure (using Tailwind classes)
+            // Colors matching VibeUIJS's theme structure (using Tailwind classes)
             const colorClass =
               index === 0
                 ? 'bg-primary/40'

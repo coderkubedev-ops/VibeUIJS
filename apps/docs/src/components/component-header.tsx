@@ -20,7 +20,7 @@ import {
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 export interface ComponentHeaderProps {
   name: string
@@ -102,7 +102,7 @@ export function ComponentHeader({
       }
 
       // 4. Construct a clean prompt informing the AI of the component and doc URL
-      const promptText = `I want to use the Vibe UI component "${displayTitle}" (Doc URL: ${docUrl}). I have copied its complete code and documentation to my clipboard. Please analyze the code I paste next and help me use it.`
+      const promptText = `I want to use the VibeUIJS component "${displayTitle}" (Doc URL: ${docUrl}). I have copied its complete code and documentation to my clipboard. Please analyze the code I paste next and help me use it.`
 
       // 5. Open AI tool in a new tab asynchronously so Radix finishes unmounting
       setTimeout(() => {

@@ -1,5 +1,5 @@
 /*
- * Generated Vibe UI blocks code strings.
+ * Generated VibeUIJS blocks code strings.
  */
 
 export const dashboard01Code = {
@@ -99,11 +99,11 @@ export default function Dashboard01Page() {
               <DropdownMenuContent className="w-56 bg-background border-border text-muted-foreground" side="bottom" align="end" sideOffset={8}>
                 <div className="flex items-center gap-3 p-2.5">
                   <Avatar className="h-9 w-9 shrink-0">
-                    <AvatarImage src="https://github.com/vibeui.png" alt="vibe ui" />
+                    <AvatarImage src="https://github.com/jenishCoderkube/Vibe-uI.png" alt="vibeuijs" />
                     <AvatarFallback className="bg-muted-foreground/10 text-foreground font-bold text-sm">VU</AvatarFallback>
                   </Avatar>
                   <div className="flex flex-col min-w-0 leading-tight">
-                    <span className="text-xs font-bold text-foreground truncate">vibe ui</span>
+                    <span className="text-xs font-bold text-foreground truncate">VibeUIJS</span>
                     <span className="text-[10px] text-muted-foreground truncate">m@example.com</span>
                   </div>
                 </div>
@@ -269,11 +269,11 @@ export function AppSidebar() {
             <button className="w-full flex items-center justify-between gap-3 p-2 rounded-lg hover:border-border/40 text-left cursor-pointer transition-colors outline-none border-0 bg-transparent">
               <div className="flex items-center gap-3 min-w-0">
                 <Avatar className="h-8 w-8 shrink-0">
-                  <AvatarImage src="https://github.com/vibeui.png" alt="vibe ui" />
+                  <AvatarImage src="https://github.com/jenishCoderkube/Vibe-uI.png" alt="vibeuijs" />
                   <AvatarFallback className="bg-muted text-foreground font-bold text-xs">VU</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col min-w-0 leading-tight">
-                  <span className="text-xs font-bold text-foreground truncate">vibe ui</span>
+                  <span className="text-xs font-bold text-foreground truncate">VibeUIJS</span>
                   <span className="text-[10px] text-muted-foreground truncate">m@example.com</span>
                 </div>
               </div>
@@ -283,11 +283,11 @@ export function AppSidebar() {
           <DropdownMenuContent className="w-56 bg-background border-border text-muted-foreground" side="top" align="end" sideOffset={12}>
             <div className="flex items-center gap-3 p-2.5">
               <Avatar className="h-9 w-9 shrink-0">
-                <AvatarImage src="https://github.com/vibeui.png" alt="vibe ui" />
+                <AvatarImage src="https://github.com/jenishCoderkube/Vibe-uI.png" alt="vibeuijs" />
                 <AvatarFallback className="bg-muted-foreground/10 text-foreground font-bold text-sm">VU</AvatarFallback>
               </Avatar>
               <div className="flex flex-col min-w-0 leading-tight">
-                <span className="text-xs font-bold text-foreground truncate">vibe ui</span>
+                <span className="text-xs font-bold text-foreground truncate">VibeUIJS</span>
                 <span className="text-[10px] text-muted-foreground truncate">m@example.com</span>
               </div>
             </div>
@@ -594,11 +594,11 @@ export default function Sidebar07Page() {
             <DropdownMenuContent className="w-56 bg-background border-border text-muted-foreground" side="bottom" align="end" sideOffset={8}>
               <div className="flex items-center gap-3 p-2.5">
                 <Avatar className="h-9 w-9 shrink-0">
-                  <AvatarImage src="https://github.com/vibeui.png" alt="vibe ui" />
+                  <AvatarImage src="https://github.com/jenishCoderkube/Vibe-uI.png" alt="vibeuijs" />
                   <AvatarFallback className="bg-muted-foreground/10 text-foreground font-bold text-sm">VU</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col min-w-0 leading-tight">
-                  <span className="text-xs font-bold text-foreground truncate">vibe ui</span>
+                  <span className="text-xs font-bold text-foreground truncate">VibeUIJS</span>
                   <span className="text-[10px] text-muted-foreground truncate">m@example.com</span>
                 </div>
               </div>
@@ -708,11 +708,11 @@ export function AppSidebar() {
             <button className="w-full flex items-center justify-between gap-3 p-2 rounded-lg hover:border-border/40 text-left cursor-pointer transition-colors outline-none border-0 bg-transparent">
               <div className="flex items-center gap-3 min-w-0">
                 <Avatar className="h-8 w-8 shrink-0">
-                  <AvatarImage src="https://github.com/vibeui.png" alt="vibe ui" />
+                  <AvatarImage src="https://github.com/jenishCoderkube/Vibe-uI.png" alt="vibeuijs" />
                   <AvatarFallback className="bg-muted text-foreground font-bold text-xs">VU</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col min-w-0 leading-tight">
-                  <span className="text-xs font-bold text-foreground truncate">vibe ui</span>
+                  <span className="text-xs font-bold text-foreground truncate">VibeUIJS</span>
                   <span className="text-[10px] text-muted-foreground truncate">m@example.com</span>
                 </div>
               </div>
@@ -722,11 +722,11 @@ export function AppSidebar() {
           <DropdownMenuContent className="w-56 bg-background border-border text-muted-foreground" side="top" align="end" sideOffset={12}>
             <div className="flex items-center gap-3 p-2.5">
               <Avatar className="h-9 w-9 shrink-0">
-                <AvatarImage src="https://github.com/vibeui.png" alt="vibe ui" />
+                <AvatarImage src="https://github.com/jenishCoderkube/Vibe-uI.png" alt="vibeuijs" />
                 <AvatarFallback className="bg-muted-foreground/10 text-foreground font-bold text-sm">VU</AvatarFallback>
               </Avatar>
               <div className="flex flex-col min-w-0 leading-tight">
-                <span className="text-xs font-bold text-foreground truncate">vibe ui</span>
+                <span className="text-xs font-bold text-foreground truncate">VibeUIJS</span>
                 <span className="text-[10px] text-muted-foreground truncate">m@example.com</span>
               </div>
             </div>
@@ -799,11 +799,11 @@ export default function Sidebar03Page() {
             <DropdownMenuContent className="w-56 bg-background border-border text-muted-foreground" side="bottom" align="end" sideOffset={8}>
               <div className="flex items-center gap-3 p-2.5">
                 <Avatar className="h-9 w-9 shrink-0">
-                  <AvatarImage src="https://github.com/vibeui.png" alt="vibe ui" />
+                  <AvatarImage src="https://github.com/jenishCoderkube/Vibe-uI.png" alt="vibeuijs" />
                   <AvatarFallback className="bg-muted-foreground/10 text-foreground font-bold text-sm">VU</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col min-w-0 leading-tight">
-                  <span className="text-xs font-bold text-foreground truncate">vibe ui</span>
+                  <span className="text-xs font-bold text-foreground truncate">VibeUIJS</span>
                   <span className="text-[10px] text-muted-foreground truncate">m@example.com</span>
                 </div>
               </div>
@@ -916,11 +916,11 @@ export function DocsSidebar() {
             <button className="w-full flex items-center justify-between gap-3 p-2 rounded-lg hover:border-border/40 text-left cursor-pointer transition-colors outline-none border-0 bg-transparent">
               <div className="flex items-center gap-3 min-w-0">
                 <Avatar className="h-8 w-8 shrink-0">
-                  <AvatarImage src="https://github.com/vibeui.png" alt="vibe ui" />
+                  <AvatarImage src="https://github.com/jenishCoderkube/Vibe-uI.png" alt="vibeuijs" />
                   <AvatarFallback className="bg-muted text-foreground font-bold text-xs">VU</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col min-w-0 leading-tight">
-                  <span className="text-xs font-bold text-foreground truncate">vibe ui</span>
+                  <span className="text-xs font-bold text-foreground truncate">VibeUIJS</span>
                   <span className="text-[10px] text-muted-foreground truncate">m@example.com</span>
                 </div>
               </div>
@@ -930,11 +930,11 @@ export function DocsSidebar() {
           <DropdownMenuContent className="w-56 bg-background border-border text-muted-foreground" side="top" align="end" sideOffset={12}>
             <div className="flex items-center gap-3 p-2.5">
               <Avatar className="h-9 w-9 shrink-0">
-                <AvatarImage src="https://github.com/vibeui.png" alt="vibe ui" />
+                <AvatarImage src="https://github.com/jenishCoderkube/Vibe-uI.png" alt="vibeuijs" />
                 <AvatarFallback className="bg-muted-foreground/10 text-foreground font-bold text-sm">VU</AvatarFallback>
               </Avatar>
               <div className="flex flex-col min-w-0 leading-tight">
-                <span className="text-xs font-bold text-foreground truncate">vibe ui</span>
+                <span className="text-xs font-bold text-foreground truncate">VibeUIJS</span>
                 <span className="text-[10px] text-muted-foreground truncate">m@example.com</span>
               </div>
             </div>
@@ -1367,7 +1367,7 @@ export default function Ecommerce01Page() {
                 },
                 {
                   id: 'vibe-studio-speaker',
-                  name: 'Vibe Studio Speakers',
+                  name: 'VibeUIJS Studio Speakers',
                   price: 229,
                   desc: 'Sleek active bookshelf studio monitors with integrated dual class-D amps.',
                   badge: 'New Release',
@@ -1624,7 +1624,7 @@ export default function Ecommerce01Page() {
                 },
                 {
                   id: 'vibe-studio-earphones',
-                  name: 'Vibe Studio Buds',
+                  name: 'VibeUIJS Studio Buds',
                   price: 119,
                   originalPrice: 149,
                   desc: 'High-accuracy monitors with double dynamic armatures, gold jack connections.',
@@ -3925,7 +3925,7 @@ export function Chat01Page() {
       {
         id: 'msg-1-2',
         role: 'assistant',
-        content: 'Here is a welcoming email draft you can use to greet your new team member:\\n\\n> **Subject:** Welcome to the team, [Name]!\\n>\\n> Hi [Name],\\n>\\n> We are thrilled to welcome you to the Vibe UI development team! Your background in responsive frontend styling and components is a fantastic fit, and we are excited to have you on board.\\n>\\n> We will get you set up with your development credentials and introduce you to the team later today. Let us know if you need anything in the meantime!\\n>\\n> Best regards,  \\n> [Your Name]\\n\\nLet me know if you would like to customize this with specific details!',
+        content: 'Here is a welcoming email draft you can use to greet your new team member:\\n\\n> **Subject:** Welcome to the team, [Name]!\\n>\\n> Hi [Name],\\n>\\n> We are thrilled to welcome you to the VibeUIJS development team! Your background in responsive frontend styling and components is a fantastic fit, and we are excited to have you on board.\\n>\\n> We will get you set up with your development credentials and introduce you to the team later today. Let us know if you need anything in the meantime!\\n>\\n> Best regards,  \\n> [Your Name]\\n\\nLet me know if you would like to customize this with specific details!',
         timestamp: new Date(Date.now() - 600000),
       },
     ],
@@ -4199,10 +4199,10 @@ export function Chat01Page() {
     }
 
     if (query.includes('email') || query.includes('feedback') || query.includes('draft')) {
-      return 'Here is a professional draft requesting feedback on your components:\\n\\n> **Subject:** Feedback Requested: Vibe UI Library components release\\n>\\n> Hello team,\\n>\\n> We have just compiled the preview block packages for Vibe UI version \`0.1.12\`. Could you please review the responsive card grids and theme variants inside the docs?\\n>\\n> Best regards,\\n> Vibe Developer Team'
+      return 'Here is a professional draft requesting feedback on your components:\\n\\n> **Subject:** Feedback Requested: VibeUIJS Library components release\\n>\\n> Hello team,\\n>\\n> We have just compiled the preview block packages for VibeUIJS version \`0.1.12\`. Could you please review the responsive card grids and theme variants inside the docs?\\n>\\n> Best regards,\\n> Vibe Developer Team'
     }
 
-    return 'Hello! I am Vibe Assistant, your coding companion. I am fully built with custom **Vibe UI React components**. How can I help you customize your developer layouts, style configurations, or component code snippets today?'
+    return 'Hello! I am Vibe Assistant, your coding companion. I am fully built with custom **VibeUIJS React components**. How can I help you customize your developer layouts, style configurations, or component code snippets today?'
   }
 
   // Stop Generation trigger
@@ -6075,7 +6075,7 @@ export function ChatWelcome({ onSelectPrompt, selectedModel }: ChatWelcomeProps)
 
       {/* Main welcoming header */}
       <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
-        How can Vibe UI help you today?
+        How can VibeUIJS help you today?
       </h2>
 
       {/* Suggestion Prompt Cards Grid */}
@@ -6656,7 +6656,7 @@ const PLANS: Plan[] = [
     features: [
       'Up to 3 active workspaces',
       '15,000 monthly API requests',
-      'Standard Vibe UI primitives & components',
+      'Standard VibeUIJS primitives & components',
       'Community Discord & GitHub support',
       'Basic analytics & event logs (7-day retention)',
       'Single user seat',
@@ -6726,7 +6726,7 @@ const FEATURE_MATRIX: { category: string; rows: MatrixRow[] }[] = [
       },
       {
         feature: 'Monthly API Calls',
-        tooltip: 'Outbound and inbound requests through the Vibe UI runtime.',
+        tooltip: 'Outbound and inbound requests through the VibeUIJS runtime.',
         starter: '15,000',
         pro: '250,000',
         enterprise: 'Unlimited',
@@ -7243,7 +7243,7 @@ export default function Pricing01Page() {
                   30-Day Money Back Guarantee
                 </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Try Vibe UI risk-free. If you're not 100% thrilled within 30 days, we'll cheerfully refund your purchase.
+                  Try VibeUIJS risk-free. If you're not 100% thrilled within 30 days, we'll cheerfully refund your purchase.
                 </p>
               </div>
             </div>
@@ -7744,7 +7744,7 @@ const INITIAL_TASKS: TaskItem[] = [
     assignee: INITIAL_MEMBERS[2],
     dueDate: 'Oct 12',
     subtasks: [
-      { id: 'st-15', title: 'Scrape Vibe UI docs and props taxonomy', completed: true },
+      { id: 'st-15', title: 'Scrape VibeUIJS docs and props taxonomy', completed: true },
       { id: 'st-16', title: 'Generate ONNX runtime quantized bundle', completed: true },
       { id: 'st-17', title: 'Validate cosine distance accuracy', completed: false },
       { id: 'st-18', title: 'Integrate in command palette search', completed: false },
@@ -7803,7 +7803,7 @@ const INITIAL_TASKS: TaskItem[] = [
   {
     id: 't-8',
     code: 'VIBE-108',
-    title: 'Vibe UI 2.0 component library tree-shaking optimizer',
+    title: 'VibeUIJS 2.0 component library tree-shaking optimizer',
     description:
       'Configure sideEffects flags and separate CSS bundle entries to achieve sub-4KB gzip baseline bundle overhead.',
     column: 'done',

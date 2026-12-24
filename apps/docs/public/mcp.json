@@ -1,10 +1,10 @@
 {
   "mcpServers": {
-    "vibe-ui": {
+    "vibeuijs": {
       "command": "npx",
       "args": [
         "-y",
-        "vibe-ui-kit@latest",
+        "vibeuijs@latest",
         "mcp"
       ]
     }

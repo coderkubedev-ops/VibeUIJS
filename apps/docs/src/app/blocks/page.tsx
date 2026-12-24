@@ -6,9 +6,59 @@ import { Footer } from '../../components/footer'
 import { BLOCKS_METADATA, VALID_BLOCK_SLUGS } from './[blockName]/blocks-data'
 import { Sparkles, Layout } from 'lucide-react'
 
+const blocksBreadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: 'https://vibeuijs.com',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Application Blocks',
+      item: 'https://vibeuijs.com/blocks',
+    },
+  ],
+}
+
+const blocksCollectionJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Application Blocks & Dashboard Templates | VibeUIJS',
+  description:
+    'Explore 8+ production-ready application blocks including agile Kanban sprint boards, modern SaaS pricing tables, analytics dashboards, e-commerce storefronts, and AI chat workspaces for React & Next.js.',
+  url: 'https://vibeuijs.com/blocks',
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: VALID_BLOCK_SLUGS.length,
+    itemListElement: VALID_BLOCK_SLUGS.map((slug, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: BLOCKS_METADATA[slug]?.title || slug,
+      url: `https://vibeuijs.com/blocks/${slug}`,
+    })),
+  },
+}
+
 export default function BlocksPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(blocksBreadcrumbJsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(blocksCollectionJsonLd),
+        }}
+      />
       <Header />
 
       {/* Page Header */}
@@ -69,7 +119,7 @@ export default function BlocksPage() {
                           {block.category}
                         </span>
                         <span className="text-[10px] text-muted-foreground font-mono">
-                          vibe-ui-kit
+                          vibeuijs
                         </span>
                       </div>
 

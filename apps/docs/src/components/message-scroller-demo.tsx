@@ -16,7 +16,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 import {
   RefreshCw,
   Send,
@@ -37,7 +37,7 @@ function AvatarPlaceholder({ text }: { text: string }) {
   )
 }
 
-// Main Interactive Preview Demo (Vibe UI style)
+// Main Interactive Preview Demo (VibeUIJS style)
 export function ScrollerDemo() {
   const [messages, setMessages] = useState<
     Array<{ id: number; sender: 'user' | 'ai'; text: string; time: string }>

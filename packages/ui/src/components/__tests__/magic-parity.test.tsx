@@ -79,7 +79,7 @@ describe('Magic UI Parity Components', () => {
   it('renders Terminal with title, lines, and command', () => {
     render(
       <Terminal variant="retro" title="vibe-cli">
-        <TerminalCommand>$ npx vibe-ui-kit init</TerminalCommand>
+        <TerminalCommand>$ npx vibeuijs init</TerminalCommand>
         <TerminalLine delay={100}>✓ Ready</TerminalLine>
       </Terminal>,
     )

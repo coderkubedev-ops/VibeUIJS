@@ -30,13 +30,13 @@ export async function POST(request: Request) {
             Authorization: `Bearer ${resendApiKey}`,
           },
           body: JSON.stringify({
-            from: 'Vibe UI Contact <onboarding@resend.dev>',
+            from: 'VibeUIJS Contact <onboarding@resend.dev>',
             to: [targetEmail],
             replyTo: email,
-            subject: `[Vibe UI Contact] ${subject || 'New Inquiry'}`,
+            subject: `[VibeUIJS Contact] ${subject || 'New Inquiry'}`,
             html: `
               <div style="font-family: sans-serif; padding: 20px; color: #333;">
-                <h2>New Contact Message from Vibe UI</h2>
+                <h2>New Contact Message from VibeUIJS</h2>
                 <p><strong>Name:</strong> ${name}</p>
                 <p><strong>Reply-To Email:</strong> <a href="mailto:${email}">${email}</a></p>
                 <p><strong>Subject:</strong> ${subject || 'N/A'}</p>

@@ -165,7 +165,7 @@ import {
   InputGroupText,
   InputGroupInput,
   InputGroupTextarea,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 import {
   Home,
   User,
@@ -274,7 +274,7 @@ export function TableDemoUsers() {
     },
     {
       name: 'Alex Mercer',
-      email: 'alex@vibe.dev',
+      email: 'alex@vibeuijs.com',
       role: 'Member',
       status: 'Idle',
       initials: 'AM',
@@ -1211,7 +1211,7 @@ export function BreadcrumbDemoBadge() {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <Badge variant="glow">Vibe UI</Badge>
+          <Badge variant="glow">VibeUIJS</Badge>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
@@ -1983,7 +1983,7 @@ export function ScrollAreaDemoChat() {
     <ScrollArea className="h-40 w-56 border border-border rounded-xl bg-card p-3">
       <div className="space-y-3">
         <div className="text-left bg-muted p-2.5 rounded-r-xl rounded-bl-xl text-xs max-w-[85%]">
-          Hello! Is this the new Vibe UI scroll component?
+          Hello! Is this the new VibeUIJS scroll component?
         </div>
         <div className="text-right bg-primary text-primary-foreground p-2.5 rounded-l-xl rounded-br-xl text-xs max-w-[85%] ml-auto">
           Yes! Built on radix primitives.
@@ -2055,7 +2055,7 @@ export function ScrollAreaDemoTerminal() {
       className="h-40 w-64 border border-primary/20 rounded-lg bg-black p-3"
     >
       <div className="font-mono text-[11px] text-emerald-400 space-y-1.5">
-        <div>$ npx vibe-ui-kit add calendar</div>
+        <div>$ npx vibeuijs add calendar</div>
         <div className="text-white">✓ Resolving component "calendar"...</div>
         <div className="text-white">
           ✓ Created calendar.tsx at /components/ui
@@ -2081,12 +2081,12 @@ export function HoverCardDemoBasic() {
     <HoverCard>
       <HoverCardTrigger asChild>
         <span className="font-semibold text-primary underline cursor-pointer">
-          @vibeui
+          @vibeuijs
         </span>
       </HoverCardTrigger>
       <HoverCardContent>
         <div className="space-y-1 text-left">
-          <h4 className="text-xs font-bold text-white">Vibe UI Kit</h4>
+          <h4 className="text-xs font-bold text-white">VibeUIJS</h4>
           <p className="text-[11px] text-muted-foreground">
             Premium design presets built for React & Tailwind CSS.
           </p>
@@ -2305,7 +2305,7 @@ export function HoverCardDemoStatus() {
         <div className="text-left space-y-1.5">
           <div className="font-bold text-xs text-white">Production V1.0.6</div>
           <div className="text-[10px] text-muted-foreground">
-            Successfully published package vibe-ui-kit to npm.
+            Successfully published package vibeuijs to npm.
           </div>
           <div className="text-[10px] text-emerald-400 font-bold flex items-center gap-1.5">
             <CheckCircle2 className="h-3.5 w-3.5" />
@@ -2634,7 +2634,7 @@ export function PopoverDemoFeedback() {
 
 export function PopoverDemoShare() {
   const [copied, setCopied] = React.useState(false)
-  const link = 'https://vibe-ui-kit.vercel.app/'
+  const link = 'https://vibeuijs.com/'
 
   return (
     <Popover>
@@ -2809,7 +2809,7 @@ export function PopoverDemoPremiumGroup1() {
 
 export function PopoverDemoPremiumGroup2() {
   const [copied, setCopied] = React.useState(false)
-  const link = 'https://vibe-ui-kit.vercel.app/'
+  const link = 'https://vibeuijs.com/'
 
   return (
     <div className="flex flex-wrap items-center gap-4 justify-center p-6">
@@ -4492,7 +4492,7 @@ export function CarouselDemoTestimonials() {
       role: 'Lead Designer at Vibe',
       avatar: 'S',
       rating: 5,
-      text: 'Vibe UI has completely transformed our workflow. The pre-built configurations are robust and save us days of custom code writing.',
+      text: 'VibeUIJS has completely transformed our workflow. The pre-built configurations are robust and save us days of custom code writing.',
     },
     {
       name: 'David Chen',
@@ -8329,7 +8329,7 @@ export function TabsTextareaDemoInteractive() {
   >('default')
   const [autoResize, setAutoResize] = React.useState(true)
   const [text, setText] = React.useState(
-    "Hello World! This is a premium interactive showcase combining Vibe UI's Tabs and Textarea components.\n\nTry typing more lines here to see the textarea automatically grow and adjust its height dynamically without scrollbars. Change the variant preset above to see the entire component transition themes!",
+    "Hello World! This is a premium interactive showcase combining VibeUIJS's Tabs and Textarea components.\n\nTry typing more lines here to see the textarea automatically grow and adjust its height dynamically without scrollbars. Change the variant preset above to see the entire component transition themes!",
   )
   const [title, setTitle] = React.useState('My Workspace Draft')
   const [errorOverride, setErrorOverride] = React.useState(false)
@@ -8738,7 +8738,7 @@ export function SpotlightCardDemoInteractive() {
         </SpotlightCardHeader>
         <SpotlightCardContent>
           <div className="flex items-center justify-between p-2.5 rounded-lg border border-border/70 bg-muted/40 font-mono text-xs">
-            <span className="truncate mr-2 text-foreground/80">vibe_live_948a27d10e...</span>
+            <span className="truncate mr-2 text-foreground/80">vibeuijs_live_948a27d10e...</span>
             <Button
               size="sm"
               variant="outline"
@@ -9295,7 +9295,7 @@ export function InputGroupDemoRealWorld() {
           <InputGroupAddon align="inline-start">
             <Globe className="h-4 w-4" />
           </InputGroupAddon>
-          <InputGroupInput readOnly value="vibe_live_98f3a1c02" />
+          <InputGroupInput readOnly value="vibeuijs_live_98f3a1c02" />
           <InputGroupAddon align="inline-end">
             <InputGroupButton
               type="button"

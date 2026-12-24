@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Header } from '../../components/header'
 import { Footer } from '../../components/footer'
-import { Button } from 'vibe-ui'
+import { Button } from '@vibeuijs/ui'
 import { Announcement } from './components/announcement'
 import {
   PageActions,

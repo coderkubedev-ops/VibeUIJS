@@ -28,7 +28,7 @@ import {
   MessageScrollerContent,
   MessageScrollerItem,
   MessageScrollerButton,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 export function NewChat() {
   const [messages, setMessages] = useState<

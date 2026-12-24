@@ -50,13 +50,13 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
   useSidebar,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 // Mock Data
 const data = {
   user: {
-    name: 'Vibe UI',
-    email: 'admin@vibeui.com',
+    name: 'VibeUIJS',
+    email: 'admin@vibeuijs.com',
     avatar: '',
   },
   teams: [

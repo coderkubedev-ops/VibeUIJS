@@ -16,7 +16,7 @@ import {
   MenubarSubTrigger,
   MenubarSubContent,
   MenubarGroup,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 // 1. MenubarDefaultTheme
 export function MenubarDefaultTheme() {

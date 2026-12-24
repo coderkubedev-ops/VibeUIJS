@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { Marker, MarkerContent, MarkerIcon } from 'vibe-ui'
+import { Marker, MarkerContent, MarkerIcon } from '@vibeuijs/ui'
 import { Bell, Info, Sparkles, CheckCircle2 } from 'lucide-react'
 
 export function MarkerBasicDemo() {

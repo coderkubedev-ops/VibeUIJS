@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Slider } from 'vibe-ui'
+import { Slider } from '@vibeuijs/ui'
 
 export function SliderValueDemo() {
   const [value, setValue] = useState([80])

@@ -7,7 +7,7 @@ import { cn } from '../lib/utils'
 import { Highlight, themes } from 'prism-react-renderer'
 import { useTheme } from 'next-themes'
 import { stripTypeScript } from '../lib/strip-typescript'
-import { ButtonGroup, Button } from 'vibe-ui'
+import { ButtonGroup, Button } from '@vibeuijs/ui'
 
 interface InstallationProps {
   name: string
@@ -99,10 +99,10 @@ export function Installation({
   const commandSuffix = depsList.length > 0 ? ` ${depsList.join(' ')}` : ''
 
   const commands = {
-    pnpm: `pnpm dlx vibe-ui-kit@latest add ${name}${commandSuffix}`,
-    npx: `npx vibe-ui-kit@latest add ${name}${commandSuffix}`,
-    yarn: `yarn dlx vibe-ui-kit@latest add ${name}${commandSuffix}`,
-    bun: `bunx vibe-ui-kit@latest add ${name}${commandSuffix}`,
+    pnpm: `pnpm dlx vibeuijs@latest add ${name}${commandSuffix}`,
+    npx: `npx vibeuijs@latest add ${name}${commandSuffix}`,
+    yarn: `yarn dlx vibeuijs@latest add ${name}${commandSuffix}`,
+    bun: `bunx vibeuijs@latest add ${name}${commandSuffix}`,
   }
 
   const defaultDeps = 'lucide-react tailwind-variants clsx tailwind-merge'
@@ -346,17 +346,17 @@ export function Installation({
         </div>
       )}
 
-      {/* Vibe UI Internal Dependencies Notification */}
+      {/* VibeUIJS Internal Dependencies Notification */}
       {depsList.length > 0 && (
         <div className="mt-4 p-4 rounded-xl border border-primary/20 bg-primary/5 text-xs text-muted-foreground flex flex-col gap-1.5 text-left backdrop-blur-md">
           <span className="font-semibold text-foreground flex items-center gap-1.5 text-[13px]">
             <span className="text-primary font-extrabold">
-              💡 Vibe UI Component Dependencies:
+              💡 VibeUIJS Component Dependencies:
             </span>{' '}
             This component requires other components to work correctly
           </span>
           <span className="leading-relaxed">
-            Please make sure you also install these Vibe UI component
+            Please make sure you also install these VibeUIJS component
             dependencies:{' '}
             {depsList.map((dep, index) => (
               <React.Fragment key={dep}>

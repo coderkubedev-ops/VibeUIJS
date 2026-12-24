@@ -1,7 +1,7 @@
 {
-  "name": "vibe-ui-kit",
+  "name": "vibeuijs",
   "version": "0.2.0",
-  "description": "The official CLI companion for Vibe UI - A premium themed React and Next.js component library featuring 110+ accessible components, animations, WebGL shaders, and application blocks.",
+  "description": "The official CLI companion for VibeUIJS - A premium themed React and Next.js component library featuring 110+ accessible components, animations, WebGL shaders, and application blocks.",
   "license": "MIT",
   "keywords": [
     "react",
@@ -11,7 +11,9 @@
     "radix-ui",
     "components",
     "cli",
-    "vibe-ui-kit",
+    "vibeuijs",
+    "vibeuijs-cli",
+    "vibeui",
     "vibe-ui",
     "ui-library",
     "component-library",
@@ -29,7 +31,7 @@
     "motion-animations",
     "webgl-shaders"
   ],
-  "homepage": "https://vibe-ui-kit.vercel.app/",
+  "homepage": "https://vibeuijs.com/",
   "repository": {
     "type": "git",
     "url": "https://github.com/jenishCoderkube/Vibe-uI.git"
@@ -39,7 +41,7 @@
   },
   "main": "./dist/index.js",
   "bin": {
-    "vibe-ui-kit": "dist/index.js"
+    "vibeuijs": "dist/index.js"
   },
   "files": [
     "dist",

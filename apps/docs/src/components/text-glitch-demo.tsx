@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { TextGlitch } from 'vibe-ui'
+import { TextGlitch } from '@vibeuijs/ui'
 
 // 1. Basic Text Glitch
 export function TextGlitchBasicDemo() {

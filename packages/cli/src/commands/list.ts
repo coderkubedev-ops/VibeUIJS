@@ -68,7 +68,7 @@ export function registerListCommand(program: Command): void {
         }
 
         console.log(
-          `\n\x1b[1m\x1b[36mVibe UI Registry\x1b[0m — ${items.length} item(s) available\n`,
+          `\n\x1b[1m\x1b[36mVibeUIJS Registry\x1b[0m — ${items.length} item(s) available\n`,
         )
 
         for (const cat of [
@@ -98,7 +98,7 @@ export function registerListCommand(program: Command): void {
         }
 
         console.log(
-          `\x1b[90mRun "vibe-ui-kit add <name>" to install or "vibe-ui-kit info <name>" for details.\x1b[0m\n`,
+          `\x1b[90mRun "vibeuijs add <name>" to install or "vibeuijs info <name>" for details.\x1b[0m\n`,
         )
       } catch (err: any) {
         console.error('Error fetching component list:', err.message)

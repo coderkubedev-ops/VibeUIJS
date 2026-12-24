@@ -16,7 +16,7 @@ const fontMono = Geist_Mono({
   variable: '--font-mono',
 })
 
-const SITE_URL = 'https://vibe-ui-kit.vercel.app'
+const SITE_URL = 'https://vibeuijs.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -26,21 +26,20 @@ export const metadata: Metadata = {
   },
   title: {
     default:
-      'Vibe UI - Modern React & Tailwind CSS Component Library (110+ Components)',
-    template: '%s | Vibe UI',
+      'VibeUIJS - Modern React & Tailwind CSS Component Library (110+ Components)',
+    template: '%s | VibeUIJS',
   },
   description:
-    'Vibe UI is a premium, production-ready React & Next.js component library featuring 110+ accessible UI primitives, text animations, WebGL background shaders, and full application blocks with Glassmorphism, Neon Glow, Retro, and Cyberpunk themes.',
+    'VibeUIJS is a premium, production-ready React & Next.js component library featuring 110+ accessible UI primitives, text animations, WebGL background shaders, and full application blocks with Glassmorphism, Neon Glow, Retro, and Cyberpunk themes.',
   keywords: [
+    'vibeuijs',
+    'vibeuijs kit',
+    'vibeuijs react',
+    'vibeuijs tailwind',
+    'vibeuijs components',
+    'vibeuijs nextjs',
+    'vibeui',
     'vibe ui',
-    'vibe ui kit',
-    'vibe-ui',
-    'vibe ui react',
-    'vibe ui tailwind',
-    'vibe ui components',
-    'vibe ui nextjs',
-    'vibe components',
-    'vibe-ui-kit',
     'react component library',
     'nextjs components',
     'tailwind css v4 components',
@@ -64,42 +63,42 @@ export const metadata: Metadata = {
     { name: 'Jenish Sabhadiya', url: 'https://github.com/jenishCoderkube' },
   ],
   creator: 'Jenish Sabhadiya',
-  publisher: 'Vibe UI',
+  publisher: 'VibeUIJS',
   category: 'Technology',
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: 'Vibe UI - The Modern React & Tailwind CSS Component Library',
+    title: 'VibeUIJS - The Modern React & Tailwind CSS Component Library',
     description:
       'Build stunning web applications with 110+ accessible React and Next.js components, copy-paste CLI, Motion animations, WebGL background shaders, and full application blocks.',
     url: SITE_URL,
-    siteName: 'Vibe UI',
+    siteName: 'VibeUIJS',
     locale: 'en_US',
     type: 'website',
     images: [
       {
-        url: `${SITE_URL}/api/og?title=Vibe%20UI&category=Component%20Library&desc=110%2B%20Accessible%20React%20Components%2C%20Motion%20Animations%20%26%20WebGL%20Shaders`,
+        url: `${SITE_URL}/api/og?title=VibeUIJS&category=Component%20Library&desc=110%2B%20Accessible%20React%20Components%2C%20Motion%20Animations%20%26%20WebGL%20Shaders`,
         width: 1200,
         height: 630,
-        alt: 'Vibe UI - The Modern React & Tailwind CSS Component Library',
+        alt: 'VibeUIJS - The Modern React & Tailwind CSS Component Library',
       },
       {
         url: '/og-image.jpg',
         width: 512,
         height: 512,
-        alt: 'Vibe UI Logo',
+        alt: 'VibeUIJS Logo',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Vibe UI - The Modern React & Tailwind CSS Component Library',
+    title: 'VibeUIJS - The Modern React & Tailwind CSS Component Library',
     description:
       '110+ production-ready themed React components, Motion animations, and WebGL backgrounds built on Radix UI and Tailwind CSS v4.',
-    creator: '@vibeui',
+    creator: '@vibeuijs',
     images: [
-      `${SITE_URL}/api/og?title=Vibe%20UI&category=Component%20Library&desc=110%2B%20Accessible%20React%20Components%2C%20Motion%20Animations%20%26%20WebGL%20Shaders`,
+      `${SITE_URL}/api/og?title=VibeUIJS&category=Component%20Library&desc=110%2B%20Accessible%20React%20Components%2C%20Motion%20Animations%20%26%20WebGL%20Shaders`,
     ],
   },
   robots: {
@@ -133,8 +132,8 @@ const jsonLd = {
       '@id': `${SITE_URL}/#website`,
       '@type': 'WebSite',
       url: SITE_URL,
-      name: 'Vibe UI',
-      alternateName: ['Vibe UI Kit', 'vibe-ui-kit', 'Vibe UI React', 'Vibe-UI', 'vibeui'],
+      name: 'VibeUIJS',
+      alternateName: ['VibeUIJS Kit', 'vibeuijs', 'VibeUIJS React', 'Vibe UI', 'vibeui'],
       description:
         'A premium, production-ready React component library with 110+ themed components, animations, WebGL shaders, and full application blocks.',
       publisher: { '@id': `${SITE_URL}/#organization` },
@@ -150,19 +149,19 @@ const jsonLd = {
     {
       '@id': `${SITE_URL}/#organization`,
       '@type': 'Organization',
-      name: 'Vibe UI',
+      name: 'VibeUIJS',
       url: SITE_URL,
       logo: `${SITE_URL}/icon.svg`,
       sameAs: [
         'https://github.com/jenishCoderkube/Vibe-uI',
-        'https://www.npmjs.com/package/vibe-ui-kit',
-        'https://www.npmjs.com/package/vibe-ui',
+        'https://www.npmjs.com/package/vibeuijs',
+        'https://www.npmjs.com/package/@vibeuijs/ui',
       ],
     },
     {
       '@type': 'SoftwareApplication',
-      name: 'Vibe UI',
-      alternateName: 'Vibe UI Kit',
+      name: 'VibeUIJS',
+      alternateName: 'VibeUIJS CLI',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Any',
       softwareVersion: '0.2.0',

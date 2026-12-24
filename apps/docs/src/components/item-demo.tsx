@@ -13,7 +13,7 @@ import {
   ItemHeader,
   ItemFooter,
   Button,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 import { ShieldCheck, Edit2, MoreVertical, ArrowRight } from 'lucide-react'
 
 // 1. ItemBasic

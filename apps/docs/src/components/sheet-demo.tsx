@@ -11,7 +11,7 @@ import {
   SheetDescription,
   SheetClose,
   Button,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 export function SheetBasicDemo() {
   return (

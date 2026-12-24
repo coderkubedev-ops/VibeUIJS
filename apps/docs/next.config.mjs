@@ -4,7 +4,7 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  transpilePackages: ['vibe-ui', 'lucide-react'],
+  transpilePackages: ['@vibeuijs/ui', 'lucide-react'],
   async rewrites() {
     return [
       {

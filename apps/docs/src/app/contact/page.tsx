@@ -14,7 +14,7 @@ import {
   CardContent,
   CardFooter,
   Label,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 import {
   Mail,
   MessageSquare,
@@ -116,12 +116,12 @@ export default function ContactPage() {
 
   const handleMailto = () => {
     const subject = encodeURIComponent(
-      formData.subject || 'Inquiry regarding Vibe UI',
+      formData.subject || 'Inquiry regarding VibeUIJS',
     )
     const body = encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`,
     )
-    window.location.href = `mailto:support@vibeui.com?subject=${subject}&body=${body}`
+    window.location.href = `mailto:support@vibeuijs.com?subject=${subject}&body=${body}`
   }
 
   const MailIcon = Mail as any
@@ -140,7 +140,7 @@ export default function ContactPage() {
             Get in Touch
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed px-2 sm:px-0">
-            Have questions about Vibe UI? Need help configuring your projects or
+            Have questions about VibeUIJS? Need help configuring your projects or
             wanting to contribute? Drop us a message below!
           </p>
         </div>
@@ -162,7 +162,7 @@ export default function ContactPage() {
                   <div>
                     <h4 className="font-semibold text-sm">Email Support</h4>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      support@vibeui.com
+                      support@vibeuijs.com
                     </p>
                   </div>
                 </div>
@@ -174,7 +174,7 @@ export default function ContactPage() {
                   <div>
                     <h4 className="font-semibold text-sm">Discord Community</h4>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      chat.vibeui.com
+                      chat.vibeuijs.com
                     </p>
                   </div>
                 </div>
@@ -197,7 +197,7 @@ export default function ContactPage() {
                   <div>
                     <h4 className="font-semibold text-sm">Twitter / X</h4>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      @vibe_ui
+                      @vibeuijs
                     </p>
                   </div>
                 </div>
@@ -229,7 +229,7 @@ export default function ContactPage() {
                         Message Sent Successfully!
                       </h4>
                       <p className="text-xs text-muted-foreground max-w-sm leading-relaxed">
-                        Thank you for contacting Vibe UI. Your message has been
+                        Thank you for contacting VibeUIJS. Your message has been
                         received, and a confirmation has been dispatched.
                       </p>
                       <Button

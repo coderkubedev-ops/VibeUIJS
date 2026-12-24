@@ -6,7 +6,7 @@ export const runtime = 'edge'
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
-    const title = searchParams.get('title') || 'Vibe UI'
+    const title = searchParams.get('title') || 'VibeUIJS'
     const category = searchParams.get('category') || 'Component Library'
     const desc =
       searchParams.get('desc') ||
@@ -94,7 +94,7 @@ export async function GET(request: NextRequest) {
                   color: '#ffffff',
                 }}
               >
-                Vibe UI
+                VibeUIJS
               </span>
             </div>
 
@@ -224,7 +224,7 @@ export async function GET(request: NextRequest) {
                 color: '#71717a',
               }}
             >
-              vibe-ui-kit.vercel.app
+              vibeuijs.com
             </span>
           </div>
         </div>

@@ -3,7 +3,7 @@
 import React from 'react'
 import { useRouter } from 'next/navigation'
 import { Search, FileText, Component, ArrowRight, Layers } from 'lucide-react'
-import { Dialog, DialogContent, DialogTrigger } from 'vibe-ui'
+import { Dialog, DialogContent, DialogTrigger } from '@vibeuijs/ui'
 
 interface SearchItem {
   title: string

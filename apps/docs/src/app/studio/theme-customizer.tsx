@@ -311,7 +311,7 @@ export function ThemeCustomizer() {
 
   // Export string generators
   const exportTailwindV4 = useMemo(() => {
-    return `/* Vibe UI Custom Theme (Tailwind CSS v4) */
+    return `/* VibeUIJS Custom Theme (Tailwind CSS v4) */
 @theme inline {
   --color-primary: ${lightColors.primary};
   --color-primary-foreground: ${lightColors.primaryForeground};
@@ -362,7 +362,7 @@ export function ThemeCustomizer() {
   }, [lightColors, darkColors])
 
   const exportCssVariables = useMemo(() => {
-    return `/* Vibe UI CSS Variables (:root and .dark) */
+    return `/* VibeUIJS CSS Variables (:root and .dark) */
 :root {
   --background: ${lightColors.background};
   --foreground: ${lightColors.foreground};
@@ -747,7 +747,7 @@ export default config`
                 </span>
               </div>
               <h1 className="text-3xl font-black tracking-tight" style={{ color: currentColors.foreground }}>
-                Craft Unforgettable Digital Experiences with Vibe UI
+                Craft Unforgettable Digital Experiences with VibeUIJS
               </h1>
               <p className="text-sm opacity-80 leading-relaxed">
                 Seamlessly copy, customize, and compose production-ready React components with dynamic theming, smooth micro-animations, and full WCAG accessibility.

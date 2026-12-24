@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Lightfall } from 'vibe-ui'
+import { Lightfall } from '@vibeuijs/ui'
 
 // 1. Basic Demo with Centered Glass Card (Classic Aurora theme)
 export function LightfallBasicDemo() {

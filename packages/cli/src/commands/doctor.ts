@@ -11,7 +11,7 @@ export function registerDoctorCommand(program: Command): void {
     )
     .action(async () => {
       console.log(
-        '\n\x1b[1m\x1b[36m🩺 Running Vibe UI Project Diagnostics...\x1b[0m\n',
+        '\n\x1b[1m\x1b[36m🩺 Running VibeUIJS Project Diagnostics...\x1b[0m\n',
       )
       const baseDir = process.cwd()
       let score = 0
@@ -71,7 +71,7 @@ export function registerDoctorCommand(program: Command): void {
               `  \x1b[33m⚠\x1b[0m \x1b[1mcomponents.json\x1b[0m found, but component directory at \x1b[1m${compPath || 'default'}\x1b[0m does not exist yet.`,
             )
             issues.push(
-              'Run "npx vibe-ui-kit add <component>" to install your first component.',
+              'Run "npx vibeuijs add <component>" to install your first component.',
             )
           }
         } catch {
@@ -79,7 +79,7 @@ export function registerDoctorCommand(program: Command): void {
             `  \x1b[31m✗\x1b[0m \x1b[1mcomponents.json\x1b[0m exists but contains invalid JSON.`,
           )
           issues.push(
-            'Fix syntax errors in components.json or run "npx vibe-ui-kit init --yes".',
+            'Fix syntax errors in components.json or run "npx vibeuijs init --yes".',
           )
         }
       } else {
@@ -90,7 +90,7 @@ export function registerDoctorCommand(program: Command): void {
         console.log(
           `  \x1b[33m○\x1b[0m \x1b[1mcomponents.json\x1b[0m not found (using default path: \x1b[90m${defaultPath}\x1b[0m)`,
         )
-        issues.push('Run "npx vibe-ui-kit init" to generate components.json.')
+        issues.push('Run "npx vibeuijs init" to generate components.json.')
       }
 
       // 4. Tailwind CSS Configuration & CSS Directives
@@ -225,7 +225,7 @@ export function registerDoctorCommand(program: Command): void {
         console.log('')
       } else {
         console.log(
-          '  Your project is perfectly configured for Vibe UI components! 🚀\n',
+          '  Your project is perfectly configured for VibeUIJS components! 🚀\n',
         )
       }
     })

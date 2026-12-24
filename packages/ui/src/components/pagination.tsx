@@ -126,11 +126,11 @@ const PaginationLink = React.forwardRef<HTMLAnchorElement, PaginationLinkProps>(
             variant: baseVariant,
             size,
           }),
-          // Active state contrast for standard Vibe UI default theme
+          // Active state contrast for standard VibeUIJS default theme
           !isCustomTheme &&
             isActive &&
             'bg-accent text-accent-foreground border border-input font-bold shadow-xs',
-          // Custom Vibe UI theme variants overrides
+          // Custom VibeUIJS theme variants overrides
           variant === 'glass' &&
             (isActive
               ? 'bg-primary text-primary-foreground dark:bg-primary dark:text-primary-foreground font-bold shadow-md'

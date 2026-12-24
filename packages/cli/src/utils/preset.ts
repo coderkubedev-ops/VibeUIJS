@@ -1,4 +1,4 @@
-// Bit-packed Base62 preset codec and OKLCH theme resolver for Vibe UI.
+// Bit-packed Base62 preset codec and OKLCH theme resolver for VibeUIJS.
 // Browser- and CLI-safe with zero external dependencies.
 //
 // Rules for backward compatibility:
@@ -974,7 +974,7 @@ export function generateVibeThemeCss(config: VibePresetConfig): string {
 
   const presetCode = encodeVibePreset(config)
 
-  return `/* Vibe UI Preset: ${presetCode} (style=${config.style}, base=${config.baseColor}, theme=${config.theme}) */
+  return `/* VibeUIJS Preset: ${presetCode} (style=${config.style}, base=${config.baseColor}, theme=${config.theme}) */
 ${imports}
 @import "tailwindcss";
 

@@ -1,9 +1,9 @@
 # Next.js Installation & Setup
 
-Integrate **Vibe UI** components into a Next.js 15 App Router application with Tailwind CSS.
+Integrate **VibeUIJS** components into a Next.js 15 App Router application with Tailwind CSS.
 
 <Callout type="warning" title="Important Notice">
-  Do <strong>not</strong> run <code>npm install vibe-ui</code>. Vibe UI is distributed via our official CLI: <strong><code>npx vibe-ui-kit</code></strong>.
+  VibeUIJS is distributed via our official CLI: <strong><code>npx vibeuijs</code></strong>.
 </Callout>
 
 <Steps>
@@ -19,18 +19,18 @@ cd my-vibe-app
 
 </Step>
 
-<Step title="2. Initialize Vibe UI via CLI">
+<Step title="2. Initialize VibeUIJS via CLI">
 
-Run the `vibe-ui-kit` CLI initializer inside your project directory:
+Run the `vibeuijs` CLI initializer inside your project directory:
 
 ```bash
-npx vibe-ui-kit@latest init -y
+npx vibeuijs@latest init -y
 ```
 
 *What this step does:*
 - Detects Next.js and your `src/` folder structure.
 - Creates `src/lib/utils.ts` with the `cn()` class merge utility.
-- Automatically writes Vibe UI design tokens and glassmorphism styles directly into `src/app/globals.css`.
+- Automatically writes VibeUIJS design tokens and glassmorphism styles directly into `src/app/globals.css`.
 - Installs required peer packages (`clsx`, `tailwind-merge`, `tailwind-variants`, `@radix-ui/react-slot`, `lucide-react`).
 
 </Step>
@@ -40,7 +40,7 @@ npx vibe-ui-kit@latest init -y
 Add any component from the 94 available items directly to your project:
 
 ```bash
-npx vibe-ui-kit@latest add button card
+npx vibeuijs@latest add button card
 ```
 
 The component files are created in `src/components/ui/` (e.g. `button.tsx` and `card.tsx`), giving you full code ownership.
@@ -66,7 +66,7 @@ export default function Home() {
     <main className="flex min-h-screen items-center justify-center p-6 bg-background">
       <Card className="w-[380px]">
         <CardHeader>
-          <CardTitle>Welcome to Vibe UI</CardTitle>
+          <CardTitle>Welcome to VibeUIJS</CardTitle>
           <CardDescription>
             Next.js 15 + Tailwind CSS + Multi-Aesthetic Themes
           </CardDescription>

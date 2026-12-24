@@ -116,7 +116,7 @@ export function Chat01Page() {
       {
         id: 'msg-1-2',
         role: 'assistant',
-        content: 'Here is a welcoming email draft you can use to greet your new team member:\n\n> **Subject:** Welcome to the team, [Name]!\n>\n> Hi [Name],\n>\n> We are thrilled to welcome you to the Vibe UI development team! Your background in responsive frontend styling and components is a fantastic fit, and we are excited to have you on board.\n>\n> We will get you set up with your development credentials and introduce you to the team later today. Let us know if you need anything in the meantime!\n>\n> Best regards,  \n> [Your Name]\n\nLet me know if you would like to customize this with specific details!',
+        content: 'Here is a welcoming email draft you can use to greet your new team member:\n\n> **Subject:** Welcome to the team, [Name]!\n>\n> Hi [Name],\n>\n> We are thrilled to welcome you to the VibeUIJS development team! Your background in responsive frontend styling and components is a fantastic fit, and we are excited to have you on board.\n>\n> We will get you set up with your development credentials and introduce you to the team later today. Let us know if you need anything in the meantime!\n>\n> Best regards,  \n> [Your Name]\n\nLet me know if you would like to customize this with specific details!',
         timestamp: new Date(Date.now() - 600000),
       },
     ],
@@ -390,10 +390,10 @@ export function Chat01Page() {
     }
 
     if (query.includes('email') || query.includes('feedback') || query.includes('draft')) {
-      return 'Here is a professional draft requesting feedback on your components:\n\n> **Subject:** Feedback Requested: Vibe UI Library components release\n>\n> Hello team,\n>\n> We have just compiled the preview block packages for Vibe UI version `0.1.12`. Could you please review the responsive card grids and theme variants inside the docs?\n>\n> Best regards,\n> Vibe Developer Team'
+      return 'Here is a professional draft requesting feedback on your components:\n\n> **Subject:** Feedback Requested: VibeUIJS Library components release\n>\n> Hello team,\n>\n> We have just compiled the preview block packages for VibeUIJS version `0.1.12`. Could you please review the responsive card grids and theme variants inside the docs?\n>\n> Best regards,\n> Vibe Developer Team'
     }
 
-    return 'Hello! I am Vibe Assistant, your coding companion. I am fully built with custom **Vibe UI React components**. How can I help you customize your developer layouts, style configurations, or component code snippets today?'
+    return 'Hello! I am Vibe Assistant, your coding companion. I am fully built with custom **VibeUIJS React components**. How can I help you customize your developer layouts, style configurations, or component code snippets today?'
   }
 
   // Stop Generation trigger

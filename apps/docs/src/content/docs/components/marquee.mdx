@@ -216,7 +216,7 @@ import { Marquee } from '@/components/ui/marquee'
 const REVIEWS = [
   {
     name: 'Sarah Connor',
-    body: 'Vibe UI has completely transformed how we design dashboards. The neon presets are breathtaking!',
+    body: 'VibeUIJS has completely transformed how we design dashboards. The neon presets are breathtaking!',
     avatar: 'bg-gradient-to-tr from-purple-500 to-pink-500',
   },
   {
@@ -392,7 +392,7 @@ const REVIEWS = [
   {
     name: 'Sarah Connor',
     handle: '@sarahc',
-    body: 'Vibe UI has completely transformed how we design dashboards. The neon presets are breathtaking!',
+    body: 'VibeUIJS has completely transformed how we design dashboards. The neon presets are breathtaking!',
     avatar: 'bg-gradient-to-tr from-purple-500 to-pink-500',
   },
   {
@@ -448,7 +448,7 @@ export default function AestheticsDemo() {
       <div className="w-full h-[200px] border border-white/10 rounded-2xl bg-zinc-950/50 flex items-center justify-center [perspective:800px] overflow-hidden">
         <div className="w-full rotate-x-[15deg] rotate-y-[-10deg] rotate-z-[2deg] scale-95 border-y border-purple-500/20 bg-purple-500/5 py-4 backdrop-blur shadow-[0_20px_50px_rgba(168,85,247,0.1)]">
           <Marquee direction="left" speed={12} gap="2rem">
-            {['3D PERSPECTIVE', 'ROTATED VIEWPORTS', 'premium visual presets', 'VIBE-UI DECORATIVE'].map((t) => (
+            {['3D PERSPECTIVE', 'ROTATED VIEWPORTS', 'premium visual presets', 'VIBEUIJS DECORATIVE'].map((t) => (
               <span key={t} className="text-sm font-black tracking-widest text-purple-400 uppercase whitespace-nowrap">
                 ★ {t}
               </span>
@@ -476,7 +476,7 @@ export default function AestheticsDemo() {
           {[
             '{"component": "Marquee", "theme": "neon"}',
             'const marquee = <Marquee fade={true} />',
-            'npx vibe-ui-kit@latest add marquee',
+            'npx vibeuijs@latest add marquee',
             'import { Marquee } from "@/components/ui/marquee"',
           ].map((codeStr, idx) => (
             <span key={idx} className="bg-zinc-900 border border-white/10 px-3 py-1.5 rounded text-yellow-300 whitespace-nowrap">

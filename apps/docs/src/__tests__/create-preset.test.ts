@@ -58,7 +58,7 @@ describe('/create preset builder utilities', () => {
       theme: 'emerald',
     })
     const res = await GET(
-      new Request(`https://vibe-ui-kit.vercel.app/api/init?preset=${code}`),
+      new Request(`https://vibeuijs.com/api/init?preset=${code}`),
     )
     expect(res.status).toBe(200)
     const body = await res.json()

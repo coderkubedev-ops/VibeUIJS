@@ -23,7 +23,7 @@ import {
   Avatar,
   AvatarImage,
   AvatarFallback,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 import {
   Layers,
   Settings,

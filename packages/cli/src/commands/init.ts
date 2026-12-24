@@ -19,7 +19,7 @@ import {
 export function registerInitCommand(program: Command): void {
   program
     .command('init')
-    .description('Initialize Vibe UI theme and workspace utilities configuration')
+    .description('Initialize VibeUIJS theme and workspace utilities configuration')
     .option('-y, --yes', 'Skip confirmation prompts and use default paths', false)
     .option('-f, --force', 'Force overwrite of existing configuration and styles', false)
     .option(
@@ -28,7 +28,7 @@ export function registerInitCommand(program: Command): void {
     )
     .action(async (options) => {
       try {
-        console.log('Initializing Vibe UI workspace configuration...')
+        console.log('Initializing VibeUIJS workspace configuration...')
 
         const baseDir = process.cwd()
         const hasSrc = fs.existsSync(path.join(baseDir, 'src'))
@@ -95,7 +95,7 @@ export function registerInitCommand(program: Command): void {
             {
               type: 'text',
               name: 'componentPath',
-              message: 'Where would you like to install Vibe UI components?',
+              message: 'Where would you like to install VibeUIJS components?',
               initial: defaultComponentPath,
             },
             {
@@ -212,7 +212,7 @@ export function registerInitCommand(program: Command): void {
 @tailwind components;
 @tailwind utilities;
 
-/* Vibe UI Preset: ${encodeVibePreset(presetConfig)} (style=${presetConfig.style}) */
+/* VibeUIJS Preset: ${encodeVibePreset(presetConfig)} (style=${presetConfig.style}) */
 @layer base {
   :root {
 ${formatV3Vars(resolvedCssVars.light)}
@@ -255,7 +255,7 @@ ${formatV3Vars(resolvedCssVars.dark)}
                 type: 'confirm',
                 name: 'overwrite',
                 message:
-                  'Do you want to overwrite your stylesheet with the Vibe UI preset theme?',
+                  'Do you want to overwrite your stylesheet with the VibeUIJS preset theme?',
                 initial: false,
               })
               shouldWriteCss = cssResponse.overwrite
@@ -268,7 +268,7 @@ ${formatV3Vars(resolvedCssVars.dark)}
         if (shouldWriteCss) {
           await fs.writeFile(cssPath, themeContent)
           console.log(
-            `✓ Configured Vibe UI theme inside stylesheet at ${cssPathInput}`,
+            `✓ Configured VibeUIJS theme inside stylesheet at ${cssPathInput}`,
           )
         } else {
           console.log(`○ Skipped configuring stylesheet themes.`)
@@ -296,7 +296,7 @@ ${formatV3Vars(resolvedCssVars.dark)}
         }
 
         console.log(
-          '\n✓ Success! Vibe UI successfully initialized in this project.\n',
+          '\n✓ Success! VibeUIJS successfully initialized in this project.\n',
         )
         const baseDeps = [
           'clsx',

@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { WebThreads } from 'vibe-ui'
+import { WebThreads } from '@vibeuijs/ui'
 
 // 1. Basic Demo with Centered Glass Card (Purple / Pink theme)
 export function WebThreadsBasicDemo() {

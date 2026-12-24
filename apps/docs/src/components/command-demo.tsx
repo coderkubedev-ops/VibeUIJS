@@ -10,7 +10,7 @@ import {
   CommandSeparator,
   CommandShortcut,
   Button,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 import {
   User,
   Settings,

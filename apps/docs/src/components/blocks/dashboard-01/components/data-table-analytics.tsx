@@ -38,7 +38,7 @@ export function DataTableAnalytics() {
 
   const sessions: AnalyticsSession[] = [
     {
-      source: 'github.com/vibe-ui',
+      source: 'github.com/vibeuijs',
       category: 'Referral',
       status: 'Active',
       conversion: '4.2%',

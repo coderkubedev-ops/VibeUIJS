@@ -76,10 +76,10 @@ describe('Docs Dynamic Page Route Handlers', () => {
         'Accordion - React & Tailwind CSS Component',
       )
       expect(metadata.alternates?.canonical).toBe(
-        'https://vibe-ui-kit.vercel.app/docs/components/accordion',
+        'https://vibeuijs.com/docs/components/accordion',
       )
       expect(metadata.openGraph?.url).toBe(
-        'https://vibe-ui-kit.vercel.app/docs/components/accordion',
+        'https://vibeuijs.com/docs/components/accordion',
       )
     })
 
@@ -105,6 +105,34 @@ describe('Docs Dynamic Page Route Handlers', () => {
       expect(metadata.robots).toEqual({
         index: false,
         follow: false,
+      })
+    })
+
+    it('strips markdown formatting and keeps meta descriptions concise (<= 160 chars)', async () => {
+      const fileTreeMeta = await generateMetadata({
+        params: Promise.resolve({ slug: ['components', 'file-tree'] }),
+      })
+      expect(fileTreeMeta.description).toBeDefined()
+      expect(fileTreeMeta.description!.length).toBeLessThanOrEqual(160)
+      expect(fileTreeMeta.description).not.toContain('`')
+
+      const lightfallMeta = await generateMetadata({
+        params: Promise.resolve({ slug: ['backgrounds', 'lightfall'] }),
+      })
+      expect(lightfallMeta.description).toBeDefined()
+      expect(lightfallMeta.description!.length).toBeLessThanOrEqual(160)
+    })
+
+    it('marks bare /docs alias as noindex while canonicalizing to /docs/introduction', async () => {
+      const rootDocsMeta = await generateMetadata({
+        params: Promise.resolve({}),
+      })
+      expect(rootDocsMeta.alternates?.canonical).toBe(
+        'https://vibeuijs.com/docs/introduction',
+      )
+      expect(rootDocsMeta.robots).toEqual({
+        index: false,
+        follow: true,
       })
     })
   })

@@ -32,7 +32,7 @@ import {
 export function ProfileDirectory() {
   const [isShareOpen, setIsShareOpen] = useState(false)
   const [copied, setCopied] = useState(false)
-  const profileUrl = 'https://github.com/vibeui'
+  const profileUrl = 'https://github.com/jenishCoderkube/Vibe-uI'
 
   const handleCopy = () => {
     navigator.clipboard.writeText(profileUrl)
@@ -53,7 +53,7 @@ export function ProfileDirectory() {
         <div className="px-6 pb-6 relative">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-12 mb-4">
             <Avatar className="h-24 w-24 border-4 border-background shadow-xl">
-              <AvatarImage src="https://github.com/vibeui.png" alt="vibe ui" />
+              <AvatarImage src="https://github.com/jenishCoderkube/Vibe-uI.png" alt="vibeuijs" />
               <AvatarFallback className="bg-muted text-foreground font-bold text-2xl">
                 VU
               </AvatarFallback>
@@ -82,7 +82,7 @@ export function ProfileDirectory() {
           {/* User Bio Details */}
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-xl font-black text-foreground">vibe ui</h2>
+              <h2 className="text-xl font-black text-foreground">VibeUIJS</h2>
               <Badge
                 variant="outline"
                 className="text-[9px] font-mono py-0.5 px-2 bg-foreground text-background border-0 font-bold"
@@ -121,12 +121,12 @@ export function ProfileDirectory() {
               <div className="flex items-center gap-2.5 text-xs text-muted-foreground">
                 <ExternalLink className="h-4 w-4 shrink-0" />
                 <a
-                  href="https://github.com/vibeui"
+                  href="https://github.com/jenishCoderkube/Vibe-uI"
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-foreground underline transition-colors"
                 >
-                  github.com/vibeui
+                  github.com/jenishCoderkube/Vibe-uI
                 </a>
               </div>
               <div className="flex items-center gap-2.5 text-xs text-muted-foreground">

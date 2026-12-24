@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import { Progress, CircularProgress } from 'vibe-ui'
+import { Progress, CircularProgress } from '@vibeuijs/ui'
 
 export function ScrollProgressDemo() {
   const [scrollPercent, setScrollPercent] = useState(0)

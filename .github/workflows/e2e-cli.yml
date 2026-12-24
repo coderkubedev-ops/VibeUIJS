@@ -37,8 +37,8 @@ jobs:
 
       - name: Build packages & registry
         run: |
-          pnpm --filter vibe-ui-kit build
-          pnpm --filter @vibe-ui/registry build
+          pnpm --filter vibeuijs build
+          pnpm --filter @vibeuijs/registry build
 
       - name: Serve local registry
         run: |
@@ -60,15 +60,15 @@ jobs:
           cd test-app
           pnpm install
 
-      - name: Initialize Vibe UI in consumer app
+      - name: Initialize VibeUIJS in consumer app
         run: |
           cd test-app
-          VIBE_REGISTRY_URL=http://localhost:3333/registry node ../packages/cli/dist/index.js init -y
+          VIBEUIJS_REGISTRY_URL=http://localhost:3333/registry node ../packages/cli/dist/index.js init -y
 
-      - name: Install components via Vibe UI CLI
+      - name: Install components via VibeUIJS CLI
         run: |
           cd test-app
-          VIBE_REGISTRY_URL=http://localhost:3333/registry node ../packages/cli/dist/index.js add button dialog card -y -o
+          VIBEUIJS_REGISTRY_URL=http://localhost:3333/registry node ../packages/cli/dist/index.js add button dialog card -y -o
 
       - name: Verify consumer app production build
         run: |

@@ -11,7 +11,7 @@ import {
   MarkerContent,
   Input,
   Button,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 import { CheckCheck, Send } from 'lucide-react'
 
 // Simple avatar placeholder component
@@ -28,7 +28,7 @@ export function MessageBasicStart() {
   return (
     <Message align="start" variant="default" className="max-w-[340px]">
       <MessageContent className="bg-muted border-border text-foreground rounded-2xl rounded-tl-none">
-        Hello! How can I help you build Vibe UI library today?
+        Hello! How can I help you build VibeUIJS library today?
       </MessageContent>
     </Message>
   )
@@ -39,7 +39,7 @@ export function MessageBasicEnd() {
   return (
     <Message align="end" variant="default" className="max-w-[340px]">
       <MessageContent className="bg-primary border-transparent text-primary-foreground rounded-2xl rounded-tr-none">
-        I want to add some remaining Vibe UI components natively.
+        I want to add some remaining VibeUIJS components natively.
       </MessageContent>
     </Message>
   )
@@ -333,7 +333,7 @@ export function MessagePremiumChatApp() {
           <div className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
           <h4 className="text-sm font-medium">Assistant Chat</h4>
         </div>
-        <span className="text-xs text-muted-foreground font-mono">vibe-ui</span>
+        <span className="text-xs text-muted-foreground font-mono">vibeuijs</span>
       </div>
 
       {/* Chat Feed */}

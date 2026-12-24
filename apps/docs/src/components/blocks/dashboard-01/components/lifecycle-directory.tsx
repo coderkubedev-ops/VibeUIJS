@@ -23,7 +23,7 @@ interface Release {
 const contributorAvatars: Record<string, string> = {
   JS: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=60&auto=format&fit=crop&q=80',
   EL: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&auto=format&fit=crop&q=80',
-  AA: 'https://github.com/vibeui.png',
+  AA: 'https://github.com/jenishCoderkube/Vibe-uI.png',
   EW: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&auto=format&fit=crop&q=80',
 }
 
@@ -204,17 +204,17 @@ export function LifecycleDirectory({
           </div>
           <div className="py-2.5 space-y-3">
             <div className="flex justify-between text-[11px] text-muted-foreground">
-              <span>@vibe-ui/core (Stable)</span>
+              <span>@vibeuijs/core (Stable)</span>
               <span className="text-foreground font-bold">100% stable</span>
             </div>
             <Progress value={100} className="h-2 min-w-0" />
             <div className="flex justify-between text-[11px] text-muted-foreground mt-2">
-              <span>@vibe-ui/cli (Beta)</span>
+              <span>@vibeuijs/cli (Beta)</span>
               <span className="text-foreground font-bold">85% verified</span>
             </div>
             <Progress value={85} className="h-2 min-w-0" />
             <div className="flex justify-between text-[11px] text-muted-foreground mt-2">
-              <span>@vibe-ui/registry (Stable)</span>
+              <span>@vibeuijs/registry (Stable)</span>
               <span className="text-foreground font-bold">100% stable</span>
             </div>
             <Progress value={100} className="h-2 min-w-0" />

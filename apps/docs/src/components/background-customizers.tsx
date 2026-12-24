@@ -16,7 +16,7 @@ import {
   Button,
   ButtonGroup,
   ButtonGroupItem,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 // Reusable card element for parameter rows (used for non-slider elements like switches and color pickers)
 export const PlaygroundParameterCard = ({
@@ -99,7 +99,7 @@ export const PlaygroundColorPicker = ({
   )
 }
 
-// Premium Dial Slider Widget using the entire card box as the track (Theme-aware, matching Vibe UI dial)
+// Premium Dial Slider Widget using the entire card box as the track (Theme-aware, matching VibeUIJS dial)
 export const DialSlider = ({
   min,
   max,
@@ -301,7 +301,7 @@ export function CustomizerWrapper({
               <div className="absolute inset-0 z-0">{preview}</div>
               {showDemoContent && (
                 <div className="relative z-10 text-zinc-900 dark:text-white font-extrabold text-2xl tracking-tight select-none opacity-90 drop-shadow-md">
-                  Vibe UI
+                  VibeUIJS
                 </div>
               )}
             </div>
@@ -428,7 +428,7 @@ export default function LightTunnelDemo() {
       ${
         showDemo
           ? `<div className="relative z-10 text-white font-extrabold text-xl">
-        Vibe UI
+        VibeUIJS
       </div>`
           : ''
       }
@@ -537,7 +537,7 @@ export default function WebThreadsDemo() {
       ${
         showDemo
           ? `<div className="relative z-10 text-white font-extrabold text-xl">
-        Vibe UI
+        VibeUIJS
       </div>`
           : ''
       }
@@ -668,7 +668,7 @@ export default function SlicedWavesDemo() {
       ${
         showDemo
           ? `<div className="relative z-10 text-white font-extrabold text-xl">
-        Vibe UI
+        VibeUIJS
       </div>`
           : ''
       }
@@ -822,7 +822,7 @@ export default function ScannerDemo() {
       ${
         showDemo
           ? `<div className="relative z-10 text-white font-extrabold text-xl">
-        Vibe UI
+        VibeUIJS
       </div>`
           : ''
       }
@@ -999,7 +999,7 @@ export default function LightfallDemo() {
       ${
         showDemo
           ? `<div className="relative z-10 text-white font-extrabold text-xl">
-        Vibe UI
+        VibeUIJS
       </div>`
           : ''
       }

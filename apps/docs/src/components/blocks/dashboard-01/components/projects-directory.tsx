@@ -31,7 +31,7 @@ interface Project {
 const contributorAvatars: Record<string, string> = {
   JS: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=60&auto=format&fit=crop&q=80',
   EL: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&auto=format&fit=crop&q=80',
-  AA: 'https://github.com/vibeui.png',
+  AA: 'https://github.com/jenishCoderkube/Vibe-uI.png',
   EW: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&auto=format&fit=crop&q=80',
 }
 
@@ -47,7 +47,7 @@ export function ProjectsDirectory({
       name: 'packages/ui',
       path: 'e:\\Vibe-uI\\packages\\ui',
       description:
-        'Vibe UI Core components and hooks library featuring Tailwind CSS and custom animations.',
+        'VibeUIJS Core components and hooks library featuring Tailwind CSS and custom animations.',
       coverage: 98,
       tasksCompleted: 45,
       totalTasks: 45,

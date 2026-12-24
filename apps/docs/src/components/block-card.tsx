@@ -209,10 +209,10 @@ export function BlockCard({
   }, [])
 
   const commands = {
-    pnpm: `pnpm dlx vibe-ui-kit@latest add ${urlPath}`,
-    npx: `npx vibe-ui-kit@latest add ${urlPath}`,
-    yarn: `yarn dlx vibe-ui-kit@latest add ${urlPath}`,
-    bun: `bunx vibe-ui-kit@latest add ${urlPath}`,
+    pnpm: `pnpm dlx vibeuijs@latest add ${urlPath}`,
+    npx: `npx vibeuijs@latest add ${urlPath}`,
+    yarn: `yarn dlx vibeuijs@latest add ${urlPath}`,
+    bun: `bunx vibeuijs@latest add ${urlPath}`,
   }
   const currentCommand = commands[pkgManager]
 

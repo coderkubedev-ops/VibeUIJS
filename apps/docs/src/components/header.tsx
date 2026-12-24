@@ -200,7 +200,7 @@ export function Header() {
                 <div className="absolute inset-0 rounded-lg bg-foreground/10 blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
               <span className="bg-gradient-to-r from-foreground via-foreground/90 to-muted-foreground bg-clip-text text-transparent font-extrabold tracking-tight">
-                Vibe UI
+                VibeUIJS
               </span>
             </Link>
 
@@ -306,7 +306,7 @@ export function Header() {
               className="flex items-center space-x-2 font-bold text-foreground text-lg"
             >
               <span className="bg-gradient-to-r from-foreground via-foreground/90 to-muted-foreground bg-clip-text text-transparent font-extrabold tracking-tight">
-                Vibe UI
+                VibeUIJS
               </span>
             </Link>
             <button

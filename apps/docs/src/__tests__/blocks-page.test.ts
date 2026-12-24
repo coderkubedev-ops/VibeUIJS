@@ -39,10 +39,10 @@ describe('Blocks Detail Page Route Handlers', () => {
       )
       expect(metadata.description).toBe(block.description)
       expect(metadata.alternates?.canonical).toBe(
-        'https://vibe-ui-kit.vercel.app/blocks/crypto-glass-01',
+        'https://vibeuijs.com/blocks/crypto-glass-01',
       )
       expect(metadata.openGraph?.url).toBe(
-        'https://vibe-ui-kit.vercel.app/blocks/crypto-glass-01',
+        'https://vibeuijs.com/blocks/crypto-glass-01',
       )
       expect(metadata.openGraph?.images).toBeDefined()
       expect((metadata.twitter as any)?.card).toBe('summary_large_image')
@@ -53,7 +53,7 @@ describe('Blocks Detail Page Route Handlers', () => {
         params: Promise.resolve({ blockName: 'non-existent-block' }),
       })
 
-      expect(metadata.title).toBe('Block Not Found | Vibe UI')
+      expect(metadata.title).toBe('Block Not Found | VibeUIJS')
       expect(metadata.robots).toEqual({
         index: false,
         follow: false,

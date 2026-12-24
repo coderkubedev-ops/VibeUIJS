@@ -109,7 +109,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build CLI package
-        run: pnpm --filter vibe-ui-kit build
+        run: pnpm --filter vibeuijs build
 
       - name: Verify CLI list command
         run: node packages/cli/dist/index.js list

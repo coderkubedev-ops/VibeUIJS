@@ -13,6 +13,7 @@ export default tseslint.config(
       '**/coverage/**',
       '**/scratch/**',
       '**/pnpm-lock.yaml',
+      '**/vibeuijs-*.tgz',
       '**/vibe-ui-kit-*.tgz'
     ]
   },

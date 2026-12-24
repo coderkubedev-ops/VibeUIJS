@@ -12,7 +12,7 @@ import {
   Item,
   ItemContent,
   Separator,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 const netRoyalties = 1248.75
 const processingFee = 37.46

@@ -1,6 +1,6 @@
 # CLI Reference
 
-Use the `vibe-ui-kit` CLI to quickly initialize themes, scaffold utilities, list registry items, and add components directly into your project.
+Use the `vibeuijs` CLI to quickly initialize themes, scaffold utilities, list registry items, and add components directly into your project.
 
 <Callout type="info" title="Zero Configuration">
   The CLI automatically detects your package manager (pnpm, npm, yarn, or bun), project language (TypeScript or JavaScript), and framework directory structure (`src/` vs root).
@@ -12,10 +12,10 @@ Use the `vibe-ui-kit` CLI to quickly initialize themes, scaffold utilities, list
 
 ### `init`
 
-Initialize Vibe UI configurations, stylesheet themes, and workspace paths in your project:
+Initialize VibeUIJS configurations, stylesheet themes, and workspace paths in your project:
 
 ```bash
-npx vibe-ui-kit@latest init
+npx vibeuijs@latest init
 ```
 
 #### Flags
@@ -29,13 +29,13 @@ npx vibe-ui-kit@latest init
 Add individual or multiple components to your project on demand. The CLI automatically resolves and installs subcomponent dependencies (for instance, adding `button-group` will also install `button`).
 
 ```bash
-npx vibe-ui-kit@latest add button card dialog
+npx vibeuijs@latest add button card dialog
 ```
 
 If run without arguments, the CLI launches an **interactive multi-select prompt**:
 
 ```bash
-npx vibe-ui-kit@latest add
+npx vibeuijs@latest add
 ```
 
 #### Flags
@@ -51,7 +51,7 @@ npx vibe-ui-kit@latest add
 Explore all available components, animations, canvas backgrounds, and template blocks directly in your terminal:
 
 ```bash
-npx vibe-ui-kit@latest list
+npx vibeuijs@latest list
 ```
 
 #### Flags
@@ -61,10 +61,10 @@ npx vibe-ui-kit@latest list
 
 ```bash
 # Filter only canvas backgrounds
-npx vibe-ui-kit@latest list --category backgrounds
+npx vibeuijs@latest list --category backgrounds
 
 # Search for animation components
-npx vibe-ui-kit@latest list --search text
+npx vibeuijs@latest list --search text
 ```
 
 ---
@@ -74,7 +74,7 @@ npx vibe-ui-kit@latest list --search text
 Inspect detailed metadata for any component, including category, source files, registry dependencies, and required npm packages:
 
 ```bash
-npx vibe-ui-kit@latest info button-group
+npx vibeuijs@latest info button-group
 ```
 
 Output:
@@ -86,7 +86,7 @@ button-group
   NPM Dependencies:      tailwind-variants, clsx, tailwind-merge
 
   Installation:
-    npx vibe-ui-kit add button-group
+    npx vibeuijs add button-group
 ```
 
 ---
@@ -97,10 +97,10 @@ Compare your local component implementation against the official remote registry
 
 ```bash
 # Diff all installed components
-npx vibe-ui-kit@latest diff
+npx vibeuijs@latest diff
 
 # Diff a specific component
-npx vibe-ui-kit@latest diff button
+npx vibeuijs@latest diff button
 ```
 
 If differences are detected, you can view a line-by-line diff or choose to update your local component.
@@ -112,12 +112,12 @@ If differences are detected, you can view a line-by-line diff or choose to updat
 Run automated project diagnostics to inspect your Node environment, package manager, Tailwind CSS version, CSS directives, and required peer dependencies:
 
 ```bash
-npx vibe-ui-kit@latest doctor
+npx vibeuijs@latest doctor
 ```
 
 Output:
 ```text
-Running Vibe UI Project Diagnostics...
+Running VibeUIJS Project Diagnostics...
 
   ✓ Node.js runtime (v20.10.0) is compatible (>= 18 required)
   ✓ Package manager detected: pnpm
@@ -128,7 +128,7 @@ Running Vibe UI Project Diagnostics...
   ✓ Found 14 installed component(s) in src/components/ui
 
 Diagnostics Result: Healthy (5/5 checks passed)
-  Your project is perfectly configured for Vibe UI components!
+  Your project is perfectly configured for VibeUIJS components!
 ```
 
 ---
@@ -139,13 +139,13 @@ Batch update installed components to their latest upstream registry versions wit
 
 ```bash
 # Interactively select which outdated components to upgrade
-npx vibe-ui-kit@latest update
+npx vibeuijs@latest update
 
 # Update specific components directly
-npx vibe-ui-kit@latest update button card dialog
+npx vibeuijs@latest update button card dialog
 
 # Upgrade all installed components without prompts
-npx vibe-ui-kit@latest update --all
+npx vibeuijs@latest update --all
 ```
 
 #### Flags
@@ -157,7 +157,7 @@ npx vibe-ui-kit@latest update --all
 
 ## `components.json` Configuration
 
-When `npx vibe-ui-kit init` runs, it creates or updates `components.json` in your project root:
+When `npx vibeuijs init` runs, it creates or updates `components.json` in your project root:
 
 ```json
 {

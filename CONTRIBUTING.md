@@ -1,8 +1,8 @@
-# Contributing to Vibe UI 🚀
+# Contributing to VibeUIJS 🚀
 
-First off, thank you for taking the time to contribute to Vibe UI! It is contributions from developers like you that make open-source software a great ecosystem.
+First off, thank you for taking the time to contribute to VibeUIJS! It is contributions from developers like you that make open-source software a great ecosystem.
 
-This document outlines the guidelines and workflows for contributing code, components, documentation, and bug fixes to Vibe UI.
+This document outlines the guidelines and workflows for contributing code, components, documentation, and bug fixes to VibeUIJS.
 
 ---
 
@@ -14,10 +14,10 @@ Please note that this project is released with a [Contributor Code of Conduct](C
 
 ## Monorepo Architecture
 
-Vibe UI is structured as a monorepo powered by **pnpm workspaces** and **Turborepo**:
+VibeUIJS is structured as a monorepo powered by **pnpm workspaces** and **Turborepo**:
 
 - **`packages/ui`**: The core React component library containing the component source files.
-- **`packages/cli`**: The Command Line Interface (`vibe-ui-kit`) used to initialize configurations and add component source code directly to projects.
+- **`packages/cli`**: The Command Line Interface (`vibeuijs`) used to initialize configurations and add component source code directly to projects.
 - **`packages/registry`**: The component metadata parser and builder that compiles local files into the CLI-accessible registry schema.
 - **`apps/docs`**: The Next.js based documentation and playground site.
 

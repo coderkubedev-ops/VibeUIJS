@@ -49,7 +49,7 @@ export function Footer() {
                 </svg>
               </div>
               <span className="bg-gradient-to-r from-foreground via-foreground/90 to-muted-foreground bg-clip-text text-transparent font-extrabold tracking-tight">
-                Vibe UI
+                VibeUIJS
               </span>
             </Link>
             <p className="text-sm text-muted-foreground max-w-xs leading-relaxed">
@@ -181,7 +181,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="https://www.npmjs.com/package/vibe-ui-kit"
+                    href="https://www.npmjs.com/package/vibeuijs"
                     target="_blank"
                     className="hover:text-foreground transition-colors"
                   >
@@ -195,7 +195,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-12 border-t border-border pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground select-none">
-          <p>© {new Date().getFullYear()} Vibe UI. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} VibeUIJS. All rights reserved.</p>
           <div className="flex space-x-6">
             <Link href="/" className="hover:text-foreground transition-colors">
               Privacy Policy

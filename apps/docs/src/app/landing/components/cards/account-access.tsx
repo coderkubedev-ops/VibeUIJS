@@ -13,7 +13,7 @@ import {
   Input,
   Label,
   Checkbox,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 export function AccountAccess() {
   return (

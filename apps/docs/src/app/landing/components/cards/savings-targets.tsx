@@ -14,7 +14,7 @@ import {
   ItemFooter,
   ItemGroup,
   Progress,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 export function SavingsTargets() {
   return (

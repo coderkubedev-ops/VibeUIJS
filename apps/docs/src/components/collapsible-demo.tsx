@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Collapsible, CollapsibleTrigger, CollapsibleContent } from 'vibe-ui'
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@vibeuijs/ui'
 import {
   ChevronsUpDown,
   Settings,
@@ -177,7 +177,7 @@ export function CollapsibleCode() {
             </span>
           </div>
           <span className="text-[10px] bg-muted text-muted-foreground px-2 py-0.5 rounded-full font-mono">
-            vibe-ui
+            vibeuijs
           </span>
         </div>
 

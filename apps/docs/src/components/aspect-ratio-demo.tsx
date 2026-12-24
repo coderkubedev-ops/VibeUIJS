@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { AspectRatio, Button } from 'vibe-ui'
+import { AspectRatio, Button } from '@vibeuijs/ui'
 import { Star, Play, Clock, ArrowRight, Heart } from 'lucide-react'
 
 // Helper card wrapper to standardise demo frames
@@ -194,7 +194,7 @@ export function AspectRatioProfileCover() {
               Jane Developer
             </h4>
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              Principal UI Engineer at Vibe UI
+              Principal UI Engineer at VibeUIJS
             </p>
           </div>
           <Button

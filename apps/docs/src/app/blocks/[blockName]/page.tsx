@@ -25,7 +25,7 @@ export async function generateMetadata({
 
   if (!block) {
     return {
-      title: 'Block Not Found | Vibe UI',
+      title: 'Block Not Found | VibeUIJS',
       robots: {
         index: false,
         follow: false,
@@ -33,8 +33,8 @@ export async function generateMetadata({
     }
   }
 
-  const canonicalUrl = `https://vibe-ui-kit.vercel.app/blocks/${blockName}`
-  const ogImage = `https://vibe-ui-kit.vercel.app/api/og?title=${encodeURIComponent(
+  const canonicalUrl = `https://vibeuijs.com/blocks/${blockName}`
+  const ogImage = `https://vibeuijs.com/api/og?title=${encodeURIComponent(
     block.title,
   )}&category=Blocks&desc=${encodeURIComponent(block.description.slice(0, 120))}`
 
@@ -42,8 +42,8 @@ export async function generateMetadata({
     title: `${block.title} - Application Block`,
     description: block.description,
     keywords: [
-      'vibe ui',
-      'vibe ui blocks',
+      'vibeuijs',
+      'VibeUIJS blocks',
       block.title.toLowerCase(),
       `${blockName} react`,
       `${blockName} nextjs`,
@@ -58,24 +58,25 @@ export async function generateMetadata({
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${block.title} - Application Block | Vibe UI`,
+      title: `${block.title} - Application Block | VibeUIJS`,
       description: block.description,
       url: canonicalUrl,
       type: 'website',
-      siteName: 'Vibe UI',
+      siteName: 'VibeUIJS',
       images: [
         {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `${block.title} - Vibe UI`,
+          alt: `${block.title} - VibeUIJS`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${block.title} - Application Block | Vibe UI`,
+      title: `${block.title} - Application Block | VibeUIJS`,
       description: block.description,
+      creator: '@vibeuijs',
       images: [ogImage],
     },
   }
@@ -91,8 +92,8 @@ export default async function BlockDetailPage({ params }: PageProps) {
 
   const block = BLOCKS_METADATA[blockName]
   const liveBlockCode = getRegistryBlockFiles(blockName)
-  const canonicalUrl = `https://vibe-ui-kit.vercel.app/blocks/${blockName}`
-  const imageUrl = `https://vibe-ui-kit.vercel.app/images/blocks/${blockName}.png`
+  const canonicalUrl = `https://vibeuijs.com/blocks/${blockName}`
+  const imageUrl = `https://vibeuijs.com/images/blocks/${blockName}.png`
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -102,13 +103,13 @@ export default async function BlockDetailPage({ params }: PageProps) {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://vibe-ui-kit.vercel.app',
+        item: 'https://vibeuijs.com',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Application Blocks',
-        item: 'https://vibe-ui-kit.vercel.app/blocks',
+        item: 'https://vibeuijs.com/blocks',
       },
       {
         '@type': 'ListItem',

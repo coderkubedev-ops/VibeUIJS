@@ -30,7 +30,7 @@ import {
   Meteors,
   Badge,
   Button,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 const PRESET_LIST = [
   { key: 'glass', label: 'Glass', color: 'text-sky-500' },
@@ -144,10 +144,10 @@ export function NativeSelectRealWorldDemo() {
 export function SafariBasicDemo() {
   return (
     <div className="w-full max-w-2xl">
-      <Safari url="vibe-ui.dev/create">
+      <Safari url="vibeuijs.com/create">
         <div className="h-full w-full p-6 flex flex-col justify-between bg-gradient-to-br from-background via-muted/40 to-primary/10 text-left">
           <div className="flex items-center justify-between">
-            <Badge variant="glow">Vibe UI v2.4</Badge>
+            <Badge variant="glow">VibeUIJS v2.4</Badge>
             <span className="text-xs font-mono text-muted-foreground">
               120+ primitives ready
             </span>

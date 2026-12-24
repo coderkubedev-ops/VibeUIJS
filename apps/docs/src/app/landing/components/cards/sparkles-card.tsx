@@ -5,8 +5,8 @@ import {
   CardHeader,
   CardTitle,
   CardDescription,
-} from 'vibe-ui'
-import { SparklesText } from 'vibe-ui'
+} from '@vibeuijs/ui'
+import { SparklesText } from '@vibeuijs/ui'
 
 export function SparklesDemoCard() {
   return (
@@ -19,7 +19,7 @@ export function SparklesDemoCard() {
       </CardHeader>
       <CardContent className="flex flex-col items-center justify-center p-8 min-h-[140px]">
         <SparklesText className="text-4xl font-bold tracking-tighter">
-          Vibe UI
+          VibeUIJS
         </SparklesText>
       </CardContent>
     </Card>

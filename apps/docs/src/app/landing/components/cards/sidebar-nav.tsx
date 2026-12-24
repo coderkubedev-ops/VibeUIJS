@@ -22,7 +22,7 @@ import {
   Shield,
   Palette,
 } from 'lucide-react'
-import { Card, cn } from 'vibe-ui'
+import { Card, cn } from '@vibeuijs/ui'
 
 interface SidebarItemProps {
   icon: React.ComponentType<any>

@@ -278,7 +278,7 @@ const INITIAL_TASKS: TaskItem[] = [
     assignee: INITIAL_MEMBERS[2],
     dueDate: 'Oct 12',
     subtasks: [
-      { id: 'st-15', title: 'Scrape Vibe UI docs and props taxonomy', completed: true },
+      { id: 'st-15', title: 'Scrape VibeUIJS docs and props taxonomy', completed: true },
       { id: 'st-16', title: 'Generate ONNX runtime quantized bundle', completed: true },
       { id: 'st-17', title: 'Validate cosine distance accuracy', completed: false },
       { id: 'st-18', title: 'Integrate in command palette search', completed: false },
@@ -337,7 +337,7 @@ const INITIAL_TASKS: TaskItem[] = [
   {
     id: 't-8',
     code: 'VIBE-108',
-    title: 'Vibe UI 2.0 component library tree-shaking optimizer',
+    title: 'VibeUIJS 2.0 component library tree-shaking optimizer',
     description:
       'Configure sideEffects flags and separate CSS bundle entries to achieve sub-4KB gzip baseline bundle overhead.',
     column: 'done',

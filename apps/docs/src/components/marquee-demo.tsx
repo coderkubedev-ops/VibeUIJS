@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Marquee } from 'vibe-ui'
+import { Marquee } from '@vibeuijs/ui'
 import {
   Code,
   Shield,
@@ -33,7 +33,7 @@ const REVIEWS = [
   {
     name: 'Sarah Connor',
     handle: '@sarahc',
-    body: 'Vibe UI has completely transformed how we design dashboards. The neon presets are breathtaking!',
+    body: 'VibeUIJS has completely transformed how we design dashboards. The neon presets are breathtaking!',
     avatar: 'bg-gradient-to-tr from-purple-500 to-pink-500',
   },
   {
@@ -414,7 +414,7 @@ export function Marquee3DDemo() {
             '3D PERSPECTIVE',
             'ROTATED VIEWPORTS',
             'premium visual presets',
-            'VIBE-UI DECORATIVE',
+            'VIBEUIJS DECORATIVE',
           ].map((t, i) => (
             <span
               key={i}
@@ -507,7 +507,7 @@ export function MarqueeCodeDemo() {
         {[
           '{"component": "Marquee", "theme": "neon"}',
           'const marquee = <Marquee fade={true} />',
-          'npx vibe-ui-kit@latest add marquee',
+          'npx vibeuijs@latest add marquee',
           'import { Marquee } from "@/components/ui/marquee"',
         ].map((codeStr, idx) => (
           <span

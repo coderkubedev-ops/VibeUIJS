@@ -1,9 +1,9 @@
 # Installation & Setup
 
-Get started with **Vibe UI** in your React or Next.js project. Vibe UI is a copy-and-paste component collection built with Tailwind CSS, Radix UI, and Motion.
+Get started with **VibeUIJS** in your React or Next.js project. VibeUIJS is a copy-and-paste component collection built with Tailwind CSS, Radix UI, and Motion.
 
-<Callout type="warning" title="Important Notice">
-  Do <strong>not</strong> run <code>npm install vibe-ui</code>. The <code>vibe-ui</code> package on npm is an unrelated third-party library. Always install and manage components using our official CLI: <strong><code>npx vibe-ui-kit</code></strong>.
+<Callout type="info" title="Copy-and-Paste Architecture">
+  VibeUIJS copies component source files directly into your codebase with zero lock-in. Initialize and install components using our official CLI: <strong><code>npx vibeuijs</code></strong> (or import from <strong><code>@vibeuijs/ui</code></strong>).
 </Callout>
 
 ---
@@ -14,24 +14,24 @@ If you already have a project with Tailwind CSS installed, getting started takes
 
 <Steps>
 
-<Step title="1. Initialize Vibe UI in Your Project">
+<Step title="1. Initialize VibeUIJS in Your Project">
 
 Run the CLI initializer in your project root:
 
 ```bash
-npx vibe-ui-kit@latest init
+npx vibeuijs@latest init
 ```
 
 *What this does automatically:*
 - Detects TypeScript or JavaScript and maps your folder structure (e.g. `src/`).
 - Creates `@/lib/utils.ts` with the standard `cn()` class merging utility.
-- Injects Vibe UI design tokens (HSL variables, glassmorphic utilities) into your global CSS (`globals.css` or `index.css`).
+- Injects VibeUIJS design tokens (HSL variables, glassmorphic utilities) into your global CSS (`globals.css` or `index.css`).
 - Installs base peer dependencies (`clsx`, `tailwind-merge`, `tailwind-variants`, `@radix-ui/react-slot`, `lucide-react`).
 
 <Callout type="tip" title="Non-Interactive Fast Setup">
   To skip all interactive prompts and accept recommended defaults automatically, pass <code>--yes</code>:
   <br />
-  <code>npx vibe-ui-kit@latest init -y</code>
+  <code>npx vibeuijs@latest init -y</code>
 </Callout>
 
 </Step>
@@ -41,7 +41,7 @@ npx vibe-ui-kit@latest init
 Add components directly into your codebase with automatic dependency resolution:
 
 ```bash
-npx vibe-ui-kit@latest add button card dialog
+npx vibeuijs@latest add button card dialog
 ```
 
 *What this does:*
@@ -106,30 +106,30 @@ Need guidance starting a brand-new project from scratch? Choose your stack:
 
 ## 🛠️ CLI Command Reference
 
-The `vibe-ui-kit` CLI comes with powerful developer tools:
+The `vibeuijs` CLI comes with powerful developer tools:
 
 ```bash
 # Add specific components
-npx vibe-ui-kit add button card sheet
+npx vibeuijs add button card sheet
 
 # Launch interactive component picker
-npx vibe-ui-kit add
+npx vibeuijs add
 
 # Install all 94 components and application blocks at once
-npx vibe-ui-kit add --all
+npx vibeuijs add --all
 
 # List all available components from your terminal
-npx vibe-ui-kit list
+npx vibeuijs list
 
 # Inspect a component and its dependencies before adding
-npx vibe-ui-kit info chat-01
+npx vibeuijs info chat-01
 
 # Check for differences between local components and upstream registry
-npx vibe-ui-kit diff button
+npx vibeuijs diff button
 
 # Run diagnostics on Tailwind, CSS directives, and peer dependencies
-npx vibe-ui-kit doctor
+npx vibeuijs doctor
 
 # Upgrade installed components to latest upstream versions
-npx vibe-ui-kit update --all
+npx vibeuijs update --all
 ```

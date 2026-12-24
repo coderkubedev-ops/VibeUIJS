@@ -340,8 +340,8 @@ function buildRegistry() {
     JSON.stringify(
       {
         $schema: 'https://ui.shadcn.com/schema/registry.json',
-        name: 'vibe-ui',
-        homepage: 'https://vibe-ui-kit.vercel.app',
+        name: 'vibeuijs',
+        homepage: 'https://vibeuijs.com',
         items: registryEntries.map((item) => ({
           name: item.name,
           type: item.type,
@@ -364,7 +364,7 @@ function buildRegistry() {
   console.log('Built registry/index.json and registry.json successfully!')
 
   // 5. Generate llms.txt and mcp.json for AI tools
-  const baseUrl = 'https://vibe-ui-kit.vercel.app'
+  const baseUrl = 'https://vibeuijs.com'
   const byCategory = (cat: string) =>
     registryEntries.filter((item) => item.category === cat)
 
@@ -378,22 +378,22 @@ function buildRegistry() {
       '',
       ...items.map(
         (item) =>
-          `- [${item.title}](${urlBuilder(item.name)}): \`npx vibe-ui-kit add ${item.name}\``,
+          `- [${item.title}](${urlBuilder(item.name)}): \`npx vibeuijs add ${item.name}\``,
       ),
       '',
     ].join('\n')
 
   const llmsTxt = [
-    '# Vibe UI',
+    '# VibeUIJS',
     '',
-    '> Vibe UI is a React & Next.js copy-and-paste component library built on Radix UI, Tailwind CSS (v3 & v4), tailwind-variants, Motion, and OGL WebGL shaders with built-in multi-aesthetic presets (`default`, `glass`, `glow`, `retro`, `cyberpunk`).',
+    '> VibeUIJS is a React & Next.js copy-and-paste component library built on Radix UI, Tailwind CSS (v3 & v4), tailwind-variants, Motion, and OGL WebGL shaders with built-in multi-aesthetic presets (`default`, `glass`, `glow`, `retro`, `cyberpunk`).',
     '',
     '## Quick CLI Reference',
     '',
-    '- `npx vibe-ui-kit init --preset glass` — Initialize config, utils, and theme preset',
-    '- `npx vibe-ui-kit add <name> --dry-run` — Preview files, CSS keyframes, and npm packages',
-    '- `npx vibe-ui-kit list` — Browse all registry items',
-    '- `npx vibe-ui-kit mcp` — Start the stdio MCP server',
+    '- `npx vibeuijs init --preset glass` — Initialize config, utils, and theme preset',
+    '- `npx vibeuijs add <name> --dry-run` — Preview files, CSS keyframes, and npm packages',
+    '- `npx vibeuijs list` — Browse all registry items',
+    '- `npx vibeuijs mcp` — Start the stdio MCP server',
     '',
     '## Registry Endpoints',
     '',
@@ -431,9 +431,9 @@ function buildRegistry() {
     JSON.stringify(
       {
         mcpServers: {
-          'vibe-ui': {
+          vibeuijs: {
             command: 'npx',
-            args: ['-y', 'vibe-ui-kit@latest', 'mcp'],
+            args: ['-y', 'vibeuijs@latest', 'mcp'],
           },
         },
       },

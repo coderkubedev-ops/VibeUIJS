@@ -1,4 +1,4 @@
-# 🚀 Vibe UI — Official Launch Kit & Growth Playbook
+# 🚀 VibeUIJS — Official Launch Kit & Growth Playbook
 
 This kit provides ready-to-publish launch content, community distribution posts, and backlink strategies to maximize organic traffic, Google PageRank, and developer adoption.
 
@@ -8,25 +8,25 @@ This kit provides ready-to-publish launch content, community distribution posts,
 
 Update your GitHub repository settings at `https://github.com/jenishCoderkube/Vibe-uI`:
 
-1. **Website Field**: Set to `https://vibe-ui-kit.vercel.app`
+1. **Website Field**: Set to `https://vibeuijs.com`
 2. **About / Description**:
-   > Vibe UI: The Modern React & Tailwind CSS Component Library. 110+ accessible UI primitives, Motion animations, WebGL background shaders, and full application blocks.
+   > VibeUIJS: The Modern React & Tailwind CSS Component Library. 110+ accessible UI primitives, Motion animations, WebGL background shaders, and full application blocks.
 3. **Repository Topics / Tags**:
-   `vibe-ui` • `vibe-ui-kit` • `react` • `nextjs` • `tailwind-css` • `tailwind-v4` • `radix-ui` • `components` • `ui-library` • `glassmorphism` • `motion` • `webgl-shaders` • `design-system` • `typescript`
+   `vibeuijs` • `vibeuijs-cli` • `react` • `nextjs` • `tailwind-css` • `tailwind-v4` • `radix-ui` • `components` • `ui-library` • `glassmorphism` • `motion` • `webgl-shaders` • `design-system` • `typescript`
 
 ---
 
 ## 😸 2. Product Hunt Launch Listing
 
 ### Product Details
-- **Product Name**: Vibe UI
+- **Product Name**: VibeUIJS
 - **Tagline**: The Modern React & Tailwind CSS Component Library (110+ Items)
-- **Website Link**: `https://vibe-ui-kit.vercel.app`
+- **Website Link**: `https://vibeuijs.com`
 - **Pricing**: 100% Free & Open Source (MIT)
 - **Categories**: Developer Tools, Open Source, Design Tools, React, Web App
 
 ### Product Description
-> Vibe UI is a premier open-source collection of 110+ accessible, copy-and-paste React & Next.js components, text animations, GPU-accelerated WebGL background shaders, and full application blocks built on Radix UI primitives and Tailwind CSS v4.
+> VibeUIJS is a premier open-source collection of 110+ accessible, copy-and-paste React & Next.js components, text animations, GPU-accelerated WebGL background shaders, and full application blocks built on Radix UI primitives and Tailwind CSS v4.
 >
 > Features multi-aesthetic presets (Glassmorphism, Neon Glow, Retro Brutalism, Cyberpunk), dual Tailwind v3 & v4 compatibility, and an official CLI for instant zero-configuration scaffolding.
 
@@ -34,7 +34,7 @@ Update your GitHub repository settings at `https://github.com/jenishCoderkube/Vi
 ```text
 Hey Product Hunt community! 👋
 
-I'm Jenish, creator of Vibe UI.
+I'm Jenish, creator of VibeUIJS.
 
 Like many developers, I love the copy-paste philosophy pioneered by shadcn/ui. But when building high-energy modern web apps, I found myself repeatedly rebuilding the same missing pieces:
 ✨ Translucent frosted glassmorphism & neon luminescence presets
@@ -42,12 +42,12 @@ Like many developers, I love the copy-paste philosophy pioneered by shadcn/ui. B
 🎨 Ambient WebGL canvas shaders with automatic GPU recovery
 🧩 Full application blocks (pricing tables, agile sprint boards, analytics dashboards, e-commerce storefronts, AI chat assistants)
 
-So I built Vibe UI — a curated collection of 119 items with 100% source-code ownership:
+So I built VibeUIJS — a curated collection of 119 items with 100% source-code ownership:
 - Zero vendor lock-in: files live right in your project
 - Dual Tailwind compatibility: works seamlessly with both modern Tailwind v4 (@theme) and Tailwind v3
-- Automated CLI (`npx vibe-ui-kit`): init, add, list, diff, doctor, and update
+- Automated CLI (`npx vibeuijs`): init, add, list, diff, doctor, and update
 
-Check out the interactive playground and documentation at https://vibe-ui-kit.vercel.app
+Check out the interactive playground and documentation at https://vibeuijs.com
 
 I'd love to hear your feedback, feature ideas, or which component you'd like to see next! 🚀
 ```
@@ -58,7 +58,7 @@ I'd love to hear your feedback, feature ideas, or which component you'd like to 
 
 ### Tweet 1 (The Hook + Media Preview)
 ```text
-Introducing Vibe UI 🚀
+Introducing VibeUIJS 🚀
 
 The modern React & Tailwind CSS component library with 119 items:
 ✨ 73 Accessible UI Primitives
@@ -69,7 +69,7 @@ The modern React & Tailwind CSS component library with 119 items:
 100% open source & copy-paste ready.
 
 👇 Explore the collection:
-https://vibe-ui-kit.vercel.app
+https://vibeuijs.com
 ```
 
 ### Tweet 2 (CLI Scaffolding)
@@ -77,10 +77,10 @@ https://vibe-ui-kit.vercel.app
 Zero vendor lock-in.
 
 Install components straight into your own codebase using the CLI:
-`npx vibe-ui-kit add button card dialog`
+`npx vibeuijs add button card dialog`
 
 It handles transitive dependencies, Tailwind v3/v4 configurations, and even includes a `doctor` command to diagnose broken workspace styles:
-`npx vibe-ui-kit doctor`
+`npx vibeuijs doctor`
 ```
 
 ### Tweet 3 (Multi-Aesthetic Presets)
@@ -109,13 +109,13 @@ Equipped with automatic WebGL context loss recovery so your app never crashes.
 
 ### Tweet 5 (Call to Action + GitHub Star)
 ```text
-Vibe UI is 100% free under MIT.
+VibeUIJS is 100% free under MIT.
 
 ⭐️ Star the repo on GitHub:
 https://github.com/jenishCoderkube/Vibe-uI
 
 📖 Browse docs & live previews:
-https://vibe-ui-kit.vercel.app
+https://vibeuijs.com
 
 What components should we build next? Let me know below! 👇
 ```
@@ -125,15 +125,15 @@ What components should we build next? Let me know below! 👇
 ## 🔴 4. Reddit Community Posts
 
 ### Post 1: `r/reactjs`
-- **Title**: I built Vibe UI: 110+ open-source React components with Tailwind v4, Motion effects & WebGL shaders
+- **Title**: I built VibeUIJS: 110+ open-source React components with Tailwind v4, Motion effects & WebGL shaders
 - **Body**:
 ```text
 Hey r/reactjs!
 
-Over the past few months, I've been working on Vibe UI (https://vibe-ui-kit.vercel.app), a developer-first component library built on top of Radix UI primitives and Tailwind CSS.
+Over the past few months, I've been working on VibeUIJS (https://vibeuijs.com), a developer-first component library built on top of Radix UI primitives and Tailwind CSS.
 
 ### What is it?
-Rather than an npm package that hides your styling behind opaque wrappers, Vibe UI provides copy-and-paste source code directly into your repository via an official CLI (`npx vibe-ui-kit add <name>`).
+Rather than an npm package that hides your styling behind opaque wrappers, VibeUIJS provides copy-and-paste source code directly into your repository via an official CLI (`npx vibeuijs add <name>`).
 
 ### What's included (119 items)?
 1. 73 UI Primitives (Accordion, Dialog, Drawer, Field, Input Group, Native Select, Safari, iPhone, File Tree, Select, Combobox, Navigation Menu, etc.)
@@ -142,28 +142,28 @@ Rather than an npm package that hides your styling behind opaque wrappers, Vibe 
 4. 9 Application Blocks (SaaS Pricing Matrix, Agile Kanban Sprint Board, Enterprise Operations Dashboard, Financial Metrics, E-commerce Storefront, AI Chat Assistant, Glassmorphism Auth, Crypto Portfolio)
 
 ### Why Tailwind v4 & v3 dual support?
-Many teams are migrating to Tailwind CSS v4, but thousands of projects still run Tailwind v3. The Vibe UI CLI automatically detects your Tailwind version and configures directives accordingly.
+Many teams are migrating to Tailwind CSS v4, but thousands of projects still run Tailwind v3. The VibeUIJS CLI automatically detects your Tailwind version and configures directives accordingly.
 
-Live Docs & Playgrounds: https://vibe-ui-kit.vercel.app
+Live Docs & Playgrounds: https://vibeuijs.com
 GitHub (MIT): https://github.com/jenishCoderkube/Vibe-uI
 
 I'd appreciate any feedback on the API ergonomics and component aesthetics!
 ```
 
 ### Post 2: `r/nextjs`
-- **Title**: Vibe UI — Copy-paste accessible components and blocks optimized for Next.js 15 App Router & Tailwind CSS v4
+- **Title**: VibeUIJS — Copy-paste accessible components and blocks optimized for Next.js 15 App Router & Tailwind CSS v4
 - **Body**:
 ```text
 Hey everyone!
 
-If you're building Next.js 15 applications and want pre-built, accessible UI components with rich aesthetics (Glassmorphism, Neon Glow, Retro Brutalism), check out Vibe UI:
+If you're building Next.js 15 applications and want pre-built, accessible UI components with rich aesthetics (Glassmorphism, Neon Glow, Retro Brutalism), check out VibeUIJS:
 
-- Live Docs: https://vibe-ui-kit.vercel.app
+- Live Docs: https://vibeuijs.com
 - GitHub: https://github.com/jenishCoderkube/Vibe-uI
 
 Key highlights for Next.js developers:
 - Server Component compatible
-- CLI integration (`npx vibe-ui-kit init` & `npx vibe-ui-kit add`)
+- CLI integration (`npx vibeuijs init` & `npx vibeuijs add`)
 - Recharts integration with 34 chart presets
 - Full application block layouts for quick prototyping
 
@@ -174,13 +174,13 @@ Feedback and feature requests are very welcome!
 
 ## 📝 5. Dev.to / Hashnode Authority Article
 
-- **Title**: Introducing Vibe UI: A Modern Component Library for React, Next.js, and Tailwind CSS v4
+- **Title**: Introducing VibeUIJS: A Modern Component Library for React, Next.js, and Tailwind CSS v4
 - **Tags**: `#react`, `#nextjs`, `#tailwindcss`, `#webdev`
 - **Content Outline**:
   - The problem with traditional component libraries
-  - How Vibe UI works with copy-paste architecture
+  - How VibeUIJS works with copy-paste architecture
   - Multi-aesthetic styles (Glass, Glow, Retro, Cyberpunk)
   - Code walkthrough: adding components via CLI
   - WebGL ambient shaders and performance
   - How to get started in under 60 seconds
-  - Backlinks to `https://vibe-ui-kit.vercel.app`
+  - Backlinks to `https://vibeuijs.com`

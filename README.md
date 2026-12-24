@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ Vibe UI
+# ⚡ VibeUIJS
 
 ### _A modern, high-fidelity React & Next.js component library with multi-aesthetic themes._
 
@@ -8,19 +8,19 @@
 [![CodeQL](https://github.com/jenishCoderkube/Vibe-uI/actions/workflows/codeql.yml/badge.svg)](https://github.com/jenishCoderkube/Vibe-uI/actions/workflows/codeql.yml)
 [![Secret Scan](https://github.com/jenishCoderkube/Vibe-uI/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/jenishCoderkube/Vibe-uI/actions/workflows/secret-scan.yml)
 [![E2E CLI](https://github.com/jenishCoderkube/Vibe-uI/actions/workflows/e2e-cli.yml/badge.svg)](https://github.com/jenishCoderkube/Vibe-uI/actions/workflows/e2e-cli.yml)
-[![npm](https://img.shields.io/npm/v/vibe-ui-kit.svg?style=flat-square&color=black)](https://www.npmjs.com/package/vibe-ui-kit)
+[![npm](https://img.shields.io/npm/v/vibeuijs.svg?style=flat-square&color=black)](https://www.npmjs.com/package/vibeuijs)
 [![license](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
 
-[**Documentation & Interactive Previews**](https://vibe-ui-kit.vercel.app/) • [**Component Registry**](https://vibe-ui-kit.vercel.app/registry/index.json) • [**CLI Guide**](https://vibe-ui-kit.vercel.app/docs/cli)
+[**Documentation & Interactive Previews**](https://vibeuijs.com/) • [**Component Registry**](https://vibeuijs.com/registry/index.json) • [**CLI Guide**](https://vibeuijs.com/docs/cli)
 
 </div>
 
 ---
 
-**Vibe UI** is a professional collection of **119 curated React & Next.js items** built on top of **Radix UI** primitives, **Tailwind CSS (v3 & v4)**, and **Motion**. It provides copy-and-paste components, interactive animations, WebGL & canvas backgrounds, and full application blocks with native support for multiple design styles.
+**VibeUIJS** is a professional collection of **119 curated React & Next.js items** built on top of **Radix UI** primitives, **Tailwind CSS (v3 & v4)**, and **Motion**. It provides copy-and-paste components, interactive animations, WebGL & canvas backgrounds, and full application blocks with native support for multiple design styles.
 
 > [!NOTE]
-> **How Vibe UI Works:** Vibe UI is a **copy-and-paste component system** (like shadcn/ui). Do **not** run `npm i vibe-ui` (that is an unrelated package). Instead, use the official CLI: `npx vibe-ui-kit init` and `npx vibe-ui-kit add <component>` to add components directly into your project with 100% code ownership.
+> **How VibeUIJS Works:** VibeUIJS is a **copy-and-paste component system** (like shadcn/ui). Use the official CLI: `npx vibeuijs init` and `npx vibeuijs add <component>` (or install `@vibeuijs/ui`) to add components directly into your project with 100% code ownership.
 
 ## 🚀 Core Features
 
@@ -34,36 +34,36 @@
 
 ## 📦 Quick Start with the CLI
 
-Initialize Vibe UI in your React or Next.js project:
+Initialize VibeUIJS in your React or Next.js project:
 
 ```bash
-# 1. Initialize Vibe UI configuration
-npx vibe-ui-kit init
+# 1. Initialize VibeUIJS configuration
+npx vibeuijs init
 
 # 2. Add components to your project
-npx vibe-ui-kit add button dialog card
+npx vibeuijs add button dialog card
 
 # 3. Explore available components directly from your terminal
-npx vibe-ui-kit list
+npx vibeuijs list
 
 # 4. Inspect a component's dependencies before installing
-npx vibe-ui-kit info chat-01
+npx vibeuijs info chat-01
 
 # 5. Check if local components diverge from the registry
-npx vibe-ui-kit diff button
+npx vibeuijs diff button
 
 # 6. Run diagnostics on Tailwind, CSS directives, and peer dependencies
-npx vibe-ui-kit doctor
+npx vibeuijs doctor
 
 # 7. Batch upgrade installed components to latest upstream versions
-npx vibe-ui-kit update --all
+npx vibeuijs update --all
 ```
 
 ---
 
 ## 🧩 The Registry (96 Items Available)
 
-Vibe UI components are categorized into 4 distinct groups:
+VibeUIJS components are categorized into 4 distinct groups:
 
 ### 1. 📦 UI Primitives (59 Components)
 Essential accessible building blocks built on Radix UI:
@@ -143,4 +143,4 @@ pnpm build
 
 ## 📄 License
 
-MIT © [Vibe UI](LICENSE)
+MIT © [VibeUIJS](LICENSE)

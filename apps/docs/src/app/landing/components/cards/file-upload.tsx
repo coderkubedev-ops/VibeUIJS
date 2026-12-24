@@ -8,7 +8,7 @@ import {
   CardDescription,
   CardContent,
   Uploader,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 export function FileUploadCard() {
   return (

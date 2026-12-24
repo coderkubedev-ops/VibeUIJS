@@ -28,7 +28,7 @@ import {
   RadioGroupItem,
   Switch,
   Textarea,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 export function UIElements() {
   return (

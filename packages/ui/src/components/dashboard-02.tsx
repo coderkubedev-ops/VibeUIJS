@@ -40,7 +40,7 @@ export function DashboardBlock02() {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-extrabold">
               V
             </div>
-            <span>Vibe UI</span>
+            <span>VibeUIJS</span>
           </a>
           <a
             href="#"
@@ -93,7 +93,7 @@ export function DashboardBlock02() {
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-extrabold">
                   V
                 </div>
-                <span>Vibe UI</span>
+                <span>VibeUIJS</span>
               </a>
               <a href="#" className="hover:text-foreground">
                 Dashboard

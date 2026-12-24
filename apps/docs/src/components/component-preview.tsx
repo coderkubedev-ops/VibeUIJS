@@ -7,7 +7,7 @@ import { Highlight, themes } from 'prism-react-renderer'
 import { ComponentPlayground } from './playground'
 import { useTheme } from 'next-themes'
 import { stripTypeScript } from '../lib/strip-typescript'
-import { ButtonGroup, Button } from 'vibe-ui'
+import { ButtonGroup, Button } from '@vibeuijs/ui'
 
 interface ComponentPreviewProps {
   children: React.ReactNode
@@ -302,13 +302,13 @@ export function ComponentPreview({
               let currentDepCommand = ''
               if (vibeDepsList) {
                 if (pkgManager === 'pnpm')
-                  currentDepCommand = `pnpm dlx vibe-ui-kit@latest add ${vibeDepsList}`
+                  currentDepCommand = `pnpm dlx vibeuijs@latest add ${vibeDepsList}`
                 else if (pkgManager === 'npx')
-                  currentDepCommand = `npx vibe-ui-kit@latest add ${vibeDepsList}`
+                  currentDepCommand = `npx vibeuijs@latest add ${vibeDepsList}`
                 else if (pkgManager === 'yarn')
-                  currentDepCommand = `yarn dlx vibe-ui-kit@latest add ${vibeDepsList}`
+                  currentDepCommand = `yarn dlx vibeuijs@latest add ${vibeDepsList}`
                 else if (pkgManager === 'bun')
-                  currentDepCommand = `bunx vibe-ui-kit@latest add ${vibeDepsList}`
+                  currentDepCommand = `bunx vibeuijs@latest add ${vibeDepsList}`
               } else if (npmDepsList) {
                 if (pkgManager === 'pnpm')
                   currentDepCommand = `pnpm add ${npmDepsList}`

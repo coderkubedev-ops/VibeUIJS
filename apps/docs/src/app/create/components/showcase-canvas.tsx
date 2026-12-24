@@ -25,7 +25,7 @@ import {
   Slider,
   Switch,
   Textarea,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 import {
   FONT_FAMILY_VALUES,
   STYLE_META,
@@ -186,7 +186,7 @@ export function ShowcaseCanvas() {
 
   return (
     <section
-      aria-label="Live Vibe UI Preset Preview"
+      aria-label="Live VibeUIJS Preset Preview"
       data-vibe-create-stage={activeVariant}
       data-menu-color={activeConfig.menuColor}
       data-menu-accent={activeConfig.menuAccent}
@@ -798,7 +798,7 @@ export function ShowcaseCanvas() {
                 More Component Previews
               </h2>
               <p className="text-xs text-muted-foreground">
-                Every Vibe UI box from the home gallery updates live with your
+                Every VibeUIJS box from the home gallery updates live with your
                 selected preset.
               </p>
             </div>

@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { LightTunnel } from 'vibe-ui'
+import { LightTunnel } from '@vibeuijs/ui'
 
 // 1. Basic Demo with Centered Glass Card Overlay (Purple theme)
 export function LightTunnelBasicDemo() {
@@ -24,10 +24,10 @@ export function LightTunnelBasicDemo() {
         />
       </div>
 
-      {/* Foreground Content Card - Vibe UI Glassmorphism */}
+      {/* Foreground Content Card - VibeUIJS Glassmorphism */}
       <div className="relative z-10 max-w-sm p-6 mx-4 rounded-2xl border border-white/10 bg-zinc-950/40 backdrop-blur-xl shadow-2xl text-center select-none">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-[10px] font-semibold uppercase tracking-wider mb-4">
-          ✨ Vibe UI Premium
+          ✨ VibeUIJS Premium
         </div>
         <h3 className="text-xl font-extrabold text-white tracking-tight mb-2">
           Motion System

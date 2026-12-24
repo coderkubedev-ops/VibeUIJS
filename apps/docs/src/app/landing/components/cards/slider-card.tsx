@@ -5,8 +5,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from 'vibe-ui'
-import { Slider } from 'vibe-ui'
+} from '@vibeuijs/ui'
+import { Slider } from '@vibeuijs/ui'
 
 export function SliderDemoCard() {
   return (

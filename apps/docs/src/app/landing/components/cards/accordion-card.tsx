@@ -5,13 +5,13 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 export function AccordionDemoCard() {
   return (

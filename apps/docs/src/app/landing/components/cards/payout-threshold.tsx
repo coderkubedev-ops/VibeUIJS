@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
   Label,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 const CURRENCIES = [
   { label: 'USD — United States Dollar', value: 'usd' },

@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { InfiniteScroll } from 'vibe-ui'
+import { InfiniteScroll } from '@vibeuijs/ui'
 import { Loader2, ArrowRight, Star, Heart } from 'lucide-react'
 import { cn } from '../lib/utils'
 

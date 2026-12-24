@@ -7,15 +7,15 @@ describe('Safari Component', () => {
   it('renders browser chrome, URL, custom viewport children, and unique mask IDs', () => {
     const { container } = render(
       <div>
-        <Safari url="vibe-ui.dev" variant="glow">
+        <Safari url="vibeuijs.com" variant="glow">
           <div>App Content</div>
         </Safari>
-        <Safari url="docs.vibe-ui.dev" mode="simple" variant="cyberpunk" />
+        <Safari url="docs.vibeuijs.com" mode="simple" variant="cyberpunk" />
       </div>,
     )
 
-    expect(screen.getByText('vibe-ui.dev')).toBeInTheDocument()
-    expect(screen.getByText('docs.vibe-ui.dev')).toBeInTheDocument()
+    expect(screen.getByText('vibeuijs.com')).toBeInTheDocument()
+    expect(screen.getByText('docs.vibeuijs.com')).toBeInTheDocument()
     expect(screen.getByText('App Content')).toBeInTheDocument()
 
     const masks = container.querySelectorAll('mask')

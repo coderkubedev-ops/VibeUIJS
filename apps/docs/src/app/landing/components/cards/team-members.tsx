@@ -15,7 +15,7 @@ import {
   SelectValue,
   SelectContent,
   SelectItem,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 export function TeamMembers() {
   return (

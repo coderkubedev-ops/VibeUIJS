@@ -12,7 +12,7 @@ import {
   handleMcpRequest,
 } from '../index'
 
-describe('vibe-ui-kit CLI Program & Commands', () => {
+describe('vibeuijs CLI Program & Commands', () => {
   it('registers all required core commands', () => {
     const commandNames = program.commands.map((cmd) => cmd.name())
     expect(commandNames).toContain('init')
@@ -158,7 +158,7 @@ describe('vibe-ui-kit CLI Program & Commands', () => {
     it('creates a valid components.json configuration structure', async () => {
       const configPath = path.join(tempDir, 'components.json')
       const configPayload = {
-        $schema: 'https://vibe-ui-kit.vercel.app/schema.json',
+        $schema: 'https://vibeuijs.com/schema.json',
         style: 'default',
         rsc: true,
         tsx: true,
@@ -262,7 +262,7 @@ describe('vibe-ui-kit CLI Program & Commands', () => {
       expect(mcpCmd).toBeDefined()
 
       const initRes = await handleMcpRequest({ id: 1, method: 'initialize' })
-      expect(initRes?.result?.serverInfo?.name).toBe('vibe-ui-kit')
+      expect(initRes?.result?.serverInfo?.name).toBe('vibeuijs')
 
       const listRes = await handleMcpRequest({ id: 2, method: 'tools/list' })
       const toolNames = listRes?.result?.tools?.map((t: any) => t.name)
@@ -283,7 +283,7 @@ describe('vibe-ui-kit CLI Program & Commands', () => {
         },
       })
       expect(callRes?.result?.content?.[0]?.text).toBe(
-        'pnpm dlx vibe-ui-kit@latest add button border-beam --dry-run',
+        'pnpm dlx vibeuijs@latest add button border-beam --dry-run',
       )
     })
   })

@@ -13,13 +13,13 @@ describe('Sonner Toaster', () => {
 
     act(() => {
       toast.success('Preset saved', {
-        description: 'Ready to run vibe-ui-kit init',
+        description: 'Ready to run vibeuijs init',
       })
     })
 
     expect(screen.getByText('Preset saved')).toBeInTheDocument()
     expect(
-      screen.getByText('Ready to run vibe-ui-kit init'),
+      screen.getByText('Ready to run vibeuijs init'),
     ).toBeInTheDocument()
     expect(document.querySelector('[data-slot="toaster"]')).toHaveAttribute(
       'data-variant',

@@ -12,7 +12,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 export function EmptyDistributeTrack() {
   return (

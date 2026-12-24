@@ -86,7 +86,7 @@ const PLANS: Plan[] = [
     features: [
       'Up to 3 active workspaces',
       '15,000 monthly API requests',
-      'Standard Vibe UI primitives & components',
+      'Standard VibeUIJS primitives & components',
       'Community Discord & GitHub support',
       'Basic analytics & event logs (7-day retention)',
       'Single user seat',
@@ -156,7 +156,7 @@ const FEATURE_MATRIX: { category: string; rows: MatrixRow[] }[] = [
       },
       {
         feature: 'Monthly API Calls',
-        tooltip: 'Outbound and inbound requests through the Vibe UI runtime.',
+        tooltip: 'Outbound and inbound requests through the VibeUIJS runtime.',
         starter: '15,000',
         pro: '250,000',
         enterprise: 'Unlimited',
@@ -673,7 +673,7 @@ export default function Pricing01Page() {
                   30-Day Money Back Guarantee
                 </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Try Vibe UI risk-free. If you're not 100% thrilled within 30 days, we'll cheerfully refund your purchase.
+                  Try VibeUIJS risk-free. If you're not 100% thrilled within 30 days, we'll cheerfully refund your purchase.
                 </p>
               </div>
             </div>

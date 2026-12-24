@@ -20,7 +20,7 @@ export async function GET(request: Request) {
 
   return NextResponse.json(
     {
-      name: `vibe-ui-${presetCode}`,
+      name: `vibeuijs-${presetCode}`,
       preset: presetCode,
       config,
       cssVars,

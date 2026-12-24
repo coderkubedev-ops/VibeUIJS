@@ -11,7 +11,7 @@ import {
   CardTitle,
   Input,
   Label,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 export function NewMilestone() {
   return (

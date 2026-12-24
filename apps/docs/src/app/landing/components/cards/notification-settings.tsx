@@ -11,7 +11,7 @@ import {
   CardTitle,
   Checkbox,
   Label,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 const NOTIFICATIONS = [
   {

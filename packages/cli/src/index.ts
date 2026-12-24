@@ -33,8 +33,8 @@ const pkg = fs.readJsonSync(path.join(__dirname, '../package.json'))
 const program = new Command()
 
 program
-  .name('vibe-ui-kit')
-  .description('CLI to add Vibe UI components to your project')
+  .name('vibeuijs')
+  .description('CLI to add VibeUIJS components to your project')
   .version(pkg.version)
 
 // Register subcommands

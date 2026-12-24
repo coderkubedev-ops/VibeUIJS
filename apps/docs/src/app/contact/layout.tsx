@@ -3,39 +3,40 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Contact & Community Support',
   description:
-    'Get in touch with the Vibe UI team for technical support, feature requests, bug reports, and enterprise collaborations.',
+    'Get in touch with the VibeUIJS team for technical support, feature requests, bug reports, and enterprise collaborations.',
   keywords: [
-    'vibe ui contact',
-    'vibe ui support',
-    'vibe ui github',
+    'VibeUIJS contact',
+    'VibeUIJS support',
+    'VibeUIJS github',
     'react component library help',
   ],
   alternates: {
-    canonical: 'https://vibe-ui-kit.vercel.app/contact',
+    canonical: 'https://vibeuijs.com/contact',
   },
   openGraph: {
-    title: 'Contact & Community Support | Vibe UI',
+    title: 'Contact & Community Support | VibeUIJS',
     description:
-      'Get in touch with the Vibe UI team for technical support, feature requests, bug reports, and enterprise collaborations.',
-    url: 'https://vibe-ui-kit.vercel.app/contact',
-    siteName: 'Vibe UI',
+      'Get in touch with the VibeUIJS team for technical support, feature requests, bug reports, and enterprise collaborations.',
+    url: 'https://vibeuijs.com/contact',
+    siteName: 'VibeUIJS',
     type: 'website',
     images: [
       {
-        url: 'https://vibe-ui-kit.vercel.app/api/og?title=Contact%20%26%20Support&category=Community&desc=Get%20in%20touch%20for%20technical%20support%2C%20feature%20requests%20and%20collaborations',
+        url: 'https://vibeuijs.com/api/og?title=Contact%20%26%20Support&category=Community&desc=Get%20in%20touch%20for%20technical%20support%2C%20feature%20requests%20and%20collaborations',
         width: 1200,
         height: 630,
-        alt: 'Contact Vibe UI',
+        alt: 'Contact VibeUIJS',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact & Community Support | Vibe UI',
+    title: 'Contact & Community Support | VibeUIJS',
     description:
-      'Get in touch with the Vibe UI team for technical support, feature requests, bug reports, and enterprise collaborations.',
+      'Get in touch with the VibeUIJS team for technical support, feature requests, bug reports, and enterprise collaborations.',
+    creator: '@vibeuijs',
     images: [
-      'https://vibe-ui-kit.vercel.app/api/og?title=Contact%20%26%20Support&category=Community&desc=Get%20in%20touch%20for%20technical%20support%2C%20feature%20requests%20and%20collaborations',
+      'https://vibeuijs.com/api/og?title=Contact%20%26%20Support&category=Community&desc=Get%20in%20touch%20for%20technical%20support%2C%20feature%20requests%20and%20collaborations',
     ],
   },
 }
@@ -48,13 +49,13 @@ const contactBreadcrumbJsonLd = {
       '@type': 'ListItem',
       position: 1,
       name: 'Home',
-      item: 'https://vibe-ui-kit.vercel.app',
+      item: 'https://vibeuijs.com',
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: 'Contact',
-      item: 'https://vibe-ui-kit.vercel.app/contact',
+      item: 'https://vibeuijs.com/contact',
     },
   ],
 }

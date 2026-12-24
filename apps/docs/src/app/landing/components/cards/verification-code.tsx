@@ -13,7 +13,7 @@ import {
   InputOTPGroup,
   InputOTPSlot,
   InputOTPSeparator,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 export function VerificationCodeCard() {
   const [otpValue, setOtpValue] = React.useState('')

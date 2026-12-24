@@ -23,7 +23,7 @@ const MCP_TOOLS = [
   {
     name: 'list_components',
     description:
-      'List all Vibe UI components, animations, WebGL backgrounds, and application blocks from the registry.',
+      'List all VibeUIJS components, animations, WebGL backgrounds, and application blocks from the registry.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -38,7 +38,7 @@ const MCP_TOOLS = [
   {
     name: 'search_components',
     description:
-      'Search Vibe UI registry items by keyword across names, titles, and categories.',
+      'Search VibeUIJS registry items by keyword across names, titles, and categories.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -53,7 +53,7 @@ const MCP_TOOLS = [
   {
     name: 'get_component',
     description:
-      'Fetch full source code, npm dependencies, registry dependencies, and CSS keyframes for a Vibe UI component or block.',
+      'Fetch full source code, npm dependencies, registry dependencies, and CSS keyframes for a VibeUIJS component or block.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -68,7 +68,7 @@ const MCP_TOOLS = [
   {
     name: 'get_install_command',
     description:
-      'Generate the CLI command to install one or more Vibe UI components or blocks.',
+      'Generate the CLI command to install one or more VibeUIJS components or blocks.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -118,7 +118,7 @@ export async function handleMcpRequest(
         protocolVersion: '2024-11-05',
         capabilities: { tools: {} },
         serverInfo: {
-          name: 'vibe-ui-kit',
+          name: 'vibeuijs',
           version: cliVersion,
         },
       },
@@ -206,7 +206,7 @@ export async function handleMcpRequest(
                 ? 'bunx'
                 : 'npx'
         const dryFlag = args.dryRun ? ' --dry-run' : ''
-        const command = `${runner} vibe-ui-kit@latest add ${names.join(' ')}${dryFlag}`
+        const command = `${runner} vibeuijs@latest add ${names.join(' ')}${dryFlag}`
         return {
           jsonrpc: '2.0',
           id,
@@ -247,7 +247,7 @@ export async function handleMcpRequest(
 export function registerMcpCommand(program: Command): void {
   program
     .command('mcp')
-    .description('Start the Vibe UI Model Context Protocol (MCP) stdio server')
+    .description('Start the VibeUIJS Model Context Protocol (MCP) stdio server')
     .action(() => {
       const rl = readline.createInterface({
         input: process.stdin,

@@ -56,7 +56,7 @@ export function VideoText({
   as: Component = 'div',
 }: VideoTextProps) {
   const [svgMask, setSvgMask] = useState('')
-  const content = extractTextFromNode(children) || 'VIBE UI'
+  const content = extractTextFromNode(children) || 'VIBEUIJS'
   const isVertical = direction === 'vertical'
 
   useEffect(() => {

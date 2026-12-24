@@ -1,9 +1,9 @@
 # Vite Installation & Setup
 
-Set up **Vibe UI** components in a fast React Single Page Application powered by Vite and Tailwind CSS.
+Set up **VibeUIJS** components in a fast React Single Page Application powered by Vite and Tailwind CSS.
 
 <Callout type="warning" title="Important Notice">
-  Do <strong>not</strong> run <code>npm install vibe-ui</code>. Vibe UI is distributed via our official CLI: <strong><code>npx vibe-ui-kit</code></strong>.
+  VibeUIJS is distributed via our official CLI: <strong><code>npx vibeuijs</code></strong>.
 </Callout>
 
 <Steps>
@@ -61,18 +61,18 @@ Add the path alias to your `tsconfig.app.json` (or `tsconfig.json`):
 
 </Step>
 
-<Step title="3. Initialize Vibe UI">
+<Step title="3. Initialize VibeUIJS">
 
 Run the CLI initializer to configure your stylesheet, utility helper, and dependencies:
 
 ```bash
-npx vibe-ui-kit@latest init -y
+npx vibeuijs@latest init -y
 ```
 
 *What this step does automatically:*
 - Detects your Vite configuration and `src/` directory.
 - Creates `src/lib/utils.ts` with the `cn()` helper function.
-- Injects Vibe UI design tokens and theme variables into `src/index.css`.
+- Injects VibeUIJS design tokens and theme variables into `src/index.css`.
 - Installs base peer dependencies (`clsx`, `tailwind-merge`, `tailwind-variants`, `@radix-ui/react-slot`, `lucide-react`).
 
 </Step>
@@ -82,7 +82,7 @@ npx vibe-ui-kit@latest init -y
 Add any component from the 94 available items directly to your project:
 
 ```bash
-npx vibe-ui-kit@latest add button card
+npx vibeuijs@latest add button card
 ```
 
 The component files are created in `src/components/ui/` (e.g. `button.tsx` and `card.tsx`), giving you full code ownership.
@@ -108,7 +108,7 @@ export default function App() {
     <div className="flex min-h-screen items-center justify-center p-6 bg-background">
       <Card className="w-[380px]">
         <CardHeader>
-          <CardTitle>Vite + Vibe UI</CardTitle>
+          <CardTitle>Vite + VibeUIJS</CardTitle>
           <CardDescription>
             Fast SPA with Multi-Aesthetic Design Presets
           </CardDescription>

@@ -8,7 +8,7 @@ import {
   CardHeader,
   CardTitle,
   HyperText,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 const qrCells = [
   '111111100101101111111',

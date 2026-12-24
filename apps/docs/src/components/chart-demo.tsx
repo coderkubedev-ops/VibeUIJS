@@ -36,7 +36,7 @@ import {
   ChartTooltipContent,
   ChartLegend,
   ChartLegendContent,
-} from 'vibe-ui'
+} from '@vibeuijs/ui'
 
 // Intersection Observer reveal wrapper to trigger Recharts draw animations on scroll
 function AnimateOnReveal({ children }: { children: React.ReactNode }) {

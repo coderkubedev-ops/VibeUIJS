@@ -62,7 +62,7 @@ export function ChatWelcome({ onSelectPrompt, selectedModel: _selectedModel }: C
 
       {/* Main welcoming header */}
       <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
-        How can Vibe UI help you today?
+        How can VibeUIJS help you today?
       </h2>
 
       {/* Suggestion Prompt Cards Grid */}
