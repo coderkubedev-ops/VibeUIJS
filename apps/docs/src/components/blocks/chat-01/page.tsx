@@ -57,49 +57,49 @@ export function Chat01Page() {
     {
       id: 'chat-1',
       title: 'Greeting exchange',
-      model: 'Vibe Pro',
+      model: 'VibeUIJS Pro',
       updatedAt: new Date(Date.now() - 600000), // 10 mins ago
       previewText: 'Here is a welcoming email draft you can use to greet your new team member...',
     },
     {
       id: 'chat-2',
       title: 'Write Audit Prompt',
-      model: 'Vibe Ultra',
+      model: 'VibeUIJS Ultra',
       updatedAt: new Date(Date.now() - 3600000), // 1 hour ago
       previewText: 'Audit prompts focus on identifying logic flaws and security vulnerabilities...',
     },
     {
       id: 'chat-3',
       title: 'How LLMs Work',
-      model: 'Vibe Pro',
+      model: 'VibeUIJS Pro',
       updatedAt: new Date(Date.now() - 7200000), // 2 hours ago
       previewText: 'Large Language Models process and predict tokens based on probability distributions...',
     },
     {
       id: 'chat-4',
       title: 'Deploy Next.js Netlify',
-      model: 'Vibe Pro',
+      model: 'VibeUIJS Pro',
       updatedAt: new Date(Date.now() - 14400000), // 4 hours ago
       previewText: 'Configuring custom netlify.toml headers for Next.js app deployments...',
     },
     {
       id: 'chat-5',
       title: 'CKEditor Issues Review',
-      model: 'Vibe Ultra',
+      model: 'VibeUIJS Ultra',
       updatedAt: new Date(Date.now() - 86400000), // 1 day ago
       previewText: 'CKEditor custom build integrations might trigger focus leaks or styling conflicts...',
     },
     {
       id: 'chat-6',
       title: 'Next Steps After Git Pull',
-      model: 'Vibe Pro',
+      model: 'VibeUIJS Pro',
       updatedAt: new Date(Date.now() - 172800000), // 2 days ago
       previewText: 'Running package installations and clearing dev caches to sync your branch...',
     },
     {
       id: 'chat-7',
       title: 'HTML block formatting explanation',
-      model: 'Vibe Pro',
+      model: 'VibeUIJS Pro',
       updatedAt: new Date(Date.now() - 259200000), // 3 days ago
       previewText: 'To format code snippets in HTML block tags, use clean pre tags combined with class formatting...',
     },
@@ -160,7 +160,7 @@ export function Chat01Page() {
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
-  const [selectedModel, setSelectedModel] = useState('Vibe Pro')
+  const [selectedModel, setSelectedModel] = useState('VibeUIJS Pro')
   const [sideOffset, setSideOffset] = useState(8)
 
   useEffect(() => {
@@ -390,10 +390,10 @@ export function Chat01Page() {
     }
 
     if (query.includes('email') || query.includes('feedback') || query.includes('draft')) {
-      return 'Here is a professional draft requesting feedback on your components:\n\n> **Subject:** Feedback Requested: VibeUIJS Library components release\n>\n> Hello team,\n>\n> We have just compiled the preview block packages for VibeUIJS version `0.1.12`. Could you please review the responsive card grids and theme variants inside the docs?\n>\n> Best regards,\n> Vibe Developer Team'
+      return 'Here is a professional draft requesting feedback on your components:\n\n> **Subject:** Feedback Requested: VibeUIJS Library components release\n>\n> Hello team,\n>\n> We have just compiled the preview block packages for VibeUIJS version `0.1.12`. Could you please review the responsive card grids and theme variants inside the docs?\n>\n> Best regards,\n> VibeUIJS Developer Team'
     }
 
-    return 'Hello! I am Vibe Assistant, your coding companion. I am fully built with custom **VibeUIJS React components**. How can I help you customize your developer layouts, style configurations, or component code snippets today?'
+    return 'Hello! I am VibeUIJS Assistant, your coding companion. I am fully built with custom **VibeUIJS React components**. How can I help you customize your developer layouts, style configurations, or component code snippets today?'
   }
 
   // Stop Generation trigger
@@ -498,7 +498,7 @@ export function Chat01Page() {
               <DropdownMenuTrigger asChild>
                 <button className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-350 hover:text-foreground hover:bg-zinc-200/40 dark:hover:bg-zinc-800/40 transition-all font-semibold text-xs sm:text-[14.5px] cursor-pointer focus:outline-none select-none">
                   <div className="flex items-center gap-1.5">
-                    {selectedModel === 'Vibe Pro' ? (
+                    {selectedModel === 'VibeUIJS Pro' ? (
                       <Sparkles className="h-4 w-4 text-primary shrink-0 animate-pulse" />
                     ) : (
                       <Bot className="h-4 w-4 text-indigo-500 shrink-0" />
@@ -510,24 +510,24 @@ export function Chat01Page() {
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-48 border-border bg-card" align="start">
                 <DropdownMenuItem
-                  onClick={() => setSelectedModel('Vibe Pro')}
+                  onClick={() => setSelectedModel('VibeUIJS Pro')}
                   className="text-xs flex items-center justify-between cursor-pointer"
                 >
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-3.5 w-3.5 text-primary" />
-                    <span>Vibe Pro (Default)</span>
+                    <span>VibeUIJS Pro (Default)</span>
                   </div>
-                  {selectedModel === 'Vibe Pro' && <Check className="h-3.5 w-3.5 text-primary" />}
+                  {selectedModel === 'VibeUIJS Pro' && <Check className="h-3.5 w-3.5 text-primary" />}
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  onClick={() => setSelectedModel('Vibe Ultra')}
+                  onClick={() => setSelectedModel('VibeUIJS Ultra')}
                   className="text-xs flex items-center justify-between cursor-pointer"
                 >
                   <div className="flex items-center gap-2">
                     <Bot className="h-3.5 w-3.5 text-indigo-500" />
-                    <span>Vibe Ultra</span>
+                    <span>VibeUIJS Ultra</span>
                   </div>
-                  {selectedModel === 'Vibe Ultra' && <Check className="h-3.5 w-3.5 text-indigo-500" />}
+                  {selectedModel === 'VibeUIJS Ultra' && <Check className="h-3.5 w-3.5 text-indigo-500" />}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -657,7 +657,7 @@ export function Chat01Page() {
                 {/* Disclaimer in the scroll flow */}
                 <div className="w-full text-center pt-14 pb-2">
                   <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed select-none">
-                    Vibe AI can make mistakes. Please verify important design code snapshots, specifications, or parameters.
+                    VibeUIJS AI can make mistakes. Please verify important design code snapshots, specifications, or parameters.
                   </p>
                 </div>
 

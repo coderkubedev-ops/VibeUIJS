@@ -47,7 +47,7 @@ export interface ThemePreset {
 export const THEME_PRESETS: ThemePreset[] = [
   {
     id: 'vibe-purple',
-    name: 'Vibe Purple',
+    name: 'VibeUIJS Purple',
     description: 'Electric violet & deep indigo styling',
     light: {
       primary: '#7c3aed',
@@ -456,7 +456,7 @@ export default config`
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = `vibe-theme-${activePresetId}.css`
+    link.download = `vibeuijs-theme-${activePresetId}.css`
     link.click()
     URL.revokeObjectURL(url)
   }
@@ -1058,7 +1058,7 @@ export default config`
                 className="flex items-center gap-1.5 px-3.5 py-2 border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200 text-xs font-bold rounded-xl transition-all cursor-pointer active:scale-95"
               >
                 <Download className="w-3.5 h-3.5" />
-                Download vibe-theme.css
+                Download vibeuijs-theme.css
               </button>
 
               <div className="flex items-center gap-2">

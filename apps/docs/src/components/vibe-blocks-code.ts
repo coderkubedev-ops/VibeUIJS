@@ -238,7 +238,7 @@ export function AppSidebar() {
           <div className="flex size-6 items-center justify-center rounded bg-primary text-primary-foreground">
             <GalleryVerticalEnd className="size-3.5" />
           </div>
-          <span className="text-sm font-bold tracking-tight text-foreground font-mono">Vibe Inc.</span>
+          <span className="text-sm font-bold tracking-tight text-foreground font-mono">VibeUIJS Inc.</span>
         </div>
       </LayoutShellBrand>
       <LayoutShellNav>
@@ -679,7 +679,7 @@ export function AppSidebar() {
             <GalleryVerticalEnd className="size-3.5" />
           </div>
           <div className="flex flex-col gap-0.5 text-left leading-none">
-            <span className="text-xs font-bold text-foreground uppercase tracking-wider">Vibe Inc</span>
+            <span className="text-xs font-bold text-foreground uppercase tracking-wider">VibeUIJS Inc</span>
             <span className="text-[10px] text-muted-foreground">Enterprise</span>
           </div>
         </div>
@@ -981,7 +981,7 @@ export default function Login03Page() {
           <div className="flex size-6 items-center justify-center rounded bg-primary text-primary-foreground font-bold">
             V
           </div>
-          <span>Vibe Inc.</span>
+          <span>VibeUIJS Inc.</span>
         </a>
         <Card className="bg-muted/50 border-border p-6 space-y-4 text-left">
           <div className="text-center space-y-1">
@@ -1051,7 +1051,7 @@ export default function Login04Page() {
         <div className="p-6 md:p-8 space-y-4 text-left flex flex-col justify-center">
           <div className="space-y-1 text-center">
             <h2 className="text-2xl font-bold text-foreground">Welcome back</h2>
-            <p className="text-xs text-muted-foreground">Login to your Vibe Inc account</p>
+            <p className="text-xs text-muted-foreground">Login to your VibeUIJS Inc account</p>
           </div>
           <div className="space-y-3">
             <div className="space-y-1.5">
@@ -1100,7 +1100,7 @@ export default function Login04Page() {
           <div className="absolute inset-0 bg-grid-pattern opacity-10" />
           <div className="absolute inset-0 flex flex-col justify-center items-center text-center p-8 bg-gradient-to-tr from-primary/10 via-transparent to-primary/5">
             <span className="h-10 w-10 rounded-lg bg-primary text-primary-foreground font-black text-lg flex items-center justify-center mb-4">V</span>
-            <h3 className="text-sm font-semibold text-foreground uppercase tracking-widest font-mono mb-1">Vibe Workspace Node</h3>
+            <h3 className="text-sm font-semibold text-foreground uppercase tracking-widest font-mono mb-1">VibeUIJS Workspace Node</h3>
             <p className="text-[11px] text-muted-foreground max-w-xs leading-relaxed font-sans">
               Enter credentials to securely authenticate into the cloud host and synchronize developer config packages.
             </p>
@@ -1251,7 +1251,7 @@ export default function Ecommerce01Page() {
       {/* Top Banner Alert */}
       <div className="bg-primary px-4 py-2.5 text-center text-[10px] sm:text-xs font-semibold text-primary-foreground flex items-center justify-center gap-2 select-none">
         <Zap className="h-3.5 w-3.5 fill-current animate-bounce shrink-0" />
-        <span>Vibe Store Interactive Demo: Add products to cart, check the drawers, and toggle layouts!</span>
+        <span>VibeUIJS Store Interactive Demo: Add products to cart, check the drawers, and toggle layouts!</span>
       </div>
 
       {/* Navigation */}
@@ -1351,7 +1351,7 @@ export default function Ecommerce01Page() {
               {[
                 {
                   id: 'vibe-beam-soundbar',
-                  name: 'Vibe Beam Soundbar',
+                  name: 'VibeUIJS Beam Soundbar',
                   price: 349,
                   desc: 'Multi-driver soundbar system with virtual Dolby Atmos and HDMI eARC connection.',
                   badge: 'New Release',
@@ -1359,7 +1359,7 @@ export default function Ecommerce01Page() {
                 },
                 {
                   id: 'vibe-aura-headset',
-                  name: 'Vibe Aura Wireless',
+                  name: 'VibeUIJS Aura Wireless',
                   price: 279,
                   desc: 'Ultra-comfort headset with custom spatial soundstage tracking sensors.',
                   badge: 'Trending',
@@ -1500,7 +1500,7 @@ export default function Ecommerce01Page() {
                 Complete Your Setup
               </h2>
               <p className="mt-2 text-xs sm:text-sm text-muted-foreground">
-                Specially tuned audio components designed to sync perfectly with your new Vibe Sound Pro X.
+                Specially tuned audio components designed to sync perfectly with your new VibeUIJS Sound Pro X.
               </p>
             </div>
 
@@ -1508,7 +1508,7 @@ export default function Ecommerce01Page() {
               {[
                 {
                   id: 'vibe-sound-budz',
-                  name: 'Vibe Sound Budz',
+                  name: 'VibeUIJS Sound Budz',
                   price: 149,
                   desc: 'Wireless audio nodes with active sweat protection and smart tap arrays.',
                   rating: 4.8,
@@ -1517,7 +1517,7 @@ export default function Ecommerce01Page() {
                 },
                 {
                   id: 'vibe-sound-wave',
-                  name: 'Vibe Sound Wave Speaker',
+                  name: 'VibeUIJS Sound Wave Speaker',
                   price: 199,
                   desc: 'Portable Bluetooth driver with dual-chamber bass resonance, waterproof shell.',
                   rating: 4.7,
@@ -1526,7 +1526,7 @@ export default function Ecommerce01Page() {
                 },
                 {
                   id: 'vibe-studio-monitor',
-                  name: 'Vibe Active Monitor',
+                  name: 'VibeUIJS Active Monitor',
                   price: 499,
                   desc: 'Nearfield active studio speaker featuring 5-inch glass-fiber woofers.',
                   rating: 4.9,
@@ -1615,7 +1615,7 @@ export default function Ecommerce01Page() {
               {[
                 {
                   id: 'vibe-go-speaker',
-                  name: 'Vibe Go Speaker',
+                  name: 'VibeUIJS Go Speaker',
                   price: 79,
                   originalPrice: 99,
                   desc: 'Pocket-sized outdoor driver with punchy bass, 12-hour reserve, and loop strap.',
@@ -1633,7 +1633,7 @@ export default function Ecommerce01Page() {
                 },
                 {
                   id: 'vibe-charge-dock',
-                  name: 'Vibe Charge Node',
+                  name: 'VibeUIJS Charge Node',
                   price: 39,
                   originalPrice: 49,
                   desc: 'Dual magnetic wireless charging pad designed to top up headsets and earbuds.',
@@ -1707,7 +1707,7 @@ export default function Ecommerce01Page() {
                 <Mail className="h-5 w-5" />
               </div>
               <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-foreground">
-                Stay Tuned with Vibe Acoustics
+                Stay Tuned with VibeUIJS Acoustics
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Join our premium VIP acoustics list to receive priority product notifications, early access releases, and studio mixing guides direct to your inbox.
@@ -1881,7 +1881,7 @@ export function EcommerceNavbar({
               V
             </div>
             <span className="text-lg font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
-              Vibe <span className="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary align-middle ml-1">SHOP</span>
+              VibeUIJS <span className="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary align-middle ml-1">SHOP</span>
             </span>
           </a>
         </div>
@@ -1948,7 +1948,7 @@ export function EcommerceNavbar({
                   <div className="space-y-3">
                     <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Matching Items</h4>
                     <div className="rounded-lg border border-border bg-background p-2 text-center text-sm py-8 text-muted-foreground">
-                      No results found for <span className="font-semibold text-foreground">"{searchQuery}"</span>. Try typing "Vibe".
+                      No results found for <span className="font-semibold text-foreground">"{searchQuery}"</span>. Try typing "VibeUIJS".
                     </div>
                   </div>
                 ) : (
@@ -2017,7 +2017,7 @@ export function EcommerceNavbar({
                             <div className="h-10 w-10 bg-primary/20 rounded flex items-center justify-center text-primary text-xs font-bold font-mono">V</div>
                           </div>
                           <div className="text-left">
-                            <p className="text-xs font-bold text-foreground">Vibe Sound Pro X</p>
+                            <p className="text-xs font-bold text-foreground">VibeUIJS Sound Pro X</p>
                             <p className="text-[10px] text-muted-foreground">$299.00</p>
                           </div>
                         </div>
@@ -2217,7 +2217,7 @@ export function EcommerceNavbar({
                 <SheetHeader className="pb-4 border-b border-border">
                   <SheetTitle className="text-left font-extrabold flex items-center gap-2 flex-row">
                     <div className="flex h-8 w-8 items-center justify-center rounded bg-primary text-primary-foreground font-black text-lg">V</div>
-                    <span>Vibe Shop</span>
+                    <span>VibeUIJS Shop</span>
                   </SheetTitle>
                   <SheetDescription className="sr-only">Mobile navigation links</SheetDescription>
                 </SheetHeader>
@@ -2359,7 +2359,7 @@ export function EcommerceHero({
     setIsAdding(true)
     onAddToCart({
       id: \`vibe-sound-pro-x-\${selectedColor.id}-\${selectedSize.toLowerCase()}\`,
-      name: \`Vibe Sound Pro X (\${selectedColor.name})\`,
+      name: \`VibeUIJS Sound Pro X (\${selectedColor.name})\`,
       price: 299,
       color: selectedColor.name,
       size: selectedSize,
@@ -2396,7 +2396,7 @@ export function EcommerceHero({
                 </span>
               </h1>
               <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">
-                Elevate your daily acoustics with the all-new Vibe Sound Pro X. Crafted with precision layout nodes, interactive cancellation software, and 45-hour cloud playback.
+                Elevate your daily acoustics with the all-new VibeUIJS Sound Pro X. Crafted with precision layout nodes, interactive cancellation software, and 45-hour cloud playback.
               </p>
             </div>
 
@@ -2489,7 +2489,7 @@ export function EcommerceHero({
                 >
                   <img
                     src={selectedColor.image}
-                    alt="Vibe Sound Pro X Headphone"
+                    alt="VibeUIJS Sound Pro X Headphone"
                     className="h-64 sm:h-76 md:h-80 w-auto object-contain drop-shadow-2xl transition-transform duration-500 group-hover:scale-105"
                   />
                 </motion.div>
@@ -2505,7 +2505,7 @@ export function EcommerceHero({
                       onClick={() => router.push('/preview/ecommerce-02')}
                       className="text-xl font-extrabold tracking-tight text-foreground hover:text-primary transition-colors cursor-pointer"
                     >
-                      Vibe Sound Pro X
+                      VibeUIJS Sound Pro X
                     </h3>
                     
                     {/* Stars and Ratings count */}
@@ -2653,7 +2653,7 @@ export function EcommerceFooter() {
                 V
               </div>
               <span className="text-lg font-bold tracking-tight text-foreground">
-                Vibe <span className="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary align-middle ml-1">SHOP</span>
+                VibeUIJS <span className="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary align-middle ml-1">SHOP</span>
               </span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed max-w-sm">
@@ -2710,7 +2710,7 @@ export function EcommerceFooter() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 text-[11px] text-muted-foreground">
-            <span>&copy; {new Date().getFullYear()} Vibe Shop. All rights reserved.</span>
+            <span>&copy; {new Date().getFullYear()} VibeUIJS Shop. All rights reserved.</span>
             <div className="flex gap-4 mt-2 sm:mt-0">
               <a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a>
               <a href="#" className="hover:text-foreground transition-colors">Terms of Sale</a>
@@ -2762,10 +2762,10 @@ interface CartItem {
 
 const commonProduct = {
   id: 'vibe-sound-pro-x',
-  name: 'Vibe Sound Pro X',
+  name: 'VibeUIJS Sound Pro X',
   price: 299,
   originalPrice: 349,
-  description: 'Elevate your daily acoustics with the all-new Vibe Sound Pro X. Engineered with custom 40mm beryllium diaphragm transducers, hybrid active noise filtering, and a 45-hour cloud playback power reserve.',
+  description: 'Elevate your daily acoustics with the all-new VibeUIJS Sound Pro X. Engineered with custom 40mm beryllium diaphragm transducers, hybrid active noise filtering, and a 45-hour cloud playback power reserve.',
   rating: 4.8,
   reviewsCount: 182,
   colors: [
@@ -2854,7 +2854,7 @@ export function Ecommerce02Page() {
       {/* Alert Top Info bar */}
       <div className="bg-primary px-4 py-2 text-center text-[10px] sm:text-xs font-semibold text-primary-foreground flex items-center justify-center gap-2 select-none">
         <Zap className="h-3.5 w-3.5 fill-current animate-bounce shrink-0" />
-        <span>Vibe Store Product Details Demo: Interactive color swatches, technical accordions, and customer photo zooms!</span>
+        <span>VibeUIJS Store Product Details Demo: Interactive color swatches, technical accordions, and customer photo zooms!</span>
       </div>
 
       {/* Navbar Header */}
@@ -2911,7 +2911,7 @@ export function Ecommerce02Page() {
               {[
                 {
                   id: 'vibe-sound-budz',
-                  name: 'Vibe Sound Budz',
+                  name: 'VibeUIJS Sound Budz',
                   price: 149,
                   desc: 'Wireless audio nodes with active sweat protection and smart tap arrays.',
                   rating: 4.8,
@@ -2920,7 +2920,7 @@ export function Ecommerce02Page() {
                 },
                 {
                   id: 'vibe-sound-wave',
-                  name: 'Vibe Sound Wave Speaker',
+                  name: 'VibeUIJS Sound Wave Speaker',
                   price: 199,
                   desc: 'Portable Bluetooth driver with dual-chamber bass resonance, waterproof shell.',
                   rating: 4.7,
@@ -2929,7 +2929,7 @@ export function Ecommerce02Page() {
                 },
                 {
                   id: 'vibe-charge-dock',
-                  name: 'Vibe Charge Node',
+                  name: 'VibeUIJS Charge Node',
                   price: 39,
                   desc: 'Dual magnetic wireless charging pad designed to top up headsets and earbuds.',
                   rating: 4.6,
@@ -3695,7 +3695,7 @@ export function ProductReviews() {
         <DialogContent className="max-w-md bg-card border-border p-6 space-y-4 text-left">
           <DialogTitle className="text-lg font-bold text-foreground">Write a Review</DialogTitle>
           <DialogDescription className="text-xs text-foreground/80">
-            Share your thoughts and feedback on Vibe Sound Pro X with other audiophiles.
+            Share your thoughts and feedback on VibeUIJS Sound Pro X with other audiophiles.
           </DialogDescription>
 
           {submitSuccess ? (
@@ -3866,49 +3866,49 @@ export function Chat01Page() {
     {
       id: 'chat-1',
       title: 'Greeting exchange',
-      model: 'Vibe Pro',
+      model: 'VibeUIJS Pro',
       updatedAt: new Date(Date.now() - 600000), // 10 mins ago
       previewText: 'Here is a welcoming email draft you can use to greet your new team member...',
     },
     {
       id: 'chat-2',
       title: 'Write Audit Prompt',
-      model: 'Vibe Ultra',
+      model: 'VibeUIJS Ultra',
       updatedAt: new Date(Date.now() - 3600000), // 1 hour ago
       previewText: 'Audit prompts focus on identifying logic flaws and security vulnerabilities...',
     },
     {
       id: 'chat-3',
       title: 'How LLMs Work',
-      model: 'Vibe Pro',
+      model: 'VibeUIJS Pro',
       updatedAt: new Date(Date.now() - 7200000), // 2 hours ago
       previewText: 'Large Language Models process and predict tokens based on probability distributions...',
     },
     {
       id: 'chat-4',
       title: 'Deploy Next.js Netlify',
-      model: 'Vibe Pro',
+      model: 'VibeUIJS Pro',
       updatedAt: new Date(Date.now() - 14400000), // 4 hours ago
       previewText: 'Configuring custom netlify.toml headers for Next.js app deployments...',
     },
     {
       id: 'chat-5',
       title: 'CKEditor Issues Review',
-      model: 'Vibe Ultra',
+      model: 'VibeUIJS Ultra',
       updatedAt: new Date(Date.now() - 86400000), // 1 day ago
       previewText: 'CKEditor custom build integrations might trigger focus leaks or styling conflicts...',
     },
     {
       id: 'chat-6',
       title: 'Next Steps After Git Pull',
-      model: 'Vibe Pro',
+      model: 'VibeUIJS Pro',
       updatedAt: new Date(Date.now() - 172800000), // 2 days ago
       previewText: 'Running package installations and clearing dev caches to sync your branch...',
     },
     {
       id: 'chat-7',
       title: 'HTML block formatting explanation',
-      model: 'Vibe Pro',
+      model: 'VibeUIJS Pro',
       updatedAt: new Date(Date.now() - 259200000), // 3 days ago
       previewText: 'To format code snippets in HTML block tags, use clean pre tags combined with class formatting...',
     },
@@ -3969,7 +3969,7 @@ export function Chat01Page() {
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
-  const [selectedModel, setSelectedModel] = useState('Vibe Pro')
+  const [selectedModel, setSelectedModel] = useState('VibeUIJS Pro')
   const [sideOffset, setSideOffset] = useState(8)
 
   useEffect(() => {
@@ -4199,10 +4199,10 @@ export function Chat01Page() {
     }
 
     if (query.includes('email') || query.includes('feedback') || query.includes('draft')) {
-      return 'Here is a professional draft requesting feedback on your components:\\n\\n> **Subject:** Feedback Requested: VibeUIJS Library components release\\n>\\n> Hello team,\\n>\\n> We have just compiled the preview block packages for VibeUIJS version \`0.1.12\`. Could you please review the responsive card grids and theme variants inside the docs?\\n>\\n> Best regards,\\n> Vibe Developer Team'
+      return 'Here is a professional draft requesting feedback on your components:\\n\\n> **Subject:** Feedback Requested: VibeUIJS Library components release\\n>\\n> Hello team,\\n>\\n> We have just compiled the preview block packages for VibeUIJS version \`0.1.12\`. Could you please review the responsive card grids and theme variants inside the docs?\\n>\\n> Best regards,\\n> VibeUIJS Developer Team'
     }
 
-    return 'Hello! I am Vibe Assistant, your coding companion. I am fully built with custom **VibeUIJS React components**. How can I help you customize your developer layouts, style configurations, or component code snippets today?'
+    return 'Hello! I am VibeUIJS Assistant, your coding companion. I am fully built with custom **VibeUIJS React components**. How can I help you customize your developer layouts, style configurations, or component code snippets today?'
   }
 
   // Stop Generation trigger
@@ -4307,7 +4307,7 @@ export function Chat01Page() {
               <DropdownMenuTrigger asChild>
                 <button className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-350 hover:text-foreground hover:bg-zinc-200/40 dark:hover:bg-zinc-800/40 transition-all font-semibold text-xs sm:text-[14.5px] cursor-pointer focus:outline-none select-none">
                   <div className="flex items-center gap-1.5">
-                    {selectedModel === 'Vibe Pro' ? (
+                    {selectedModel === 'VibeUIJS Pro' ? (
                       <Sparkles className="h-4 w-4 text-primary shrink-0 animate-pulse" />
                     ) : (
                       <Bot className="h-4 w-4 text-indigo-500 shrink-0" />
@@ -4319,24 +4319,24 @@ export function Chat01Page() {
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-48 border-border bg-card" align="start">
                 <DropdownMenuItem
-                  onClick={() => setSelectedModel('Vibe Pro')}
+                  onClick={() => setSelectedModel('VibeUIJS Pro')}
                   className="text-xs flex items-center justify-between cursor-pointer"
                 >
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-3.5 w-3.5 text-primary" />
-                    <span>Vibe Pro (Default)</span>
+                    <span>VibeUIJS Pro (Default)</span>
                   </div>
-                  {selectedModel === 'Vibe Pro' && <Check className="h-3.5 w-3.5 text-primary" />}
+                  {selectedModel === 'VibeUIJS Pro' && <Check className="h-3.5 w-3.5 text-primary" />}
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  onClick={() => setSelectedModel('Vibe Ultra')}
+                  onClick={() => setSelectedModel('VibeUIJS Ultra')}
                   className="text-xs flex items-center justify-between cursor-pointer"
                 >
                   <div className="flex items-center gap-2">
                     <Bot className="h-3.5 w-3.5 text-indigo-500" />
-                    <span>Vibe Ultra</span>
+                    <span>VibeUIJS Ultra</span>
                   </div>
-                  {selectedModel === 'Vibe Ultra' && <Check className="h-3.5 w-3.5 text-indigo-500" />}
+                  {selectedModel === 'VibeUIJS Ultra' && <Check className="h-3.5 w-3.5 text-indigo-500" />}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -4466,7 +4466,7 @@ export function Chat01Page() {
                 {/* Disclaimer in the scroll flow */}
                 <div className="w-full text-center pt-14 pb-2">
                   <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed select-none">
-                    Vibe AI can make mistakes. Please verify important design code snapshots, specifications, or parameters.
+                    VibeUIJS AI can make mistakes. Please verify important design code snapshots, specifications, or parameters.
                   </p>
                 </div>
 
@@ -4679,7 +4679,7 @@ export function ChatSidebar({
           <div className="h-6 w-6 rounded-lg bg-blue-600 dark:bg-blue-500 flex items-center justify-center text-white shrink-0">
             <Sparkles className="h-3.5 w-3.5 fill-white" />
           </div>
-          <span className="text-[16px] font-semibold tracking-tight text-zinc-900 dark:text-white">Vibe Chat</span>
+          <span className="text-[16px] font-semibold tracking-tight text-zinc-900 dark:text-white">VibeUIJS Chat</span>
         </div>
         <div className="flex items-center gap-0.5">
           <Tooltip content="Search conversations">
@@ -6513,14 +6513,14 @@ export default function CryptoGlass01Page() {
         <div className="space-y-8">
           <div className="flex items-center gap-3">
             <Wallet className="size-5" />
-            <h2 className="text-sm font-bold">VIBE SYSTEM</h2>
+            <h2 className="text-sm font-bold">VIBEUIJS SYSTEM</h2>
           </div>
         </div>
       </aside>
 
       <div className="flex-1 min-w-0 flex flex-col relative z-10 lg:pl-64 w-full">
         <header className="flex items-center justify-between px-6 py-4 border-b border-slate-200/60 dark:border-white/10 relative z-20">
-          <h1 className="text-sm font-bold">VIBE CRYPTO</h1>
+          <h1 className="text-sm font-bold">VIBEUIJS CRYPTO</h1>
           <div className="flex gap-2 relative" ref={notificationContainerRef}>
             <div className="relative inline-block">
               <Button variant="liquid-glass" size="icon" onClick={() => setShowNotifications(!showNotifications)}>
@@ -6773,7 +6773,7 @@ const FEATURE_MATRIX: { category: string; rows: MatrixRow[] }[] = [
       },
       {
         feature: 'Custom Domain White-Labeling',
-        tooltip: 'Remove Vibe branding and point your own root domains.',
+        tooltip: 'Remove VibeUIJS branding and point your own root domains.',
         starter: false,
         pro: true,
         enterprise: true,

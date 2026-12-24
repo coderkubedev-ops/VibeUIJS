@@ -167,7 +167,7 @@ export function ComponentPlayground({ component }: ComponentPlaygroundProps) {
   >('glow')
   const [btnSize, setBtnSize] = useState<'sm' | 'md' | 'lg'>('md')
   const [btnDisabled, setBtnDisabled] = useState(false)
-  const [btnLabel, setBtnLabel] = useState('Explore Vibe')
+  const [btnLabel, setBtnLabel] = useState('Explore VibeUIJS')
 
   // Switch
   const [swVariant, setSwVariant] = useState<
@@ -195,7 +195,7 @@ export function ComponentPlayground({ component }: ComponentPlaygroundProps) {
   >('glow')
   const [inpDisabled, setInpDisabled] = useState(false)
   const [inpLabel, setInpLabel] = useState('Workspace Name')
-  const [inpPlaceholder, setInpPlaceholder] = useState('my-vibe-project')
+  const [inpPlaceholder, setInpPlaceholder] = useState('my-vibeuijs-project')
 
   // Checkbox
   const [chkDisabled, setChkDisabled] = useState(false)
@@ -323,7 +323,7 @@ export function ComponentPlayground({ component }: ComponentPlaygroundProps) {
 
   // Morphing Text
   const [mtTexts, setMtTexts] = useState(
-    'Vibe, Interactive, Dynamic, Beautiful',
+    'VibeUIJS, Interactive, Dynamic, Beautiful',
   )
 
   // Text 3D Flip
@@ -1228,7 +1228,7 @@ export default function ScannerDemo() {
                     {sptText}
                   </SpinningText>
                   <div className="text-4xl font-black text-foreground absolute tracking-tighter">
-                    VIBE
+                    VIBEUIJS
                   </div>
                 </div>
               </div>

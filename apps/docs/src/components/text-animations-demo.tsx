@@ -71,7 +71,7 @@ export function HyperTextTerminalDemo() {
         <div className="h-3 w-3 rounded-full bg-amber-500/80" />
         <div className="h-3 w-3 rounded-full bg-emerald-500/80" />
         <span className="text-[10px] text-muted-foreground ml-2 font-mono">
-          vibe-terminal - sh
+          vibeuijs-terminal - sh
         </span>
       </div>
 
@@ -249,7 +249,7 @@ export function SpinningTextDemo() {
         interactive • modern • premium • design •
       </SpinningText>
       <div className="text-4xl font-black text-foreground absolute tracking-tighter">
-        VIBE
+        VIBEUIJS
       </div>
     </div>
   )
@@ -787,7 +787,7 @@ export function KineticTextGradientDemo() {
   return (
     <div className="flex items-center justify-center p-6 text-center select-none">
       <KineticText
-        text="CREATIVE VIBE"
+        text="CREATIVE VIBEUIJS"
         className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tighter leading-none bg-clip-text text-transparent bg-gradient-to-r from-violet-500 via-indigo-500 to-pink-500 py-4"
       />
     </div>
@@ -850,7 +850,7 @@ export function LineShadowTextRightToLeftDemo() {
 export function MorphingTextDemo() {
   return (
     <MorphingText
-      texts={['Vibe', 'Interactive', 'Dynamic', 'Beautiful']}
+      texts={['VibeUIJS', 'Interactive', 'Dynamic', 'Beautiful']}
       className="text-3xl font-extrabold md:text-5xl"
     />
   )

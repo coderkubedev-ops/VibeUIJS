@@ -23,10 +23,10 @@ interface CartItem {
 
 const commonProduct = {
   id: 'vibe-sound-pro-x',
-  name: 'Vibe Sound Pro X',
+  name: 'VibeUIJS Sound Pro X',
   price: 299,
   originalPrice: 349,
-  description: 'Elevate your daily acoustics with the all-new Vibe Sound Pro X. Engineered with custom 40mm beryllium diaphragm transducers, hybrid active noise filtering, and a 45-hour cloud playback power reserve.',
+  description: 'Elevate your daily acoustics with the all-new VibeUIJS Sound Pro X. Engineered with custom 40mm beryllium diaphragm transducers, hybrid active noise filtering, and a 45-hour cloud playback power reserve.',
   rating: 4.8,
   reviewsCount: 182,
   colors: [
@@ -115,7 +115,7 @@ export function Ecommerce02Page() {
       {/* Alert Top Info bar */}
       <div className="bg-primary px-4 py-2 text-center text-[10px] sm:text-xs font-semibold text-primary-foreground flex items-center justify-center gap-2 select-none">
         <Zap className="h-3.5 w-3.5 fill-current animate-bounce shrink-0" />
-        <span>Vibe Store Product Details Demo: Interactive color swatches, technical accordions, and customer photo zooms!</span>
+        <span>VibeUIJS Store Product Details Demo: Interactive color swatches, technical accordions, and customer photo zooms!</span>
       </div>
 
       {/* Navbar Header */}
@@ -172,7 +172,7 @@ export function Ecommerce02Page() {
               {[
                 {
                   id: 'vibe-sound-budz',
-                  name: 'Vibe Sound Budz',
+                  name: 'VibeUIJS Sound Budz',
                   price: 149,
                   desc: 'Wireless audio nodes with active sweat protection and smart tap arrays.',
                   rating: 4.8,
@@ -181,7 +181,7 @@ export function Ecommerce02Page() {
                 },
                 {
                   id: 'vibe-sound-wave',
-                  name: 'Vibe Sound Wave Speaker',
+                  name: 'VibeUIJS Sound Wave Speaker',
                   price: 199,
                   desc: 'Portable Bluetooth driver with dual-chamber bass resonance, waterproof shell.',
                   rating: 4.7,
@@ -190,7 +190,7 @@ export function Ecommerce02Page() {
                 },
                 {
                   id: 'vibe-charge-dock',
-                  name: 'Vibe Charge Node',
+                  name: 'VibeUIJS Charge Node',
                   price: 39,
                   desc: 'Dual magnetic wireless charging pad designed to top up headsets and earbuds.',
                   rating: 4.6,

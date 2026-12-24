@@ -176,7 +176,7 @@ export function ChatSidebar({
           <div className="h-6 w-6 rounded-lg bg-blue-600 dark:bg-blue-500 flex items-center justify-center text-white shrink-0">
             <Sparkles className="h-3.5 w-3.5 fill-white" />
           </div>
-          <span className="text-[16px] font-semibold tracking-tight text-zinc-900 dark:text-white">Vibe Chat</span>
+          <span className="text-[16px] font-semibold tracking-tight text-zinc-900 dark:text-white">VibeUIJS Chat</span>
         </div>
         <div className="flex items-center gap-0.5">
           <Tooltip content="Search conversations">

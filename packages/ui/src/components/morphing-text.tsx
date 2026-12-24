@@ -96,7 +96,7 @@ const useMorphingText = (
     let animationFrameId: number
     timeRef.current = new Date()
 
-    const safeTexts = texts && texts.length > 0 ? texts : ['Vibe', 'UI']
+    const safeTexts = texts && texts.length > 0 ? texts : ['VibeUIJS', 'UI']
     if (text1Ref.current) text1Ref.current.textContent = safeTexts[0]
     if (text2Ref.current)
       text2Ref.current.textContent = safeTexts[1] || safeTexts[0]
@@ -171,7 +171,7 @@ const SvgFilters: React.FC<{ id: string }> = ({ id }) => (
 )
 
 export const MorphingText: React.FC<MorphingTextProps> = ({
-  texts = ['Vibe', 'Interactive', 'Dynamic', 'Beautiful'],
+  texts = ['VibeUIJS', 'Interactive', 'Dynamic', 'Beautiful'],
   direction = 'horizontal',
   className,
 }) => {

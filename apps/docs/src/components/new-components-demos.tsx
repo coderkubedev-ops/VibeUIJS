@@ -266,7 +266,7 @@ export function TableDemoUsers() {
   const [users, setUsers] = React.useState([
     {
       name: 'Sarah Vance',
-      email: 'sarah@vibe.dev',
+      email: 'sarah@vibeuijs.com',
       role: 'Owner',
       status: 'Active',
       initials: 'SV',
@@ -282,7 +282,7 @@ export function TableDemoUsers() {
     },
     {
       name: 'Elena Rostova',
-      email: 'elena@vibe.dev',
+      email: 'elena@vibeuijs.com',
       role: 'Admin',
       status: 'Active',
       initials: 'ER',
@@ -290,7 +290,7 @@ export function TableDemoUsers() {
     },
     {
       name: 'Marcus Vance',
-      email: 'marcus@vibe.dev',
+      email: 'marcus@vibeuijs.com',
       role: 'Billing',
       status: 'Suspended',
       initials: 'MV',
@@ -298,7 +298,7 @@ export function TableDemoUsers() {
     },
     {
       name: 'Liam Chen',
-      email: 'liam@vibe.dev',
+      email: 'liam@vibeuijs.com',
       role: 'Developer',
       status: 'Active',
       initials: 'LC',
@@ -402,7 +402,7 @@ export function TableDemoUsers() {
     ]
 
     const name = names[Math.floor(Math.random() * names.length)]
-    const email = `${name.toLowerCase().replace(/\s/g, '')}@vibe.dev`
+    const email = `${name.toLowerCase().replace(/\s/g, '')}@vibeuijs.com`
     if (users.some((u) => u.email === email)) return
 
     const role = roles[Math.floor(Math.random() * roles.length)]
@@ -785,7 +785,7 @@ export function TableDemoEcom() {
             #ORD-9024
           </TableCell>
           <TableCell className="text-xs">
-            Vibe Button CLI, Switch Element
+            VibeUIJS Button CLI, Switch Element
           </TableCell>
           <TableCell className="text-right font-bold text-white">
             $45.00
@@ -897,12 +897,12 @@ export function TableDemoInventory() {
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell className="font-mono text-xs">VIBE-BTN-01</TableCell>
+          <TableCell className="font-mono text-xs">VIBEUIJS-BTN-01</TableCell>
           <TableCell className="text-xs">Neon Glow Button Widget</TableCell>
           <TableCell className="text-right font-bold">142</TableCell>
         </TableRow>
         <TableRow>
-          <TableCell className="font-mono text-xs">VIBE-CRD-02</TableCell>
+          <TableCell className="font-mono text-xs">VIBEUIJS-CRD-02</TableCell>
           <TableCell className="text-xs">Glassmorphic Card Panel</TableCell>
           <TableCell className="text-right font-bold">87</TableCell>
         </TableRow>
@@ -2197,13 +2197,13 @@ export function HoverCardDemoProduct() {
     <HoverCard>
       <HoverCardTrigger asChild>
         <span className="font-semibold text-primary underline cursor-pointer">
-          Vibe Bundle
+          VibeUIJS Bundle
         </span>
       </HoverCardTrigger>
       <HoverCardContent className="w-64" variant="glass">
         <div className="text-left space-y-2">
           <div className="h-28 w-full bg-gradient-to-tr from-violet-600 to-indigo-600 rounded-md flex items-center justify-center text-white font-extrabold text-sm shadow">
-            Vibe Premium
+            VibeUIJS Premium
           </div>
           <div className="font-bold text-xs text-white">
             All-Inclusive Bundle
@@ -3878,7 +3878,7 @@ export function CardDemoRealWorldDev() {
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-500/80" />
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
                 <span className="text-[10px] text-white/50 font-mono ml-2">
-                  vibe-ai-studio.tsx
+                  vibeuijs-ai-studio.tsx
                 </span>
               </div>
               <Badge className="bg-primary text-primary-foreground text-[10px] font-bold">
@@ -3890,7 +3890,7 @@ export function CardDemoRealWorldDev() {
                 PRO BOILERPLATE
               </span>
               <h3 className="text-base font-extrabold text-white leading-snug">
-                Vibe AI Studio - Enterprise Fullstack Kit
+                VibeUIJS AI Studio - Enterprise Fullstack Kit
               </h3>
             </div>
           </div>
@@ -4489,7 +4489,7 @@ export function CarouselDemoTestimonials() {
   const reviews = [
     {
       name: 'Sarah Jenkins',
-      role: 'Lead Designer at Vibe',
+      role: 'Lead Designer at VibeUIJS',
       avatar: 'S',
       rating: 5,
       text: 'VibeUIJS has completely transformed our workflow. The pre-built configurations are robust and save us days of custom code writing.',
@@ -9135,7 +9135,7 @@ export function FieldDemoPresets() {
 }
 
 export function FieldDemoRealWorld() {
-  const [name, setName] = React.useState('Vibe Engineering')
+  const [name, setName] = React.useState('VibeUIJS Engineering')
   const [bio, setBio] = React.useState('')
   const [saved, setSaved] = React.useState(false)
 

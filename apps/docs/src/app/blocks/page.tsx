@@ -72,7 +72,7 @@ export default function BlocksPage() {
 
             <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center">
               <Layout className="h-6 w-6 sm:h-8 sm:w-8 text-primary shrink-0" />
-              <span>Vibe Workspace Blocks</span>
+              <span>VibeUIJS Workspace Blocks</span>
             </h1>
 
             <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed mx-auto px-2 sm:px-0">

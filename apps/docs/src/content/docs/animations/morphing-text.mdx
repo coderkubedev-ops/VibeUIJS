@@ -6,7 +6,7 @@ A dynamic canvas filtering effect that morphs text words into one another seamle
 
 <ComponentPreview sandbox="morphing-text">
   <div className="py-6 flex items-center justify-center w-full">
-    <MorphingText texts={["Vibe", "Interactive", "Dynamic", "Beautiful"]} direction="horizontal" className="text-3xl font-extrabold md:text-5xl" />
+    <MorphingText texts={["VibeUIJS", "Interactive", "Dynamic", "Beautiful"]} direction="horizontal" className="text-3xl font-extrabold md:text-5xl" />
   </div>
 
 ```tsx
@@ -14,7 +14,7 @@ import { MorphingText } from '@/components/ui/morphing-text'
 
 export default function MorphingTextDemo() {
   return (
-    <MorphingText texts={["Vibe", "Interactive", "Dynamic", "Beautiful"]} direction="horizontal" />
+    <MorphingText texts={["VibeUIJS", "Interactive", "Dynamic", "Beautiful"]} direction="horizontal" />
   )
 }
 ```
@@ -121,7 +121,7 @@ const useMorphingText = (
     let animationFrameId: number
     timeRef.current = new Date()
 
-    const safeTexts = texts && texts.length > 0 ? texts : ["Vibe", "UI"]
+    const safeTexts = texts && texts.length > 0 ? texts : ["VibeUIJS", "UI"]
     if (text1Ref.current) text1Ref.current.textContent = safeTexts[0]
     if (text2Ref.current) text2Ref.current.textContent = safeTexts[1] || safeTexts[0]
 
@@ -229,7 +229,7 @@ export const MorphingText: React.FC<MorphingTextProps> = ({
 
 <ComponentPreview>
   <div className="py-6 flex items-center justify-center w-full min-h-[360px]">
-    <MorphingText texts={["Vibe", "Interactive", "Dynamic", "Beautiful"]} direction="vertical" />
+    <MorphingText texts={["VibeUIJS", "Interactive", "Dynamic", "Beautiful"]} direction="vertical" />
   </div>
 
 ```tsx
@@ -237,7 +237,7 @@ import { MorphingText } from '@/components/ui/morphing-text'
 
 export default function MorphingTextVerticalDemo() {
   return (
-    <MorphingText texts={["Vibe", "Interactive", "Dynamic", "Beautiful"]} direction="vertical" />
+    <MorphingText texts={["VibeUIJS", "Interactive", "Dynamic", "Beautiful"]} direction="vertical" />
   )
 }
 ```

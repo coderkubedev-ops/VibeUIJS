@@ -9,16 +9,16 @@ export const BLOCKS_METADATA: Record<
   }
 > = {
   'dashboard-01': {
-    title: 'Vibe Analytics Dashboard',
+    title: 'VibeUIJS Analytics Dashboard',
     description:
-      'Vibe statistics dashboard featuring Total Revenue metrics, an active CPU workload sparkline graph, sync card status checkers, and an interactive data table.',
+      'VibeUIJS statistics dashboard featuring Total Revenue metrics, an active CPU workload sparkline graph, sync card status checkers, and an interactive data table.',
     vibeDeps:
       'sidebar, card, badge, button, input, avatar, table, checkbox, select, dropdown-menu',
     category: 'Dashboard',
     image: '/images/blocks/dashboard-01.png',
   },
   'ecommerce-01': {
-    title: 'Vibe E-commerce Store',
+    title: 'VibeUIJS E-commerce Store',
     description:
       'A premium, production-ready e-commerce experience featuring search dialog overlays, wishlist/shopping cart drawers, product sliders, specs listings, and special deals grids.',
     vibeDeps:
@@ -27,7 +27,7 @@ export const BLOCKS_METADATA: Record<
     image: '/images/blocks/ecommerce-01.png',
   },
   'ecommerce-02': {
-    title: 'Vibe E-commerce Product Details',
+    title: 'VibeUIJS E-commerce Product Details',
     description:
       'A high-fidelity product details layout featuring interactive thumbnail-selector galleries, custom cushions and variant options, specifications accordions, and verified customer review charts.',
     vibeDeps:
@@ -36,7 +36,7 @@ export const BLOCKS_METADATA: Record<
     image: '/images/blocks/ecommerce-02.png',
   },
   'chat-01': {
-    title: 'Vibe Chat Assistant',
+    title: 'VibeUIJS Chat Assistant',
     description:
       'A premium, responsive AI chat assistant layout featuring collapsible sidebars, streaming response states, prompt suggestion cards, file attachments, and rate inputs.',
     vibeDeps:
@@ -45,7 +45,7 @@ export const BLOCKS_METADATA: Record<
     image: '/images/blocks/chat-01.png',
   },
   'auth-01': {
-    title: 'Vibe Modern Authentication',
+    title: 'VibeUIJS Modern Authentication',
     description:
       'A complete authentication system block with fluid Framer Motion animations. Handles Login, Register, Forgot Password, and Reset Password views in a fully validated, routes-agnostic single-page design.',
     vibeDeps: 'button, card, input, checkbox, form, motion',
@@ -62,7 +62,7 @@ export const BLOCKS_METADATA: Record<
     image: '/images/blocks/crypto-glass-01.png',
   },
   'pricing-01': {
-    title: 'Vibe Modern SaaS Pricing & Tier Matrix',
+    title: 'VibeUIJS Modern SaaS Pricing & Tier Matrix',
     description:
       'A high-converting, professional SaaS pricing and plan comparison block featuring monthly/annual billing toggles, currency switching, interactive checkout drawer, feature matrix table, and FAQ accordion.',
     vibeDeps:
@@ -71,7 +71,7 @@ export const BLOCKS_METADATA: Record<
     image: '/images/blocks/pricing-01.png',
   },
   'kanban-01': {
-    title: 'Vibe Interactive Agile Project & Kanban Board',
+    title: 'VibeUIJS Interactive Agile Project & Kanban Board',
     description:
       'A high-performance agile sprint board featuring 4 workflow swimlanes, subtask checklists, priority badges, member workload allocation, interactive task creation modal, drawer inspector, and real-time sprint analytics.',
     vibeDeps:

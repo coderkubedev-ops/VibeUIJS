@@ -45,7 +45,7 @@ export function ProjectsDirectory({
   const projects: Project[] = [
     {
       name: 'packages/ui',
-      path: 'e:\\Vibe-uI\\packages\\ui',
+      path: 'vibeuijs/packages/ui',
       description:
         'VibeUIJS Core components and hooks library featuring Tailwind CSS and custom animations.',
       coverage: 98,
@@ -57,7 +57,7 @@ export function ProjectsDirectory({
     },
     {
       name: 'packages/registry',
-      path: 'e:\\Vibe-uI\\packages\\registry',
+      path: 'vibeuijs/packages/registry',
       description:
         'Component registry bundler and script processor compiling blocks JSON mappings.',
       coverage: 95,
@@ -69,7 +69,7 @@ export function ProjectsDirectory({
     },
     {
       name: 'apps/docs',
-      path: 'e:\\Vibe-uI\\apps\\docs',
+      path: 'vibeuijs/apps/docs',
       description:
         'Documentation platform built on Next.js presenting component previews and code playgrounds.',
       coverage: 92,
@@ -81,7 +81,7 @@ export function ProjectsDirectory({
     },
     {
       name: 'packages/cli',
-      path: 'e:\\Vibe-uI\\packages\\cli',
+      path: 'vibeuijs/packages/cli',
       description:
         'Command line terminal installer script for initializing components directly in local workspaces.',
       coverage: 88,

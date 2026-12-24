@@ -44,7 +44,7 @@ export default function Sidebar({
           </div>
           <div>
             <h2 className="text-sm font-bold tracking-tight bg-gradient-to-r from-slate-900 to-slate-500 dark:from-white dark:to-slate-400 bg-clip-text text-transparent">
-              VIBE SYSTEM
+              VIBEUIJS SYSTEM
             </h2>
             <p className="text-[9px] text-slate-400 dark:text-slate-500 font-semibold tracking-wider uppercase">Crypto Workspace</p>
           </div>

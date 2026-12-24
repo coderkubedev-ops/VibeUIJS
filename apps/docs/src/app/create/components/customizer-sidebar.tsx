@@ -281,7 +281,7 @@ export function CustomizerSidebar({
             >
               <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500 flex items-center gap-1">
                 <Sparkles className="h-3 w-3 text-violet-400" />
-                Curated Vibe Presets
+                Curated VibeUIJS Presets
               </div>
               <div className="space-y-0.5">
                 {CURATED_PRESETS.map((item) => {

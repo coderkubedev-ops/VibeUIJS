@@ -48,10 +48,10 @@ import { Button } from '@vibeuijs/ui'
 export default function App() {
   return (
     <div className="flex gap-4">
-      {/* Vibe's neon glow button variant */}
+      {/* VibeUIJS's neon glow button variant */}
       <Button variant="glow">Neon Glow</Button>
 
-      {/* Vibe's retro theme variant */}
+      {/* VibeUIJS's retro theme variant */}
       <Button variant="retro">Retro shadows</Button>
     </div>
   )

@@ -53,7 +53,7 @@ export function DashboardPreview() {
             </div>
             {/* Mock Search/Address Bar */}
             <div className="mx-auto w-3/5 bg-background border border-border/40 rounded-md py-0.5 text-[10px] text-center text-muted-foreground select-none truncate">
-              http://localhost:3000/dashboard
+              https://vibeuijs.com/dashboard
             </div>
           </div>
 

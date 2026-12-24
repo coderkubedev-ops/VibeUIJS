@@ -95,21 +95,21 @@ export function EcommerceNavbar({
   const searchableProducts = [
     {
       id: 'vibe-sound-pro-x',
-      name: 'Vibe Sound Pro X',
+      name: 'VibeUIJS Sound Pro X',
       price: 299,
       image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=300&auto=format&fit=crop',
       href: '/preview/ecommerce-02',
     },
     {
       id: 'vibe-beam-soundbar',
-      name: 'Vibe Beam Soundbar',
+      name: 'VibeUIJS Beam Soundbar',
       price: 349,
       image: 'https://images.unsplash.com/photo-1545454675-3531b543be5d?q=80&w=400&auto=format&fit=crop',
       href: '/preview/ecommerce-02',
     },
     {
       id: 'vibe-aura-headset',
-      name: 'Vibe Aura Wireless',
+      name: 'VibeUIJS Aura Wireless',
       price: 279,
       image: 'https://images.unsplash.com/photo-1616763355548-1b606f439f86?q=80&w=400&auto=format&fit=crop',
       href: '/preview/ecommerce-02',
@@ -123,28 +123,28 @@ export function EcommerceNavbar({
     },
     {
       id: 'vibe-sound-budz',
-      name: 'Vibe Sound Budz',
+      name: 'VibeUIJS Sound Budz',
       price: 149,
       image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?q=80&w=400&auto=format&fit=crop',
       href: '/preview/ecommerce-02',
     },
     {
       id: 'vibe-sound-wave',
-      name: 'Vibe Sound Wave Speaker',
+      name: 'VibeUIJS Sound Wave Speaker',
       price: 199,
       image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?q=80&w=400&auto=format&fit=crop',
       href: '/preview/ecommerce-02',
     },
     {
       id: 'vibe-studio-monitor',
-      name: 'Vibe Active Monitor',
+      name: 'VibeUIJS Active Monitor',
       price: 499,
       image: 'https://images.unsplash.com/photo-1545454675-3531b543be5d?q=80&w=400&auto=format&fit=crop',
       href: '/preview/ecommerce-02',
     },
     {
       id: 'vibe-go-speaker',
-      name: 'Vibe Go Speaker',
+      name: 'VibeUIJS Go Speaker',
       price: 79,
       image: 'https://images.unsplash.com/photo-1612444530582-fc66183b16f7?q=80&w=400&auto=format&fit=crop',
       href: '/preview/ecommerce-02',
@@ -158,7 +158,7 @@ export function EcommerceNavbar({
     },
     {
       id: 'vibe-charge-dock',
-      name: 'Vibe Charge Node',
+      name: 'VibeUIJS Charge Node',
       price: 39,
       image: 'https://images.unsplash.com/photo-1619737307100-55b827725227?q=80&w=400&auto=format&fit=crop',
       href: '/preview/ecommerce-02',
@@ -216,7 +216,7 @@ export function EcommerceNavbar({
               V
             </div>
             <span className="text-lg font-bold tracking-tight text-foreground transition-colors group-hover:text-primary hidden sm:inline">
-              Vibe <span className="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary align-middle ml-1">SHOP</span>
+              VibeUIJS <span className="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary align-middle ml-1">SHOP</span>
             </span>
           </a>
         </div>
@@ -320,7 +320,7 @@ export function EcommerceNavbar({
                       </div>
                     ) : (
                       <div className="rounded-lg border border-border bg-background p-2 text-center text-sm py-8 text-muted-foreground">
-                        No results found for <span className="font-semibold text-foreground">"{searchQuery}"</span>. Try typing "Vibe".
+                        No results found for <span className="font-semibold text-foreground">"{searchQuery}"</span>. Try typing "VibeUIJS".
                       </div>
                     )}
                   </div>
@@ -390,7 +390,7 @@ export function EcommerceNavbar({
                             <div className="h-10 w-10 bg-primary/20 rounded flex items-center justify-center text-primary text-xs font-bold font-mono">V</div>
                           </div>
                           <div className="text-left">
-                            <p className="text-xs font-bold text-foreground">Vibe Sound Pro X</p>
+                            <p className="text-xs font-bold text-foreground">VibeUIJS Sound Pro X</p>
                             <p className="text-[10px] text-muted-foreground">$299.00</p>
                           </div>
                         </div>
@@ -590,7 +590,7 @@ export function EcommerceNavbar({
                 <SheetHeader className="pb-4 border-b border-border">
                   <SheetTitle className="text-left font-extrabold flex items-center gap-2 flex-row">
                     <div className="flex h-8 w-8 items-center justify-center rounded bg-primary text-primary-foreground font-black text-lg">V</div>
-                    <span>Vibe Shop</span>
+                    <span>VibeUIJS Shop</span>
                   </SheetTitle>
                   <SheetDescription className="sr-only">Mobile navigation links</SheetDescription>
                 </SheetHeader>

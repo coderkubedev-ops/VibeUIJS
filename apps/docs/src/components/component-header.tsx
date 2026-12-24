@@ -66,11 +66,7 @@ export function ComponentHeader({
     if (typeof window !== 'undefined') {
       return window.location.href
     }
-    const envUrl =
-      process.env.NEXT_PUBLIC_APP_URL ||
-      (process.env.VERCEL_URL
-        ? `https://${process.env.VERCEL_URL}`
-        : 'http://localhost:3000')
+    const envUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://vibeuijs.com'
     const activeCategory = category || 'components'
     return `${envUrl}/docs/${activeCategory}/${name}`
   }

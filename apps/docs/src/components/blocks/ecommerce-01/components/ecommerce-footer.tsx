@@ -32,7 +32,7 @@ export function EcommerceFooter() {
                 V
               </div>
               <span className="text-lg font-bold tracking-tight text-foreground">
-                Vibe <span className="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary align-middle ml-1">SHOP</span>
+                VibeUIJS <span className="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary align-middle ml-1">SHOP</span>
               </span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed max-w-sm">
@@ -89,7 +89,7 @@ export function EcommerceFooter() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 text-[11px] text-muted-foreground">
-            <span>&copy; {new Date().getFullYear()} Vibe Shop. All rights reserved.</span>
+            <span>&copy; {new Date().getFullYear()} VibeUIJS Shop. All rights reserved.</span>
             <div className="flex gap-4 mt-2 sm:mt-0">
               <a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a>
               <a href="#" className="hover:text-foreground transition-colors">Terms of Sale</a>

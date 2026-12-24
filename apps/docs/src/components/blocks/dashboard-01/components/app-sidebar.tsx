@@ -84,7 +84,7 @@ export function AppSidebar({
           </div>
           {!isCollapsed && (
             <span className="text-sm font-bold tracking-tight text-foreground font-mono">
-              Vibe Inc.
+              VibeUIJS Inc.
             </span>
           )}
         </div>

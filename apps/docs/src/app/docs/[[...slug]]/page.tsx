@@ -620,7 +620,7 @@ const DrawerDemoGlassCart = () => {
           </DrawerHeader>
           <div className="py-6 space-y-4 text-left">
             <div className="flex justify-between items-center text-sm">
-              <span>1x Vibe Brutalist Keyboard</span>
+              <span>1x VibeUIJS Brutalist Keyboard</span>
               <span className="font-bold">$149.99</span>
             </div>
             <div className="flex justify-between items-center text-sm">
@@ -699,14 +699,14 @@ const DrawerDemoGlowTerminal = () => {
           <DrawerHeader className="text-left border-b border-primary/20 pb-3">
             <DrawerTitle className="text-primary font-mono text-base flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
-              Vibe CLI Log Stream
+              VibeUIJS CLI Log Stream
             </DrawerTitle>
             <DrawerDescription className="text-primary/60 font-mono text-xs">
               Real-time compilation logs.
             </DrawerDescription>
           </DrawerHeader>
           <div className="py-4 font-mono text-xs text-left text-primary/80 space-y-1.5 overflow-y-auto max-h-[160px]">
-            <div>[system] Starting builder in E:\Custom-Liebary...</div>
+            <div>[system] Starting builder in ~/vibeuijs...</div>
             <div>[system] Building component registry maps...</div>
             <div className="text-emerald-400">
               [success] Built registry/components/drawer.json successfully!
@@ -1544,7 +1544,7 @@ const AvatarDemoWithInfo = () => {
             </Badge>
           </div>
           <div className="text-xs text-muted-foreground">
-            sarah.vance@vibe.dev
+            sarah.vance@vibeuijs.com
           </div>
         </div>
       </div>

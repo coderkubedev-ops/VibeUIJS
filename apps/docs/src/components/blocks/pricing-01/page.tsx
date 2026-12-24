@@ -203,7 +203,7 @@ const FEATURE_MATRIX: { category: string; rows: MatrixRow[] }[] = [
       },
       {
         feature: 'Custom Domain White-Labeling',
-        tooltip: 'Remove Vibe branding and point your own root domains.',
+        tooltip: 'Remove VibeUIJS branding and point your own root domains.',
         starter: false,
         pro: true,
         enterprise: true,

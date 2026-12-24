@@ -139,7 +139,7 @@ export default function Ecommerce01Page() {
       {/* Top Banner Alert */}
       <div className="bg-primary px-4 py-2.5 text-center text-[10px] sm:text-xs font-semibold text-primary-foreground flex items-center justify-center gap-2 select-none">
         <Zap className="h-3.5 w-3.5 fill-current animate-bounce shrink-0" />
-        <span>Vibe Store Interactive Demo: Add products to cart, check the drawers, and toggle layouts!</span>
+        <span>VibeUIJS Store Interactive Demo: Add products to cart, check the drawers, and toggle layouts!</span>
       </div>
 
       {/* Navigation */}
@@ -237,7 +237,7 @@ export default function Ecommerce01Page() {
               {[
                 {
                   id: 'vibe-beam-soundbar',
-                  name: 'Vibe Beam Soundbar',
+                  name: 'VibeUIJS Beam Soundbar',
                   price: 349,
                   desc: 'Multi-driver soundbar system with virtual Dolby Atmos and HDMI eARC connection.',
                   badge: 'New Release',
@@ -245,7 +245,7 @@ export default function Ecommerce01Page() {
                 },
                 {
                   id: 'vibe-aura-headset',
-                  name: 'Vibe Aura Wireless',
+                  name: 'VibeUIJS Aura Wireless',
                   price: 279,
                   desc: 'Ultra-comfort headset with custom spatial soundstage tracking sensors.',
                   badge: 'Trending',
@@ -386,7 +386,7 @@ export default function Ecommerce01Page() {
                 Complete Your Setup
               </h2>
               <p className="mt-2 text-xs sm:text-sm text-muted-foreground">
-                Specially tuned audio components designed to sync perfectly with your new Vibe Sound Pro X.
+                Specially tuned audio components designed to sync perfectly with your new VibeUIJS Sound Pro X.
               </p>
             </div>
 
@@ -394,7 +394,7 @@ export default function Ecommerce01Page() {
               {[
                 {
                   id: 'vibe-sound-budz',
-                  name: 'Vibe Sound Budz',
+                  name: 'VibeUIJS Sound Budz',
                   price: 149,
                   desc: 'Wireless audio nodes with active sweat protection and smart tap arrays.',
                   rating: 4.8,
@@ -403,7 +403,7 @@ export default function Ecommerce01Page() {
                 },
                 {
                   id: 'vibe-sound-wave',
-                  name: 'Vibe Sound Wave Speaker',
+                  name: 'VibeUIJS Sound Wave Speaker',
                   price: 199,
                   desc: 'Portable Bluetooth driver with dual-chamber bass resonance, waterproof shell.',
                   rating: 4.7,
@@ -412,7 +412,7 @@ export default function Ecommerce01Page() {
                 },
                 {
                   id: 'vibe-studio-monitor',
-                  name: 'Vibe Active Monitor',
+                  name: 'VibeUIJS Active Monitor',
                   price: 499,
                   desc: 'Nearfield active studio speaker featuring 5-inch glass-fiber woofers.',
                   rating: 4.9,
@@ -501,7 +501,7 @@ export default function Ecommerce01Page() {
               {[
                 {
                   id: 'vibe-go-speaker',
-                  name: 'Vibe Go Speaker',
+                  name: 'VibeUIJS Go Speaker',
                   price: 79,
                   originalPrice: 99,
                   desc: 'Pocket-sized outdoor driver with punchy bass, 12-hour reserve, and loop strap.',
@@ -519,7 +519,7 @@ export default function Ecommerce01Page() {
                 },
                 {
                   id: 'vibe-charge-dock',
-                  name: 'Vibe Charge Node',
+                  name: 'VibeUIJS Charge Node',
                   price: 39,
                   originalPrice: 49,
                   desc: 'Dual magnetic wireless charging pad designed to top up headsets and earbuds.',
@@ -593,7 +593,7 @@ export default function Ecommerce01Page() {
                 <Mail className="h-5 w-5" />
               </div>
               <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-foreground">
-                Stay Tuned with Vibe Acoustics
+                Stay Tuned with VibeUIJS Acoustics
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Join our premium VIP acoustics list to receive priority product notifications, early access releases, and studio mixing guides direct to your inbox.

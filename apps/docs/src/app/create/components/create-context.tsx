@@ -171,7 +171,9 @@ export function CreateProvider({ children }: { children: React.ReactNode }) {
       if (candidate.includes('preset=')) {
         try {
           const parsedUrl = new URL(
-            candidate.startsWith('http') ? candidate : `https://vibe.ui${candidate.startsWith('/') ? '' : '/'}${candidate}`,
+            candidate.startsWith('http')
+              ? candidate
+              : `https://vibeuijs.com${candidate.startsWith('/') ? '' : '/'}${candidate}`,
           )
           candidate = parsedUrl.searchParams.get('preset') || candidate
         } catch {

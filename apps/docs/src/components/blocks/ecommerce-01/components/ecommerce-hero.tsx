@@ -78,7 +78,7 @@ export function EcommerceHero({
     setIsAdding(true)
     onAddToCart({
       id: `vibe-sound-pro-x-${selectedColor.id}-${selectedSize.toLowerCase()}`,
-      name: `Vibe Sound Pro X (${selectedColor.name})`,
+      name: `VibeUIJS Sound Pro X (${selectedColor.name})`,
       price: 299,
       color: selectedColor.name,
       size: selectedSize,
@@ -115,7 +115,7 @@ export function EcommerceHero({
                 </span>
               </h1>
               <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">
-                Elevate your daily acoustics with the all-new Vibe Sound Pro X. Crafted with precision layout nodes, interactive cancellation software, and 45-hour cloud playback.
+                Elevate your daily acoustics with the all-new VibeUIJS Sound Pro X. Crafted with precision layout nodes, interactive cancellation software, and 45-hour cloud playback.
               </p>
             </div>
 
@@ -215,7 +215,7 @@ export function EcommerceHero({
                 >
                   <img
                     src={selectedColor.image}
-                    alt="Vibe Sound Pro X Headphone"
+                    alt="VibeUIJS Sound Pro X Headphone"
                     className="h-full w-full max-h-[85%] sm:max-h-full sm:h-76 md:h-80 w-auto object-contain drop-shadow-2xl transition-transform duration-500 group-hover:scale-105"
                   />
                 </motion.div>
@@ -231,7 +231,7 @@ export function EcommerceHero({
                       onClick={() => router.push('/preview/ecommerce-02')}
                       className="text-lg sm:text-xl font-extrabold tracking-tight text-foreground hover:text-primary transition-colors cursor-pointer"
                     >
-                      Vibe Sound Pro X
+                      VibeUIJS Sound Pro X
                     </h3>
                     
                     {/* Stars and Ratings count */}

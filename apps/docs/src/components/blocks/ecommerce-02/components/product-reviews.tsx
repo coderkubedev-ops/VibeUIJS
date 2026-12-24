@@ -331,7 +331,7 @@ export function ProductReviews() {
         <DialogContent className="max-w-md bg-card border-border p-6 space-y-4 text-left">
           <DialogTitle className="text-lg font-bold text-foreground">Write a Review</DialogTitle>
           <DialogDescription className="text-xs text-foreground/80">
-            Share your thoughts and feedback on Vibe Sound Pro X with other audiophiles.
+            Share your thoughts and feedback on VibeUIJS Sound Pro X with other audiophiles.
           </DialogDescription>
 
           {submitSuccess ? (
