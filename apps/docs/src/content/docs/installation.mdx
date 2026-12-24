@@ -1,0 +1,135 @@
+# Installation & Setup
+
+Get started with **VibeUIJS** in your React or Next.js project. VibeUIJS is a copy-and-paste component collection built with Tailwind CSS, Radix UI, and Motion.
+
+<Callout type="info" title="Copy-and-Paste Architecture">
+  VibeUIJS copies component source files directly into your codebase with zero lock-in. Initialize and install components using our official CLI: <strong><code>npx vibeuijs</code></strong> (or import from <strong><code>@vibeuijs/ui</code></strong>).
+</Callout>
+
+---
+
+## ⚡ The 3-Step Quick Start
+
+If you already have a project with Tailwind CSS installed, getting started takes under a minute:
+
+<Steps>
+
+<Step title="1. Initialize VibeUIJS in Your Project">
+
+Run the CLI initializer in your project root:
+
+```bash
+npx vibeuijs@latest init
+```
+
+*What this does automatically:*
+- Detects TypeScript or JavaScript and maps your folder structure (e.g. `src/`).
+- Creates `@/lib/utils.ts` with the standard `cn()` class merging utility.
+- Injects VibeUIJS design tokens (HSL variables, glassmorphic utilities) into your global CSS (`globals.css` or `index.css`).
+- Installs base peer dependencies (`clsx`, `tailwind-merge`, `tailwind-variants`, `@radix-ui/react-slot`, `lucide-react`).
+
+<Callout type="tip" title="Non-Interactive Fast Setup">
+  To skip all interactive prompts and accept recommended defaults automatically, pass <code>--yes</code>:
+  <br />
+  <code>npx vibeuijs@latest init -y</code>
+</Callout>
+
+</Step>
+
+<Step title="2. Add the Components You Need">
+
+Add components directly into your codebase with automatic dependency resolution:
+
+```bash
+npx vibeuijs@latest add button card dialog
+```
+
+*What this does:*
+- Downloads the component code directly into `@/components/ui/` (e.g. `src/components/ui/button.tsx`).
+- Automatically resolves and installs any required Radix UI primitives or helper packages.
+- Leaves you with **100% code ownership** — no vendor lock-in, fully editable.
+
+</Step>
+
+<Step title="3. Import & Enjoy Multi-Theme Variants">
+
+Import the components anywhere in your application:
+
+```tsx
+import { Button } from "@/components/ui/button"
+
+export default function Demo() {
+  return (
+    <div className="flex flex-wrap gap-4 p-6">
+      <Button variant="default">Standard</Button>
+      <Button variant="glass">Glassmorphism</Button>
+      <Button variant="glow">Neon Glow</Button>
+      <Button variant="retro">Retro Card</Button>
+      <Button variant="cyberpunk">Cyberpunk</Button>
+    </div>
+  )
+}
+```
+
+</Step>
+
+</Steps>
+
+---
+
+## 🚀 Framework-Specific Setup
+
+Need guidance starting a brand-new project from scratch? Choose your stack:
+
+<FrameworkGrid>
+  <FrameworkCard
+    href="/docs/installation/next"
+    title="Next.js"
+    description="Full-stack Next.js 15 App Router setup with Tailwind CSS & TypeScript."
+    badge="Recommended"
+  />
+  <FrameworkCard
+    href="/docs/installation/vite"
+    title="Vite (React)"
+    description="Fast Single Page Application setup using Vite, React, and @tailwindcss/vite."
+    badge="Popular"
+  />
+  <FrameworkCard
+    href="/docs/installation/manual"
+    title="Manual Setup"
+    description="Manually configure CSS tokens, path aliases, and utilities without using the CLI."
+    badge="No CLI"
+  />
+</FrameworkGrid>
+
+---
+
+## 🛠️ CLI Command Reference
+
+The `vibeuijs` CLI comes with powerful developer tools:
+
+```bash
+# Add specific components
+npx vibeuijs add button card sheet
+
+# Launch interactive component picker
+npx vibeuijs add
+
+# Install all 94 components and application blocks at once
+npx vibeuijs add --all
+
+# List all available components from your terminal
+npx vibeuijs list
+
+# Inspect a component and its dependencies before adding
+npx vibeuijs info chat-01
+
+# Check for differences between local components and upstream registry
+npx vibeuijs diff button
+
+# Run diagnostics on Tailwind, CSS directives, and peer dependencies
+npx vibeuijs doctor
+
+# Upgrade installed components to latest upstream versions
+npx vibeuijs update --all
+```

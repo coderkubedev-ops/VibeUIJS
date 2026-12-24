@@ -1,0 +1,438 @@
+<p align="center">
+  <img src="https://img.shields.io/npm/v/vibeuijs.svg?style=for-the-badge&color=a855f7&labelColor=09090b&label=NPM" alt="npm version" />
+  <img src="https://img.shields.io/npm/dm/vibeuijs.svg?style=for-the-badge&color=6366f1&labelColor=09090b&label=Downloads" alt="downloads" />
+  <img src="https://img.shields.io/website?up_message=live&url=https%3A%2F%2Fvibeuijs.com&style=for-the-badge&color=10b981&labelColor=09090b&label=Docs" alt="docs" />
+  <img src="https://img.shields.io/github/license/coderkubedev-ops/VibeUIJS?style=for-the-badge&color=3b82f6&labelColor=09090b" alt="license" />
+</p>
+
+<br/>
+
+<h1 align="center">✦ VibeUIJS ✦</h1>
+
+<p align="center">
+  <strong>The modern React & Tailwind CSS component library featuring 110+ accessible UI primitives, animations, WebGL background shaders, and application blocks.</strong><br/>
+  Built with <b>React 19</b> · <b>TypeScript</b> · <b>Tailwind CSS v4</b> · <b>Radix UI</b>
+</p>
+
+<p align="center">
+  <a href="https://vibeuijs.com/"><b>📖 VibeUIJS Documentation</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://vibeuijs.com/docs/components"><b>🧩 110+ Components</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://vibeuijs.com/studio"><b>🎨 VibeUIJS Studio</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/coderkubedev-ops/VibeUIJS"><b>⭐ GitHub</b></a>
+</p>
+
+<br/>
+
+---
+
+## 💡 Why VibeUIJS?
+
+Most component libraries install into `node_modules` — you get **zero design control** and heavy bundle overhead.
+
+**VibeUIJS is different.** Components are installed **directly into your source code** via the CLI. You own every line, customize freely, and ship only what you use.
+
+| Feature              | VibeUIJS                                               | Traditional Libraries                    |
+| :------------------- | :---------------------------------------------------- | :--------------------------------------- |
+| **Components Count** | **110+ premium, production-ready**                    | Typically 15-20                          |
+| **Install Location** | Your local `src/components/ui/` folder                | Bundled inside `node_modules/`           |
+| **Customization**    | Full control — modify and customize the code directly | Override styles with wrapper css hacks   |
+| **Bundle Size**      | Minimal — only components you add are compiled        | Heavy — loads the entire package library |
+| **Theme Presets**    | **5 built-in** (Default, Glassmorphism, Retro, Glow, Cyberpunk) | Usually 1 theme                |
+| **Accessibility**    | Built on top of Radix UI primitives                   | Varies / Often lacking                   |
+
+<br/>
+
+---
+
+## ⚡ Quick Start
+
+Get up and running in **under 2 minutes**:
+
+1. **Initialize project layout & theme:**
+   ```bash
+   npx vibeuijs init
+   ```
+2. **Add a component:**
+   ```bash
+   npx vibeuijs add button
+   ```
+
+> 💡 **Tip:** Run `npx vibeuijs add` without any arguments to open the **interactive multi-select picker** to choose multiple components.
+
+<br/>
+
+---
+
+## 🚀 Full Setup Guide (A to Z)
+
+### Step 1 — Create a React + TypeScript Project
+
+```bash
+npx create-vite@latest my-vibe-app --template react-ts
+cd my-vibe-app
+npm install
+```
+
+### Step 2 — Install Tailwind CSS v4
+
+```bash
+npm add -D tailwindcss @tailwindcss/vite
+```
+
+Then add the Tailwind plugin to your `vite.config.ts`:
+
+```typescript
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+})
+```
+
+### Step 3 — Add VibeUIJS Components
+
+Pick individual components:
+
+```bash
+# Add a single component
+npx vibeuijs add button
+
+# Add another
+npx vibeuijs add switch
+```
+
+Or use the **interactive picker** to select multiple:
+
+```bash
+npx vibeuijs add
+```
+
+_The CLI auto-creates `src/components/ui/` and the shared utility helper at `src/lib/utils.ts`._
+
+### Step 4 — Install Peer Dependencies
+
+The CLI will instruct you exactly what to install. Common dependencies:
+
+```bash
+# Core utilities (always needed)
+npm add clsx tailwind-merge tailwind-variants @radix-ui/react-slot lucide-react
+
+# Radix primitives (install what your selected components need)
+npm add @radix-ui/react-accordion @radix-ui/react-alert-dialog \
+  @radix-ui/react-dialog @radix-ui/react-dropdown-menu \
+  @radix-ui/react-progress @radix-ui/react-radio-group \
+  @radix-ui/react-slider @radix-ui/react-toast \
+  @radix-ui/react-hover-card @radix-ui/react-popover \
+  @radix-ui/react-scroll-area @radix-ui/react-menubar
+```
+
+### Step 5 — Apply the Theme
+
+Replace the contents of `src/index.css` with the VibeUIJS theme variables:
+
+```css
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-background: #09090b;
+  --color-foreground: #fafafa;
+  --color-card: #09090b;
+  --color-card-foreground: #fafafa;
+  --color-popover: #09090b;
+  --color-popover-foreground: #fafafa;
+  --color-primary: #a855f7;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #27272a;
+  --color-secondary-foreground: #fafafa;
+  --color-muted: #18181b;
+  --color-muted-foreground: #a1a1aa;
+  --color-accent: #27272a;
+  --color-accent-foreground: #fafafa;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #fafafa;
+  --color-border: #27272a;
+  --color-input: #27272a;
+  --color-ring: #a855f7;
+  --radius: 0.75rem;
+}
+
+body {
+  background-color: #09090b;
+  color: #fafafa;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+```
+
+<br/>
+
+---
+
+## 📂 Project Structure
+
+After adding components, your project layout will look like this:
+
+```
+my-vibe-app/
+├── src/
+│   ├── components/
+│   │   └── ui/
+│   │       ├── button.tsx          ← VibeUIJS components
+│   │       ├── card.tsx
+│   │       ├── dialog.tsx
+│   │       ├── table.tsx
+│   │       ├── breadcrumb.tsx
+│   │       ├── pagination.tsx
+│   │       ├── toast.tsx
+│   │       ├── calendar.tsx
+│   │       ├── carousel.tsx
+│   │       ├── switch.tsx
+│   │       └── ...  (51 total)
+│   ├── lib/
+│   │   └── utils.ts                ← Class-merging utility (auto-created)
+│   ├── App.tsx
+│   └── index.css                   ← Theme config styles
+├── vite.config.ts
+└── package.json
+```
+
+<br/>
+
+---
+
+## 🧩 Components, Shaders & Application Blocks (119 Items)
+
+### 🎛️ Inputs & Controls (13)
+
+| Component        | Description                                              |                                 Docs                                  |
+| :--------------- | :------------------------------------------------------- | :-------------------------------------------------------------------: |
+| **Button**       | 10+ style presets — Glow, Retro, Glass, Outline, etc.    |    [View →](https://vibeuijs.com/docs/components/button)    |
+| **Input**        | Text fields with validation states and icon support      |    [View →](https://vibeuijs.com/docs/components/input)     |
+| **Textarea**     | Multi-line text areas with validation states             |   [View →](https://vibeuijs.com/docs/components/textarea)   |
+| **Checkbox**     | Responsive toggle list items                             |   [View →](https://vibeuijs.com/docs/components/checkbox)   |
+| **Switch**       | Animated toggle switches with 4 visual presets           |    [View →](https://vibeuijs.com/docs/components/switch)    |
+| **Slider**       | Smooth range inputs with tooltip preview                 |    [View →](https://vibeuijs.com/docs/components/slider)    |
+| **Radio Group**  | Single-choice selection with styled indicators           | [View →](https://vibeuijs.com/docs/components/radio-group)  |
+| **Select**       | Custom styled select dropdowns                           |    [View →](https://vibeuijs.com/docs/components/select)    |
+| **Multi-Select** | Multi-value select with tags and search                  | [View →](https://vibeuijs.com/docs/components/multi-select) |
+| **Input OTP**    | Access code inputs with focus loops and cursor lines     |  [View →](https://vibeuijs.com/docs/components/input-otp)   |
+| **Toggle**       | Two-state toggle buttons with icon configurations        |    [View →](https://vibeuijs.com/docs/components/toggle)    |
+| **Uploader**     | Drag-and-drop dropzone uploader with file state previews |   [View →](https://vibeuijs.com/docs/components/uploader)   |
+| **Command**      | Command palette / search interface                       |   [View →](https://vibeuijs.com/docs/components/command)    |
+
+### 📐 Layout & Structure (10)
+
+| Component        | Description                                                      |                                 Docs                                  |
+| :--------------- | :--------------------------------------------------------------- | :-------------------------------------------------------------------: |
+| **Card**         | Glass containers with backdrop filters and border effects        |     [View →](https://vibeuijs.com/docs/components/card)     |
+| **Accordion**    | Collapsible content sections with smooth animations              |  [View →](https://vibeuijs.com/docs/components/accordion)   |
+| **Tabs**         | Seamless sliding tab views with animated indicator               |     [View →](https://vibeuijs.com/docs/components/tabs)     |
+| **Table**        | Data tables with glass variants, sortable headers & striped rows |    [View →](https://vibeuijs.com/docs/components/table)     |
+| **Separator**    | Visual content dividers (horizontal & vertical)                  |  [View →](https://vibeuijs.com/docs/components/separator)   |
+| **Label**        | Accessible form-control labels                                   |    [View →](https://vibeuijs.com/docs/components/label)     |
+| **Scroll Area**  | Custom scrollbars with smooth overflow scrolling                 | [View →](https://vibeuijs.com/docs/components/scroll-area)  |
+| **Aspect Ratio** | Fixed size ratios for pictures and visual blocks                 | [View →](https://vibeuijs.com/docs/components/aspect-ratio) |
+| **Collapsible**  | Accordion style expanders for hidden details                     | [View →](https://vibeuijs.com/docs/components/collapsible)  |
+| **Layout Shell** | Grid layouts with interactive sidebars and headers               | [View →](https://vibeuijs.com/docs/components/layout-shell) |
+
+### 🪟 Overlays & Dialogs (7)
+
+| Component         | Description                                |                                  Docs                                  |
+| :---------------- | :----------------------------------------- | :--------------------------------------------------------------------: |
+| **Dialog**        | Modal overlay boxes with backdrop blur     |    [View →](https://vibeuijs.com/docs/components/dialog)     |
+| **Alert Dialog**  | Confirmation dialogs for critical actions  | [View →](https://vibeuijs.com/docs/components/alert-dialog)  |
+| **Drawer**        | Slide-in panel overlays from any edge      |    [View →](https://vibeuijs.com/docs/components/drawer)     |
+| **Dropdown Menu** | Contextual menus with keyboard navigation  | [View →](https://vibeuijs.com/docs/components/dropdown-menu) |
+| **Popover**       | Floating panels anchored to triggers       |    [View →](https://vibeuijs.com/docs/components/popover)    |
+| **Hover Card**    | Rich hover previews with metadata          |  [View →](https://vibeuijs.com/docs/components/hover-card)   |
+| **Menubar**       | Top horizontal menus for layout navigation |    [View →](https://vibeuijs.com/docs/components/menubar)    |
+
+### 🔔 Feedback & Status (11)
+
+| Component    | Description                                        |                               Docs                                |
+| :----------- | :------------------------------------------------- | :---------------------------------------------------------------: |
+| **Progress** | Animated progress bars with gradient indicators    | [View →](https://vibeuijs.com/docs/components/progress) |
+| **Skeleton** | Content loading placeholders with shimmer effects  | [View →](https://vibeuijs.com/docs/components/skeleton) |
+| **Badge**    | Status indicators with glow and preset variations  |  [View →](https://vibeuijs.com/docs/components/badge)   |
+| **Alert**    | Callout messages with severity states              |  [View →](https://vibeuijs.com/docs/components/alert)   |
+| **Tooltip**  | Hover informational overlays                       | [View →](https://vibeuijs.com/docs/components/tooltip)  |
+| **Toast**    | Notification toasts with actions and swipe dismiss |  [View →](https://vibeuijs.com/docs/components/toast)   |
+| **Calendar** | Date picker calendar with range and day states     | [View →](https://vibeuijs.com/docs/components/calendar) |
+| **Kbd**      | Inline keyboard shortcut indicators                |   [View →](https://vibeuijs.com/docs/components/kbd)    |
+| **Marker**   | Highlighting triggers for alerts and search scopes |  [View →](https://vibeuijs.com/docs/components/marker)  |
+| **Message**  | Chat notification bubbles and messages             | [View →](https://vibeuijs.com/docs/components/message)  |
+| **Spinner**  | Shimmer loaders and spinner indicator icons        | [View →](https://vibeuijs.com/docs/components/spinner)  |
+
+### 📊 Data Display & Navigation (10)
+
+| Component            | Description                                                |                                   Docs                                    |
+| :------------------- | :--------------------------------------------------------- | :-----------------------------------------------------------------------: |
+| **Avatar**           | User avatars with glow rings and initial fallbacks         |      [View →](https://vibeuijs.com/docs/components/avatar)      |
+| **Breadcrumb**       | Responsive navigation breadcrumbs with separators          |    [View →](https://vibeuijs.com/docs/components/breadcrumb)    |
+| **Pagination**       | Page navigation with active states and ellipsis            |    [View →](https://vibeuijs.com/docs/components/pagination)    |
+| **Carousel**         | Slide carousels with autoplay and navigation               |     [View →](https://vibeuijs.com/docs/components/carousel)     |
+| **Infinite Scroll**  | Scroll loaders with pagination and dynamic checks          | [View →](https://vibeuijs.com/docs/components/infinite-scroll)  |
+| **Item**             | Configurable catalog or items lists layouts                |       [View →](https://vibeuijs.com/docs/components/item)       |
+| **Marquee**          | Sliding logo walls and loop marquees                       |     [View →](https://vibeuijs.com/docs/components/marquee)      |
+| **Message Scroller** | Container streams with message history listings            | [View →](https://vibeuijs.com/docs/components/message-scroller) |
+| **Text Glitch**      | Animated title headers with cyber glitch effects           |   [View →](https://vibeuijs.com/docs/components/text-glitch)    |
+| **Theme Switcher**   | Toggles resolving dark/light settings across layout frames |  [View →](https://vibeuijs.com/docs/components/theme-switcher)  |
+
+### 🧩 Full Application Blocks (8)
+
+| Block                  | Description                                                      |                                  Docs                                  |
+| :--------------------- | :--------------------------------------------------------------- | :--------------------------------------------------------------------: |
+| **Pricing 01**         | SaaS tiered pricing table with currency switcher & checkout      |     [View →](https://vibeuijs.com/docs/blocks/pricing-01)     |
+| **Kanban 01**          | Agile sprint board with swimlanes, subtasks & sprint analytics   |     [View →](https://vibeuijs.com/docs/blocks/kanban-01)      |
+| **Dashboard 01**       | Admin dashboard with lifecycle metrics & data table drawer       |    [View →](https://vibeuijs.com/docs/blocks/dashboard-01)    |
+| **E-commerce 01**      | Modern storefront with shopping bag sheet & responsive catalog   |    [View →](https://vibeuijs.com/docs/blocks/ecommerce-01)    |
+| **E-commerce 02**      | Minimalist product grid with category filters & review modal     |    [View →](https://vibeuijs.com/docs/blocks/ecommerce-02)    |
+| **Chat 01**            | AI chat workspace with prompt chips, streaming UI & composer     |       [View →](https://vibeuijs.com/docs/blocks/chat-01)       |
+| **Auth 01**            | Glassmorphism authentication with social logins & form validation|       [View →](https://vibeuijs.com/docs/blocks/auth-01)       |
+| **Crypto Glass 01**    | Dark-mode DeFi portfolio tracker with live market charts         |   [View →](https://vibeuijs.com/docs/blocks/crypto-glass-01)   |
+
+### 🌌 WebGL Background Shaders (5)
+
+| Shader             | Description                                                  |                                  Docs                                  |
+| :----------------- | :----------------------------------------------------------- | :--------------------------------------------------------------------: |
+| **Light Tunnel**   | Hyperspace ray-marched warp tunnel shader                    |  [View →](https://vibeuijs.com/docs/backgrounds/light-tunnel)   |
+| **Lightfall**      | Ambient cyber digital rain with falling glowing particles    |    [View →](https://vibeuijs.com/docs/backgrounds/lightfall)   |
+| **Scanner**        | Tron-style holographic glowing grid horizon                  |     [View →](https://vibeuijs.com/docs/backgrounds/scanner)     |
+| **Sliced Waves**   | Smooth ribbon waves with custom gradient amplitudes          |   [View →](https://vibeuijs.com/docs/backgrounds/sliced-waves)  |
+| **Web Threads**    | Intertwined neon laser lines with reactive mouse deflection  |   [View →](https://vibeuijs.com/docs/backgrounds/web-threads)   |
+
+<br/>
+
+---
+
+## 🎨 4 Visual Presets
+
+Every component supports **4 built-in visual themes** you can toggle with a single `variant` prop:
+
+- `default` — Clean, minimal typography layout
+- `glass` — Frosted glassmorphism saturation with high backdrop blur
+- `retro` — Warm neobrutalism aesthetics with hard shadows and borders
+- `glow` — Neon-lit with color shadow glow aura animations
+
+```tsx
+import { Button } from './components/ui/button'
+import { Switch } from './components/ui/switch'
+import { Card } from './components/ui/card'
+
+export default function Example() {
+  return (
+    <>
+      <Button variant="glow">Neon Button</Button>
+      <Switch variant="glass" />
+      <Card variant="retro">Retro Card</Card>
+    </>
+  )
+}
+```
+
+<br/>
+
+---
+
+## 🔧 CLI Reference
+
+### 1. `init` — Project setup
+
+Initialize the workspace theme configuration and utils helper.
+
+```bash
+npx vibeuijs init [options]
+```
+
+**Options:**
+
+- `-y, --yes` — Skip interactive prompts and write default config paths (`./src/components/ui`, `./src/lib/utils.ts`, and auto-detected CSS file).
+
+---
+
+### 2. `add` — Install components
+
+Add one or more VibeUIJS components to your project.
+
+```bash
+npx vibeuijs add [components...] [options]
+```
+
+**Arguments:**
+
+- `components` — Component name(s) to add (e.g. `button`, `switch`). Omit to open the interactive picker.
+
+**Options:**
+
+- `-y, --yes` — Skip interactive installation prompts.
+
+<br/>
+
+---
+
+## ❓ Troubleshooting
+
+<details>
+<summary><b>TypeScript: Unused variable warnings in component files</b></summary>
+<br/>
+Some components may generate unused-parameter warnings (e.g., `context` in `avatar.tsx`). Make sure you're using the latest CLI version which resolves these:
+
+```bash
+npx vibeuijs@latest add avatar
+```
+
+</details>
+
+<details>
+<summary><b>TypeScript: Cannot find namespace 'NodeJS'</b></summary>
+<br/>
+If you see `Cannot find namespace 'NodeJS'` errors related to timer types (e.g., in `tooltip.tsx`), change the type annotation to:
+
+```typescript
+// Before
+let timer: NodeJS.Timeout
+
+// After
+let timer: ReturnType<typeof setTimeout>
+```
+
+</details>
+
+<details>
+<summary><b>Components not styled correctly</b></summary>
+<br/>
+Make sure you've:
+1. Applied the theme CSS in `src/index.css` (see [Step 5](#step-5--apply-the-theme))
+2. Installed `tailwindcss` v4 and the `@tailwindcss/vite` plugin
+3. Added the Tailwind plugin to your `vite.config.ts`
+</details>
+
+<details>
+<summary><b>Import path errors after install</b></summary>
+<br/>
+The CLI automatically calculates relative import paths. If you changed the install directories, verify that the import in your component files points to the correct `utils.ts` location:
+
+```typescript
+// Should match your actual file structure
+import { cn } from '../../lib/utils'
+```
+
+</details>
+
+<br/>
+
+---
+
+## 📄 License
+
+MIT © [VibeUIJS](https://github.com/coderkubedev-ops/VibeUIJS)
+
+<br/>
+
+<p align="center">
+  <b>Built with ♥ for developers who care about design.</b><br/>
+  <a href="https://vibeuijs.com/">Documentation</a> · <a href="https://github.com/coderkubedev-ops/VibeUIJS">GitHub</a> · <a href="https://www.npmjs.com/package/vibeuijs">npm</a>
+</p>

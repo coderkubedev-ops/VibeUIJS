@@ -1,0 +1,2290 @@
+[
+  {
+    "name": "accordion",
+    "title": "Accordion",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "accordion.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-accordion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "alert-dialog",
+    "title": "Alert Dialog",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "alert-dialog.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-alert-dialog"
+    ],
+    "registryDependencies": [
+      "utils",
+      "button"
+    ]
+  },
+  {
+    "name": "alert",
+    "title": "Alert",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "alert.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "animated-beam",
+    "title": "Animated Beam",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "animated-beam.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "animated-gradient-text",
+    "title": "Animated Gradient Text",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "animated-gradient-text.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "animated-list",
+    "title": "Animated List",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "animated-list.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "animated-shiny-text",
+    "title": "Animated Shiny Text",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "animated-shiny-text.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "aspect-ratio",
+    "title": "Aspect Ratio",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "aspect-ratio.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "aurora-text",
+    "title": "Aurora Text",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "aurora-text.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "avatar",
+    "title": "Avatar",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "avatar.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-avatar"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "badge",
+    "title": "Badge",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "badge.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-slot"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "bento-grid",
+    "title": "Bento Grid",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "bento-grid.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react",
+      "@radix-ui/react-slot"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "blur-fade",
+    "title": "Blur Fade",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "blur-fade.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "border-beam",
+    "title": "Border Beam",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "border-beam.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-slot"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "breadcrumb",
+    "title": "Breadcrumb",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "breadcrumb.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-slot",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "button-group",
+    "title": "Button Group",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "button-group.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils",
+      "button"
+    ]
+  },
+  {
+    "name": "button",
+    "title": "Button",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "button.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-slot"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "calendar",
+    "title": "Calendar",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "calendar.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "react-day-picker",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils",
+      "button"
+    ]
+  },
+  {
+    "name": "card",
+    "title": "Card",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "card.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-slot"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "carousel",
+    "title": "Carousel",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "carousel.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "embla-carousel-react",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils",
+      "button"
+    ]
+  },
+  {
+    "name": "chart",
+    "title": "Chart",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "chart.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "checkbox",
+    "title": "Checkbox",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "checkbox.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-checkbox",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "collapsible",
+    "title": "Collapsible",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "collapsible.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-collapsible"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "combobox",
+    "title": "Combobox",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "combobox.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils",
+      "button",
+      "popover"
+    ]
+  },
+  {
+    "name": "comic-text",
+    "title": "Comic Text",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "comic-text.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "command",
+    "title": "Command",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "command.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "cmdk",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils",
+      "dialog"
+    ]
+  },
+  {
+    "name": "context-menu",
+    "title": "Context Menu",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "context-menu.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-context-menu",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "dashboard-02",
+    "title": "Dashboard 02",
+    "type": "registry:block",
+    "category": "blocks",
+    "files": [
+      "dashboard-02.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils",
+      "avatar",
+      "badge",
+      "button",
+      "card",
+      "input",
+      "drawer"
+    ]
+  },
+  {
+    "name": "date-picker",
+    "title": "Date Picker",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "date-picker.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "date-fns",
+      "lucide-react",
+      "react-day-picker"
+    ],
+    "registryDependencies": [
+      "utils",
+      "button",
+      "calendar",
+      "popover"
+    ]
+  },
+  {
+    "name": "dia-text-reveal",
+    "title": "Dia Text Reveal",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "dia-text-reveal.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "dialog",
+    "title": "Dialog",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "dialog.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-dialog",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "dock",
+    "title": "Dock",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "dock.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "dot-pattern",
+    "title": "Dot Pattern",
+    "type": "registry:ui",
+    "category": "backgrounds",
+    "files": [
+      "dot-pattern.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "drawer",
+    "title": "Drawer",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "drawer.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "vaul"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "dropdown-menu",
+    "title": "Dropdown Menu",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "dropdown-menu.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-dropdown-menu",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "empty",
+    "title": "Empty",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "empty.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "field",
+    "title": "Field",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "field.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils",
+      "label",
+      "separator"
+    ]
+  },
+  {
+    "name": "file-tree",
+    "title": "File Tree",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "file-tree.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-accordion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils",
+      "button",
+      "scroll-area"
+    ]
+  },
+  {
+    "name": "form",
+    "title": "Form",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "form.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-slot",
+      "react-hook-form"
+    ],
+    "registryDependencies": [
+      "utils",
+      "label"
+    ]
+  },
+  {
+    "name": "grid-pattern",
+    "title": "Grid Pattern",
+    "type": "registry:ui",
+    "category": "backgrounds",
+    "files": [
+      "grid-pattern.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "hover-card",
+    "title": "Hover Card",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "hover-card.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-hover-card"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "hyper-text",
+    "title": "Hyper Text",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "hyper-text.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "infinite-scroll",
+    "title": "Infinite Scroll",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "infinite-scroll.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "input-group",
+    "title": "Input Group",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "input-group.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils",
+      "button",
+      "input",
+      "textarea"
+    ]
+  },
+  {
+    "name": "input-otp",
+    "title": "Input Otp",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "input-otp.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "input-otp"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "input",
+    "title": "Input",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "input.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "iphone",
+    "title": "Iphone",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "iphone.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "item",
+    "title": "Item",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "item.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-slot"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "kbd",
+    "title": "Kbd",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "kbd.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-slot"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "kinetic-text",
+    "title": "Kinetic Text",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "kinetic-text.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "label",
+    "title": "Label",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "label.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-label"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "layout-shell",
+    "title": "Layout Shell",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "layout-shell.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "light-tunnel",
+    "title": "Light Tunnel",
+    "type": "registry:ui",
+    "category": "backgrounds",
+    "files": [
+      "light-tunnel.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "ogl"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "lightfall",
+    "title": "Lightfall",
+    "type": "registry:ui",
+    "category": "backgrounds",
+    "files": [
+      "lightfall.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "ogl"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "line-shadow-text",
+    "title": "Line Shadow Text",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "line-shadow-text.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "magic-card",
+    "title": "Magic Card",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "magic-card.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "marker",
+    "title": "Marker",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "marker.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-slot"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "marquee",
+    "title": "Marquee",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "marquee.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "menubar",
+    "title": "Menubar",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "menubar.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-menubar",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "message-scroller",
+    "title": "Message Scroller",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "message-scroller.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils",
+      "button"
+    ]
+  },
+  {
+    "name": "message",
+    "title": "Message",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "message.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "meteors",
+    "title": "Meteors",
+    "type": "registry:ui",
+    "category": "backgrounds",
+    "files": [
+      "meteors.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "morphing-text",
+    "title": "Morphing Text",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "morphing-text.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "multi-select",
+    "title": "Multi Select",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "multi-select.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "native-select",
+    "title": "Native Select",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "native-select.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "navigation-menu",
+    "title": "Navigation Menu",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "navigation-menu.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-slot",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "number-ticker",
+    "title": "Number Ticker",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "number-ticker.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "orbiting-circles",
+    "title": "Orbiting Circles",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "orbiting-circles.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "pagination",
+    "title": "Pagination",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "pagination.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils",
+      "button"
+    ]
+  },
+  {
+    "name": "particles",
+    "title": "Particles",
+    "type": "registry:ui",
+    "category": "backgrounds",
+    "files": [
+      "particles.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "popover",
+    "title": "Popover",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "popover.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-popover"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "progress",
+    "title": "Progress",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "progress.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-progress"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "radio-group",
+    "title": "Radio Group",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "radio-group.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-radio-group"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "resizable",
+    "title": "Resizable",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "resizable.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react",
+      "react-resizable-panels"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "safari",
+    "title": "Safari",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "safari.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "scanner",
+    "title": "Scanner",
+    "type": "registry:ui",
+    "category": "backgrounds",
+    "files": [
+      "scanner.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "ogl"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "scroll-area",
+    "title": "Scroll Area",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "scroll-area.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-scroll-area"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "scroll-based-velocity",
+    "title": "Scroll Based Velocity",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "scroll-based-velocity.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "select",
+    "title": "Select",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "select.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-select",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "separator",
+    "title": "Separator",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "separator.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-slot"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "sheet",
+    "title": "Sheet",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "sheet.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-dialog",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "shimmer-button",
+    "title": "Shimmer Button",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "shimmer-button.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "shine-border",
+    "title": "Shine Border",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "shine-border.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "sidebar",
+    "title": "Sidebar",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "sidebar.tsx",
+      "hooks/use-mobile.ts"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react",
+      "@radix-ui/react-slot"
+    ],
+    "registryDependencies": [
+      "utils",
+      "button",
+      "input",
+      "separator",
+      "drawer",
+      "skeleton",
+      "tooltip"
+    ]
+  },
+  {
+    "name": "skeleton",
+    "title": "Skeleton",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "skeleton.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "sliced-waves",
+    "title": "Sliced Waves",
+    "type": "registry:ui",
+    "category": "backgrounds",
+    "files": [
+      "sliced-waves.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "ogl"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "slider",
+    "title": "Slider",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "slider.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-slider"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "sonner",
+    "title": "Sonner",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "sonner.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "sparkles-text",
+    "title": "Sparkles Text",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "sparkles-text.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "spinner",
+    "title": "Spinner",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "spinner.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "spinning-text",
+    "title": "Spinning Text",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "spinning-text.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "spotlight-card",
+    "title": "Spotlight Card",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "spotlight-card.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-slot"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "switch",
+    "title": "Switch",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "switch.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-switch"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "table",
+    "title": "Table",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "table.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "tabs",
+    "title": "Tabs",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "tabs.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "terminal",
+    "title": "Terminal",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "terminal.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "text-3d-flip",
+    "title": "Text 3d Flip",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "text-3d-flip.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "text-animate",
+    "title": "Text Animate",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "text-animate.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "text-glitch",
+    "title": "Text Glitch",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "text-glitch.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "text-reveal",
+    "title": "Text Reveal",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "text-reveal.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "textarea",
+    "title": "Textarea",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "textarea.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "theme-switcher",
+    "title": "Theme Switcher",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "theme-switcher.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils",
+      "dropdown-menu"
+    ]
+  },
+  {
+    "name": "toast",
+    "title": "Toast",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "toast.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-toast",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "toggle-group",
+    "title": "Toggle Group",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "toggle-group.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "toggle",
+    "title": "Toggle",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "toggle.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-toggle"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "tooltip",
+    "title": "Tooltip",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "tooltip.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-tooltip"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "typing-animation",
+    "title": "Typing Animation",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "typing-animation.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "uploader",
+    "title": "Uploader",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "uploader.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils",
+      "progress",
+      "badge"
+    ]
+  },
+  {
+    "name": "video-text",
+    "title": "Video Text",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "video-text.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "web-threads",
+    "title": "Web Threads",
+    "type": "registry:ui",
+    "category": "backgrounds",
+    "files": [
+      "web-threads.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "ogl"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "word-rotate",
+    "title": "Word Rotate",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "word-rotate.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "auth-01",
+    "title": "Auth 01",
+    "type": "registry:block",
+    "category": "blocks",
+    "files": [
+      "auth-01/components/forgot-password-form.tsx",
+      "auth-01/components/login-form.tsx",
+      "auth-01/components/register-form.tsx",
+      "auth-01/components/reset-password-form.tsx",
+      "auth-01/page.tsx"
+    ],
+    "dependencies": [
+      "@hookform/resolvers",
+      "clsx",
+      "lucide-react",
+      "motion",
+      "react-hook-form",
+      "tailwind-merge",
+      "tailwind-variants",
+      "zod"
+    ],
+    "registryDependencies": [
+      "button",
+      "card",
+      "checkbox",
+      "form",
+      "input",
+      "utils"
+    ]
+  },
+  {
+    "name": "chat-01",
+    "title": "Chat 01",
+    "type": "registry:block",
+    "category": "blocks",
+    "files": [
+      "chat-01/components/chat-composer.tsx",
+      "chat-01/components/chat-message-item.tsx",
+      "chat-01/components/chat-sidebar.tsx",
+      "chat-01/components/chat-welcome.tsx",
+      "chat-01/page.tsx"
+    ],
+    "dependencies": [
+      "clsx",
+      "lucide-react",
+      "motion",
+      "prism-react-renderer",
+      "tailwind-merge",
+      "tailwind-variants"
+    ],
+    "registryDependencies": [
+      "avatar",
+      "button",
+      "card",
+      "dropdown-menu",
+      "scroll-area",
+      "separator",
+      "sheet",
+      "textarea",
+      "tooltip",
+      "utils"
+    ]
+  },
+  {
+    "name": "crypto-glass-01",
+    "title": "Crypto Glass 01",
+    "type": "registry:block",
+    "category": "blocks",
+    "files": [
+      "crypto-glass-01/AssetsRatesView.tsx",
+      "crypto-glass-01/DashboardView.tsx",
+      "crypto-glass-01/InstantSwapView.tsx",
+      "crypto-glass-01/page.tsx",
+      "crypto-glass-01/SettingsDrawer.tsx",
+      "crypto-glass-01/Sidebar.tsx",
+      "crypto-glass-01/YieldStakingView.tsx"
+    ],
+    "dependencies": [
+      "clsx",
+      "lucide-react",
+      "tailwind-merge",
+      "tailwind-variants"
+    ],
+    "registryDependencies": [
+      "badge",
+      "button",
+      "card",
+      "input",
+      "select",
+      "slider",
+      "switch",
+      "table",
+      "utils"
+    ]
+  },
+  {
+    "name": "dashboard-01",
+    "title": "Dashboard 01",
+    "type": "registry:block",
+    "category": "blocks",
+    "files": [
+      "dashboard-01/components/app-sidebar.tsx",
+      "dashboard-01/components/chart-analytics.tsx",
+      "dashboard-01/components/chart-area-interactive.tsx",
+      "dashboard-01/components/data-table-analytics.tsx",
+      "dashboard-01/components/data-table.tsx",
+      "dashboard-01/components/lifecycle-directory.tsx",
+      "dashboard-01/components/profile-directory.tsx",
+      "dashboard-01/components/projects-directory.tsx",
+      "dashboard-01/components/team-directory.tsx",
+      "dashboard-01/page.tsx"
+    ],
+    "dependencies": [
+      "clsx",
+      "lucide-react",
+      "tailwind-merge",
+      "tailwind-variants"
+    ],
+    "registryDependencies": [
+      "avatar",
+      "badge",
+      "button",
+      "card",
+      "checkbox",
+      "collapsible",
+      "dialog",
+      "drawer",
+      "dropdown-menu",
+      "input",
+      "progress",
+      "select",
+      "sidebar",
+      "table",
+      "uploader",
+      "utils"
+    ]
+  },
+  {
+    "name": "ecommerce-01",
+    "title": "Ecommerce 01",
+    "type": "registry:block",
+    "category": "blocks",
+    "files": [
+      "ecommerce-01/components/ecommerce-footer.tsx",
+      "ecommerce-01/components/ecommerce-hero.tsx",
+      "ecommerce-01/components/ecommerce-navbar.tsx",
+      "ecommerce-01/page.tsx"
+    ],
+    "dependencies": [
+      "clsx",
+      "lucide-react",
+      "motion",
+      "tailwind-merge",
+      "tailwind-variants"
+    ],
+    "registryDependencies": [
+      "avatar",
+      "badge",
+      "blur-fade",
+      "button",
+      "card",
+      "dialog",
+      "dropdown-menu",
+      "input",
+      "sheet",
+      "tooltip",
+      "utils"
+    ]
+  },
+  {
+    "name": "ecommerce-02",
+    "title": "Ecommerce 02",
+    "type": "registry:block",
+    "category": "blocks",
+    "files": [
+      "ecommerce-02/components/product-gallery.tsx",
+      "ecommerce-02/components/product-info.tsx",
+      "ecommerce-02/components/product-reviews.tsx",
+      "ecommerce-02/page.tsx"
+    ],
+    "dependencies": [
+      "clsx",
+      "lucide-react",
+      "tailwind-merge",
+      "tailwind-variants"
+    ],
+    "registryDependencies": [
+      "accordion",
+      "avatar",
+      "badge",
+      "blur-fade",
+      "button",
+      "card",
+      "dialog",
+      "ecommerce-01",
+      "input",
+      "label",
+      "textarea",
+      "utils"
+    ]
+  },
+  {
+    "name": "kanban-01",
+    "title": "Kanban 01",
+    "type": "registry:block",
+    "category": "blocks",
+    "files": [
+      "kanban-01/page.tsx"
+    ],
+    "dependencies": [
+      "clsx",
+      "lucide-react",
+      "react-hook-form",
+      "tailwind-merge",
+      "tailwind-variants"
+    ],
+    "registryDependencies": [
+      "avatar",
+      "badge",
+      "button",
+      "card",
+      "checkbox",
+      "dialog",
+      "dropdown-menu",
+      "form",
+      "input",
+      "progress",
+      "select",
+      "separator",
+      "sheet",
+      "tabs",
+      "textarea",
+      "tooltip",
+      "utils"
+    ]
+  },
+  {
+    "name": "pricing-01",
+    "title": "Pricing 01",
+    "type": "registry:block",
+    "category": "blocks",
+    "files": [
+      "pricing-01/page.tsx"
+    ],
+    "dependencies": [
+      "clsx",
+      "lucide-react",
+      "tailwind-merge",
+      "tailwind-variants"
+    ],
+    "registryDependencies": [
+      "accordion",
+      "badge",
+      "button",
+      "card",
+      "input",
+      "sheet",
+      "switch",
+      "table",
+      "tooltip",
+      "utils"
+    ]
+  }
+]

@@ -1,0 +1,173 @@
+# CLI Reference
+
+Use the `vibeuijs` CLI to quickly initialize themes, scaffold utilities, list registry items, and add components directly into your project.
+
+<Callout type="info" title="Zero Configuration">
+  The CLI automatically detects your package manager (pnpm, npm, yarn, or bun), project language (TypeScript or JavaScript), and framework directory structure (`src/` vs root).
+</Callout>
+
+---
+
+## Commands
+
+### `init`
+
+Initialize VibeUIJS configurations, stylesheet themes, and workspace paths in your project:
+
+```bash
+npx vibeuijs@latest init
+```
+
+#### Flags
+
+- `-y, --yes`: Skip confirmation prompts and use default detected paths (`@/components/ui`, `@/lib/utils`, theme CSS).
+
+---
+
+### `add`
+
+Add individual or multiple components to your project on demand. The CLI automatically resolves and installs subcomponent dependencies (for instance, adding `button-group` will also install `button`).
+
+```bash
+npx vibeuijs@latest add button card dialog
+```
+
+If run without arguments, the CLI launches an **interactive multi-select prompt**:
+
+```bash
+npx vibeuijs@latest add
+```
+
+#### Flags
+
+- `-y, --yes`: Skip interactive confirmation prompts and install using detected defaults.
+- `-o, --overwrite`: Overwrite existing local component files with the latest registry code.
+- `-a, --all`: Install all 94 components, animations, backgrounds, and blocks at once.
+
+---
+
+### `list`
+
+Explore all available components, animations, canvas backgrounds, and template blocks directly in your terminal:
+
+```bash
+npx vibeuijs@latest list
+```
+
+#### Flags
+
+- `-c, --category <category>`: Filter components by category (`components`, `animations`, `backgrounds`, `blocks`).
+- `-s, --search <term>`: Search components by name, dependency, or keyword.
+
+```bash
+# Filter only canvas backgrounds
+npx vibeuijs@latest list --category backgrounds
+
+# Search for animation components
+npx vibeuijs@latest list --search text
+```
+
+---
+
+### `info`
+
+Inspect detailed metadata for any component, including category, source files, registry dependencies, and required npm packages:
+
+```bash
+npx vibeuijs@latest info button-group
+```
+
+Output:
+```text
+button-group
+  Category:              components
+  Files:                 button-group.tsx
+  Registry Dependencies: button
+  NPM Dependencies:      tailwind-variants, clsx, tailwind-merge
+
+  Installation:
+    npx vibeuijs add button-group
+```
+
+---
+
+### `diff`
+
+Compare your local component implementation against the official remote registry version:
+
+```bash
+# Diff all installed components
+npx vibeuijs@latest diff
+
+# Diff a specific component
+npx vibeuijs@latest diff button
+```
+
+If differences are detected, you can view a line-by-line diff or choose to update your local component.
+
+---
+
+### `doctor`
+
+Run automated project diagnostics to inspect your Node environment, package manager, Tailwind CSS version, CSS directives, and required peer dependencies:
+
+```bash
+npx vibeuijs@latest doctor
+```
+
+Output:
+```text
+Running VibeUIJS Project Diagnostics...
+
+  ✓ Node.js runtime (v20.10.0) is compatible (>= 18 required)
+  ✓ Package manager detected: pnpm
+  ✓ components.json found and component path verified (./src/components/ui)
+  ✓ Tailwind CSS v4 detected
+  ✓ Tailwind v4 directives correctly configured in src/app/globals.css
+  ✓ All core utility dependencies present (clsx, tailwind-merge, tailwind-variants, lucide-react)
+  ✓ Found 14 installed component(s) in src/components/ui
+
+Diagnostics Result: Healthy (5/5 checks passed)
+  Your project is perfectly configured for VibeUIJS components!
+```
+
+---
+
+### `update`
+
+Batch update installed components to their latest upstream registry versions with interactive multi-select or one-click `--all`:
+
+```bash
+# Interactively select which outdated components to upgrade
+npx vibeuijs@latest update
+
+# Update specific components directly
+npx vibeuijs@latest update button card dialog
+
+# Upgrade all installed components without prompts
+npx vibeuijs@latest update --all
+```
+
+#### Flags
+
+- `-a, --all`: Update all installed components without interactive confirmation.
+- `-y, --yes`: Skip confirmation prompts and automatically install newly introduced dependencies.
+
+---
+
+## `components.json` Configuration
+
+When `npx vibeuijs init` runs, it creates or updates `components.json` in your project root:
+
+```json
+{
+  "language": "typescript",
+  "paths": {
+    "components": "./src/components/ui",
+    "utils": "./src/lib/utils.ts",
+    "css": "./src/app/globals.css"
+  }
+}
+```
+
+The CLI also natively honors standard shadcn `components.json` alias schemas (`aliases.components`, `aliases.ui`, `aliases.utils`, and `tailwind.css`).

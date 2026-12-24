@@ -1,0 +1,495 @@
+# Progress
+
+An indicator that displays the progress status of a task, typically represented as a progress bar or circle.
+
+## Preview
+
+<ComponentPreview>
+  <ProgressDemoBasic />
+
+```tsx
+import { Progress } from '@/components/ui/progress'
+
+export function ProgressDemo() {
+  return <Progress value={50} className="w-full max-w-md" />
+}
+```
+
+</ComponentPreview>
+
+<Installation name="progress" npmDeps="@radix-ui/react-progress lucide-react tailwind-variants" vibeDeps="">
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import * as ProgressPrimitive from '@radix-ui/react-progress'
+import { tv, type VariantProps } from 'tailwind-variants'
+import { cn } from '@/lib/utils'
+
+const progressVariants = tv({
+  base: 'relative overflow-hidden rounded-full transition-all w-full min-w-[200px]',
+  variants: {
+    variant: {
+      default:
+        'h-3 border border-border/50 bg-secondary/50 dark:bg-zinc-800/80',
+      retro:
+        'h-5 border-2 border-foreground bg-background text-foreground shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] rounded-none',
+      glass:
+        'h-3 bg-white/10 dark:bg-black/45 border border-white/25 dark:border-white/15 backdrop-blur-md shadow-inner',
+      glow:
+        'h-3 border border-purple-500/20 bg-purple-500/5 dark:bg-purple-950/10 shadow-[0_0_12px_rgba(168,85,247,0.15)]',
+      cyberpunk:
+        'h-4 border border-emerald-500/30 bg-emerald-950/10 dark:bg-black rounded-none shadow-[0_0_10px_rgba(16,185,129,0.05)]',
+    },
+  },
+  defaultVariants: {
+    variant: 'default',
+  },
+})
+
+const progressIndicatorVariants = tv({
+  base: 'h-full w-full flex-1 transition-all duration-500 ease-out',
+  variants: {
+    variant: {
+      default: 'bg-primary',
+      success:
+        'bg-gradient-to-r from-emerald-500 to-teal-400 dark:from-emerald-400 dark:to-teal-300',
+      retro: 'bg-foreground border-r-2 border-foreground',
+      glass: 'bg-gradient-to-r from-violet-500 via-indigo-500 to-blue-500',
+      gradient: 'bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600',
+      glow:
+        'bg-gradient-to-r from-purple-500 to-indigo-500 shadow-[0_0_10px_rgba(168,85,247,0.4)]',
+      cyberpunk:
+        'bg-emerald-500 border-r-2 border-emerald-300 rounded-none',
+    },
+  },
+  defaultVariants: {
+    variant: 'default',
+  },
+})
+
+interface ProgressProps
+  extends React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root> {
+  variant?: 'default' | 'retro' | 'glass' | 'glow' | 'cyberpunk'
+  indicatorVariant?:
+    | 'default'
+    | 'success'
+    | 'retro'
+    | 'glass'
+    | 'gradient'
+    | 'glow'
+    | 'cyberpunk'
+}
+
+const Progress = React.forwardRef<
+  React.ElementRef<typeof ProgressPrimitive.Root>,
+  ProgressProps
+>(({ className, value, variant = 'default', indicatorVariant, ...props }, ref) => {
+  const numValue = typeof value === 'string' ? parseFloat(value) : value
+  return (
+    <ProgressPrimitive.Root
+      ref={ref}
+      data-slot="progress"
+      className={cn(progressVariants({ variant }), className)}
+      value={numValue}
+      {...props}
+    >
+      <ProgressPrimitive.Indicator
+        data-slot="progress-indicator"
+        className={cn(
+          progressIndicatorVariants({
+            variant: indicatorVariant || variant || 'default',
+          }),
+        )}
+        style={{ width: `${numValue || 0}%` }}
+      />
+    </ProgressPrimitive.Root>
+  )
+})
+Progress.displayName = ProgressPrimitive.Root.displayName
+
+interface CircularProgressProps extends React.HTMLAttributes<HTMLDivElement> {
+  value?: number | string
+  max?: number | string
+  size?: number | string
+  strokeWidth?: number | string
+  variant?: 'default' | 'retro' | 'glass' | 'glow' | 'cyberpunk'
+  indicatorVariant?:
+    | 'default'
+    | 'success'
+    | 'retro'
+    | 'glass'
+    | 'gradient'
+    | 'glow'
+    | 'cyberpunk'
+  showValue?: boolean
+}
+
+const CircularProgress = React.forwardRef<
+  HTMLDivElement,
+  CircularProgressProps
+>(
+  (
+    {
+      className,
+      value = 0,
+      max = 100,
+      size = 60,
+      strokeWidth = 6,
+      variant = 'default',
+      indicatorVariant = 'default',
+      showValue = false,
+      children,
+      ...props
+    },
+    ref,
+  ) => {
+    const numValue = typeof value === 'string' ? parseFloat(value) : value
+    const numMax = typeof max === 'string' ? parseFloat(max) : max
+    const numSize = typeof size === 'string' ? parseFloat(size) : size
+    const numStrokeWidth =
+      typeof strokeWidth === 'string' ? parseFloat(strokeWidth) : strokeWidth
+
+    const radius = (numSize - numStrokeWidth) / 2
+    const circumference = radius * 2 * Math.PI
+    const offset =
+      circumference - (Math.min(numValue, numMax) / numMax) * circumference
+
+    const trackColor =
+      {
+        default: 'stroke-secondary/50 dark:stroke-zinc-800/80',
+        retro: 'stroke-foreground/15 dark:stroke-white/10',
+        glass: 'stroke-white/10 dark:stroke-black/40',
+        glow: 'stroke-purple-500/10 dark:stroke-purple-500/5',
+        cyberpunk: 'stroke-emerald-500/10 dark:stroke-emerald-950/20',
+      }[variant] || 'stroke-secondary/50 dark:stroke-zinc-800/80'
+
+    const indicatorColor =
+      {
+        default: 'stroke-primary',
+        success: 'stroke-emerald-500 dark:stroke-emerald-400',
+        retro: 'stroke-foreground',
+        glass: 'stroke-violet-500',
+        gradient: 'stroke-violet-600',
+        glow: 'stroke-purple-500 [filter:drop-shadow(0_0_4px_rgba(168,85,247,0.5))]',
+        cyberpunk: 'stroke-emerald-500',
+      }[indicatorVariant === 'default' && variant !== 'default' ? variant : indicatorVariant] || 'stroke-primary'
+
+    const textStyle =
+      {
+        default: 'text-foreground',
+        retro: 'font-mono font-bold text-foreground',
+        glass: 'font-semibold text-violet-500 dark:text-violet-400',
+        glow: 'font-medium text-purple-500 dark:text-purple-400 [filter:drop-shadow(0_0_3px_rgba(168,85,247,0.4))]',
+        cyberpunk: 'font-mono text-emerald-500 dark:text-emerald-400',
+      }[variant] || 'text-foreground'
+
+    return (
+      <div
+        ref={ref}
+        data-slot="circular-progress"
+        className={cn(
+          'relative flex items-center justify-center',
+          variant === 'retro' &&
+            'bg-background shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] rounded-full',
+          className,
+        )}
+        style={{ width: numSize, height: numSize }}
+        {...props}
+      >
+        <svg className="w-full h-full -rotate-90">
+          {variant === 'retro' && (
+            <circle
+              className="fill-none stroke-foreground"
+              cx={numSize / 2}
+              cy={numSize / 2}
+              r={numSize / 2 - 1}
+              strokeWidth="2"
+            />
+          )}
+          <circle
+            className={cn('fill-none', trackColor)}
+            cx={numSize / 2}
+            cy={numSize / 2}
+            r={radius}
+            strokeWidth={numStrokeWidth}
+          />
+          <circle
+            className={cn(
+              'fill-none transition-all duration-500 ease-out',
+              indicatorColor,
+            )}
+            cx={numSize / 2}
+            cy={numSize / 2}
+            r={radius}
+            strokeWidth={numStrokeWidth}
+            strokeDasharray={circumference}
+            strokeDashoffset={offset}
+            strokeLinecap={variant === 'retro' ? 'square' : 'round'}
+          />
+        </svg>
+        {showValue && (
+          <span className={cn('absolute text-xs font-semibold', textStyle)}>
+            {children || `${Math.round((numValue / numMax) * 100)}%`}
+          </span>
+        )}
+      </div>
+    )
+  },
+)
+CircularProgress.displayName = 'CircularProgress'
+
+export { Progress, CircularProgress }
+export type { ProgressProps, CircularProgressProps }
+```
+
+</Installation>
+
+
+## Interactive Simulator
+
+Use the slider below to control and preview all progress designs in real time.
+
+<ComponentPreview vibeDeps="slider">
+  <ProgressInteractiveDemo />
+
+```tsx
+import React, { useState } from 'react'
+import { Progress, CircularProgress } from '@/components/ui/progress'
+import { Slider } from '@/components/ui/slider'
+
+export default function ProgressInteractiveDemo() {
+  const [value, setValue] = useState([45])
+
+  return (
+    <div className="flex flex-col gap-6 p-6 rounded-xl border border-border bg-card/50 backdrop-blur-sm w-full max-w-2xl mx-auto shadow-sm">
+      <div className="flex flex-col gap-2">
+        <div className="flex justify-between items-center">
+          <span className="text-sm font-semibold text-foreground">Interactive Value Controller</span>
+          <span className="text-sm font-mono font-bold text-secondary-foreground bg-secondary px-2.5 py-0.5 rounded-md border border-border/50 shadow-sm">
+            {value[0]}%
+          </span>
+        </div>
+        <Slider
+          value={value}
+          onValueChange={setValue}
+          max={100}
+          step={1}
+          className="py-4"
+        />
+      </div>
+
+      <div className="border-t border-border/50 pt-4 flex flex-col gap-4">
+        <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          Horizontal Progress Designs
+        </h4>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="flex flex-col gap-1.5">
+            <span className="text-xs font-medium text-muted-foreground">Default Style</span>
+            <Progress value={value[0]} />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-xs font-medium text-muted-foreground">Glassmorphic Glass</span>
+            <Progress value={value[0]} variant="glass" indicatorVariant="glass" />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-xs font-medium text-muted-foreground">Retro Neobrutalist</span>
+            <Progress value={value[0]} variant="retro" />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-xs font-medium text-muted-foreground">Gradient Design</span>
+            <Progress value={value[0]} indicatorVariant="gradient" />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-xs font-medium text-muted-foreground">Neon Glow</span>
+            <Progress value={value[0]} variant="glow" />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-xs font-medium text-muted-foreground">Cyberpunk Monospace</span>
+            <Progress value={value[0]} variant="cyberpunk" />
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-border/50 pt-4 flex flex-col gap-4">
+        <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          Circular Progress Designs
+        </h4>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 justify-items-center">
+          <div className="flex flex-col items-center gap-2">
+            <span className="text-[11px] font-medium text-muted-foreground">Default</span>
+            <CircularProgress value={value[0]} showValue size={70} strokeWidth={6} />
+          </div>
+          <div className="flex flex-col items-center gap-2">
+            <span className="text-[11px] font-medium text-muted-foreground">Glass</span>
+            <CircularProgress value={value[0]} variant="glass" indicatorVariant="glass" showValue size={70} strokeWidth={6} />
+          </div>
+          <div className="flex flex-col items-center gap-2">
+            <span className="text-[11px] font-medium text-muted-foreground">Retro</span>
+            <CircularProgress value={value[0]} variant="retro" showValue size={70} strokeWidth={6} />
+          </div>
+          <div className="flex flex-col items-center gap-2">
+            <span className="text-[11px] font-medium text-muted-foreground">Gradient</span>
+            <CircularProgress value={value[0]} indicatorVariant="gradient" showValue size={70} strokeWidth={6} />
+          </div>
+          <div className="flex flex-col items-center gap-2">
+            <span className="text-[11px] font-medium text-muted-foreground">Glow</span>
+            <CircularProgress value={value[0]} variant="glow" showValue size={70} strokeWidth={6} />
+          </div>
+          <div className="flex flex-col items-center gap-2">
+            <span className="text-[11px] font-medium text-muted-foreground">Cyberpunk</span>
+            <CircularProgress value={value[0]} variant="cyberpunk" showValue size={70} strokeWidth={6} />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Scroll Tracker
+
+An interactive tracker that calculates the page scroll depth percentage and renders real-time circular and horizontal progress metrics as you scroll.
+
+<ComponentPreview>
+  <ScrollProgressDemo />
+
+```tsx
+import React, { useEffect, useState } from 'react'
+import { Progress, CircularProgress } from '@/components/ui/progress'
+
+export function ScrollProgressTracker() {
+  const [scrollPercent, setScrollPercent] = useState(0)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight
+      const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0
+      setScrollPercent(percent)
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    handleScroll()
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  return (
+    <div className="flex flex-col items-center gap-6 p-4 w-full">
+      <div className="flex gap-6 items-center justify-center flex-wrap">
+        <div className="flex flex-col items-center gap-2">
+          <span className="text-xs text-muted-foreground font-semibold">Default Scroll</span>
+          <CircularProgress value={scrollPercent} size={80} strokeWidth={8} showValue className="shadow-sm" />
+        </div>
+        <div className="flex flex-col items-center gap-2">
+          <span className="text-xs text-muted-foreground font-semibold">Glass Scroll</span>
+          <CircularProgress value={scrollPercent} size={80} strokeWidth={8} showValue variant="glass" indicatorVariant="glass" className="shadow-sm" />
+        </div>
+        <div className="flex flex-col items-center gap-2">
+          <span className="text-xs text-muted-foreground font-semibold">Retro Scroll</span>
+          <CircularProgress value={scrollPercent} size={80} strokeWidth={8} showValue variant="retro" className="shadow-sm" />
+        </div>
+        <div className="flex flex-col items-center gap-2">
+          <span className="text-xs text-muted-foreground font-semibold">Glow Scroll</span>
+          <CircularProgress value={scrollPercent} size={80} strokeWidth={8} showValue variant="glow" className="shadow-sm" />
+        </div>
+        <div className="flex flex-col items-center gap-2">
+          <span className="text-xs text-muted-foreground font-semibold">Cyberpunk Scroll</span>
+          <CircularProgress value={scrollPercent} size={80} strokeWidth={8} showValue variant="cyberpunk" className="shadow-sm" />
+        </div>
+      </div>
+      <div className="w-full flex flex-col gap-2">
+        <div className="flex justify-between text-xs font-semibold text-muted-foreground">
+          <span>Horizontal Scroll Indicator</span>
+          <span>{Math.round(scrollPercent)}%</span>
+        </div>
+        <Progress value={scrollPercent} indicatorVariant="success" />
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Props
+
+### Progress
+
+<PropsTable>
+  <PropRow
+    prop="value"
+    type="number | string"
+    default="0"
+    description="The current progress value (between 0 and max)."
+  />
+  <PropRow
+    prop="max"
+    type="number | string"
+    default="100"
+    description="The maximum value that progress can reach."
+  />
+  <PropRow
+    prop="variant"
+    type="'default' | 'retro' | 'glass' | 'glow' | 'cyberpunk'"
+    default="'default'"
+    description="The visual preset style variant of the progress bar."
+  />
+  <PropRow
+    prop="indicatorVariant"
+    type="'default' | 'success' | 'retro' | 'glass' | 'gradient' | 'glow' | 'cyberpunk'"
+    default="'default'"
+    description="The visual style variant of the progress indicator bar."
+  />
+</PropsTable>
+
+### CircularProgress
+
+<PropsTable>
+  <PropRow
+    prop="value"
+    type="number | string"
+    default="0"
+    description="The current progress value."
+  />
+  <PropRow
+    prop="max"
+    type="number | string"
+    default="100"
+    description="The maximum progress value."
+  />
+  <PropRow
+    prop="size"
+    type="number | string"
+    default="60"
+    description="The width and height of the circle in pixels."
+  />
+  <PropRow
+    prop="strokeWidth"
+    type="number | string"
+    default="6"
+    description="The thickness of the progress ring stroke."
+  />
+  <PropRow
+    prop="variant"
+    type="'default' | 'retro' | 'glass' | 'glow' | 'cyberpunk'"
+    default="'default'"
+    description="The visual preset style variant of the progress track."
+  />
+  <PropRow
+    prop="indicatorVariant"
+    type="'default' | 'success' | 'retro' | 'glass' | 'gradient' | 'glow' | 'cyberpunk'"
+    default="'default'"
+    description="The visual style variant of the progress indicator ring."
+  />
+  <PropRow
+    prop="showValue"
+    type="boolean"
+    default="false"
+    description="Whether to show the progress percentage text inside the circle."
+  />
+</PropsTable>

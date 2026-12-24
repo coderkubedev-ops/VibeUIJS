@@ -1,0 +1,12 @@
+title = "VibeUIJS Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow documentation and agent workflow placeholder examples"
+paths = [
+  '''^\.agents/''',
+  '''^\.planning/''',
+  '''^apps/docs/\.env\.example$''',
+]

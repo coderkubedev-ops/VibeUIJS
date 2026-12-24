@@ -1,0 +1,15 @@
+{
+  "name": "@vibeuijs/registry",
+  "version": "0.1.8",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node dist/index.js",
+    "dev": "tsc --watch",
+    "test": "tsc && node dist/index.js",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}

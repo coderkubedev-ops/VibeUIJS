@@ -1,0 +1,969 @@
+# Dropdown Menu
+
+Displays a menu to the user—such as a set of actions or functions—triggered by a button.
+
+## Preview
+
+<ComponentPreview>
+  <DropdownMenu>
+    <DropdownMenuTrigger asChild>
+      <Button variant="outline">Open Menu</Button>
+    </DropdownMenuTrigger>
+    <DropdownMenuContent className="w-56">
+      <DropdownMenuLabel>My Account</DropdownMenuLabel>
+      <DropdownMenuSeparator />
+      <DropdownMenuGroup>
+        <DropdownMenuItem className="gap-2">
+          <UserIcon className="h-4 w-4" />
+          <span>Profile</span>
+          <DropdownMenuShortcut>⌘P</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuItem className="gap-2">
+          <SettingsIcon className="h-4 w-4" />
+          <span>Settings</span>
+          <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuItem className="gap-2">
+          <CreditCardIcon className="h-4 w-4" />
+          <span>Billing</span>
+        </DropdownMenuItem>
+      </DropdownMenuGroup>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem className="gap-2">
+        <KeyboardIcon className="h-4 w-4" />
+        <span>Keyboard shortcuts</span>
+        <DropdownMenuShortcut>⌘K</DropdownMenuShortcut>
+      </DropdownMenuItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem className="gap-2 text-destructive">
+        <LogOutIcon className="h-4 w-4 text-destructive" />
+        <span>Log out</span>
+        <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
+      </DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+
+```tsx
+import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { UserIcon, SettingsIcon, CreditCardIcon, KeyboardIcon, LogOutIcon } from 'lucide-react'
+
+export function DropdownMenuDemo() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">Open Menu</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-56">
+        <DropdownMenuLabel>My Account</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuItem className="gap-2">
+            <UserIcon className="h-4 w-4" />
+            <span>Profile</span>
+            <DropdownMenuShortcut>⌘P</DropdownMenuShortcut>
+          </DropdownMenuItem>
+          <DropdownMenuItem className="gap-2">
+            <SettingsIcon className="h-4 w-4" />
+            <span>Settings</span>
+            <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
+          </DropdownMenuItem>
+          <DropdownMenuItem className="gap-2">
+            <CreditCardIcon className="h-4 w-4" />
+            <span>Billing</span>
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem className="gap-2">
+          <KeyboardIcon className="h-4 w-4" />
+          <span>Keyboard shortcuts</span>
+          <DropdownMenuShortcut>⌘K</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem className="gap-2 text-destructive">
+          <LogOutIcon className="h-4 w-4 text-destructive" />
+          <span>Log out</span>
+          <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="dropdown-menu" vibeDeps="button" npmDeps="@radix-ui/react-dropdown-menu lucide-react tailwind-variants">
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu'
+import { Check, ChevronRight, Circle } from 'lucide-react'
+import { tv } from 'tailwind-variants'
+import { cn } from '@/lib/utils'
+
+const DropdownMenu = DropdownMenuPrimitive.Root
+const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger
+const DropdownMenuGroup = DropdownMenuPrimitive.Group
+const DropdownMenuPortal = DropdownMenuPrimitive.Portal
+const DropdownMenuSub = DropdownMenuPrimitive.Sub
+const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup
+
+const dropdownContentVariants = tv({
+  base: 'z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-zoom-in data-[state=closed]:animate-zoom-out data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
+  variants: {
+    variant: {
+      default: 'border-border',
+      retro: 'border-2 border-foreground bg-background text-foreground shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,1)] rounded-none',
+      glass: 'bg-popover/90 border border-border text-popover-foreground backdrop-blur-md shadow-lg',
+    }
+  },
+  defaultVariants: {
+    variant: 'default',
+  }
+})
+
+const DropdownMenuSubTrigger = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.SubTrigger>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubTrigger> & {
+    inset?: boolean
+  }
+>(({ className, inset, children, ...props }, ref) => (
+  <DropdownMenuPrimitive.SubTrigger
+    ref={ref}
+    data-slot="dropdown-menu-sub-trigger"
+    data-inset={inset}
+    className={cn(
+      'flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground cursor-pointer',
+      className,
+    )}
+    {...props}
+  >
+    {children}
+    <ChevronRight className="ml-auto h-4 w-4" />
+  </DropdownMenuPrimitive.SubTrigger>
+))
+DropdownMenuSubTrigger.displayName =
+  DropdownMenuPrimitive.SubTrigger.displayName
+
+const DropdownMenuSubContent = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.SubContent>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubContent> & {
+    variant?: 'default' | 'retro' | 'glass'
+  }
+>(({ className, variant = 'default', ...props }, ref) => (
+  <DropdownMenuPrimitive.SubContent
+    ref={ref}
+    data-slot="dropdown-menu-sub-content"
+    className={cn(dropdownContentVariants({ variant }), className)}
+    {...props}
+  />
+))
+DropdownMenuSubContent.displayName =
+  DropdownMenuPrimitive.SubContent.displayName
+
+const DropdownMenuContent = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.Content>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content> & {
+    sideOffset?: number
+    variant?: 'default' | 'retro' | 'glass'
+  }
+>(({ className, sideOffset = 4, variant = 'default', onCloseAutoFocus, ...props }, ref) => (
+  <DropdownMenuPrimitive.Portal>
+    <DropdownMenuPrimitive.Content
+      ref={ref}
+      data-slot="dropdown-menu-content"
+      sideOffset={sideOffset}
+      className={cn(dropdownContentVariants({ variant }), className)}
+      onCloseAutoFocus={(event) => {
+        const originalEvent = (event as CustomEvent<{ originalEvent?: Event }>).detail?.originalEvent
+        if (originalEvent && (originalEvent.type === 'pointerdown' || originalEvent.type === 'mousedown')) {
+          if (originalEvent.cancelable) {
+            event.preventDefault()
+          }
+        }
+        if (onCloseAutoFocus) onCloseAutoFocus(event)
+      }}
+      {...props}
+    />
+  </DropdownMenuPrimitive.Portal>
+))
+DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName
+
+const DropdownMenuItem = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.Item>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> & {
+    inset?: boolean
+    variant?: 'default' | 'destructive'
+  }
+>(({ className, inset, variant = 'default', ...props }, ref) => (
+  <DropdownMenuPrimitive.Item
+    ref={ref}
+    data-slot="dropdown-menu-item"
+    data-inset={inset}
+    data-variant={variant}
+    className={cn(
+      "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:pl-8 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive dark:data-[variant=destructive]:focus:bg-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground data-[variant=destructive]:*:[svg]:text-destructive! cursor-pointer",
+      className,
+    )}
+    {...props}
+  />
+))
+DropdownMenuItem.displayName = DropdownMenuPrimitive.Item.displayName
+
+const DropdownMenuCheckboxItem = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.CheckboxItem>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.CheckboxItem>
+>(({ className, children, checked, ...props }, ref) => (
+  <DropdownMenuPrimitive.CheckboxItem
+    ref={ref}
+    data-slot="dropdown-menu-checkbox-item"
+    className={cn(
+      'relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 cursor-pointer',
+      className,
+    )}
+    checked={checked}
+    {...props}
+  >
+    <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+      <DropdownMenuPrimitive.ItemIndicator>
+        <Check className="h-4 w-4" />
+      </DropdownMenuPrimitive.ItemIndicator>
+    </span>
+    {children}
+  </DropdownMenuPrimitive.CheckboxItem>
+))
+DropdownMenuCheckboxItem.displayName =
+  DropdownMenuPrimitive.CheckboxItem.displayName
+
+const DropdownMenuRadioItem = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.RadioItem>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.RadioItem>
+>(({ className, children, ...props }, ref) => (
+  <DropdownMenuPrimitive.RadioItem
+    ref={ref}
+    data-slot="dropdown-menu-radio-item"
+    className={cn(
+      'relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 cursor-pointer',
+      className,
+    )}
+    {...props}
+  >
+    <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+      <DropdownMenuPrimitive.ItemIndicator>
+        <Circle className="h-2 w-2 fill-current" />
+      </DropdownMenuPrimitive.ItemIndicator>
+    </span>
+    {children}
+  </DropdownMenuPrimitive.RadioItem>
+))
+DropdownMenuRadioItem.displayName = DropdownMenuPrimitive.RadioItem.displayName
+
+const DropdownMenuLabel = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.Label>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Label> & {
+    inset?: boolean
+  }
+>(({ className, inset, ...props }, ref) => (
+  <DropdownMenuPrimitive.Label
+    ref={ref}
+    data-slot="dropdown-menu-label"
+    data-inset={inset}
+    className={cn(
+      'px-2 py-1.5 text-sm font-semibold data-[inset]:pl-8',
+      className,
+    )}
+    {...props}
+  />
+))
+DropdownMenuLabel.displayName = DropdownMenuPrimitive.Label.displayName
+
+const DropdownMenuSeparator = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.Separator>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Separator>
+>(({ className, ...props }, ref) => (
+  <DropdownMenuPrimitive.Separator
+    ref={ref}
+    data-slot="dropdown-menu-separator"
+    className={cn('-mx-1 my-1 h-px bg-muted', className)}
+    {...props}
+  />
+))
+DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator.displayName
+
+const DropdownMenuShortcut = ({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLSpanElement>) => {
+  return (
+    <span
+      data-slot="dropdown-menu-shortcut"
+      className={cn('ml-auto text-xs tracking-widest opacity-60', className)}
+      {...props}
+    />
+  )
+}
+DropdownMenuShortcut.displayName = 'DropdownMenuShortcut'
+
+export {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuCheckboxItem,
+  DropdownMenuRadioItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuGroup,
+  DropdownMenuPortal,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuRadioGroup,
+}
+```
+
+</Installation>
+
+## Examples
+
+Explore common patterns — checkboxes, radio selection, submenus, icons, shortcuts, and avatar-triggered menus — all in one place.
+
+<ComponentPreview>
+  <div className="flex flex-wrap items-start justify-center gap-4 w-full py-2 px-1">
+
+    {/* Basic Menu */}
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">Basic</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-48">
+        <DropdownMenuItem>Profile</DropdownMenuItem>
+        <DropdownMenuItem>Settings</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>Logout</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+
+    {/* Icons Menu */}
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">Icons</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-48">
+        <DropdownMenuItem className="gap-2">
+          <UserIcon className="h-4 w-4" />
+          <span>Profile</span>
+        </DropdownMenuItem>
+        <DropdownMenuItem className="gap-2">
+          <SettingsIcon className="h-4 w-4" />
+          <span>Settings</span>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem className="gap-2 text-destructive">
+          <LogOutIcon className="h-4 w-4 text-destructive" />
+          <span>Logout</span>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+
+    {/* Shortcuts Menu */}
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">Shortcuts</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-56">
+        <DropdownMenuItem>
+          New Tab <DropdownMenuShortcut>⌘T</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuItem>
+          New Window <DropdownMenuShortcut>⌘N</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuItem disabled>
+          New Private Window <DropdownMenuShortcut>⇧⌘N</DropdownMenuShortcut>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+
+    {/* Groups Menu */}
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">Groups</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-56">
+        <DropdownMenuLabel>Personal Workspace</DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuItem>Project A</DropdownMenuItem>
+          <DropdownMenuItem>Project B</DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel>Team Workspaces</DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuItem>Vibe Organization</DropdownMenuItem>
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+
+    {/* Checkboxes */}
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">Checkboxes</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-56">
+        <DropdownMenuCheckboxItem checked>Show Status Bar</DropdownMenuCheckboxItem>
+        <DropdownMenuCheckboxItem checked={false}>Show Tab Bar</DropdownMenuCheckboxItem>
+        <DropdownMenuCheckboxItem checked>Show Grid Rules</DropdownMenuCheckboxItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+
+    {/* Radio Group */}
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">Radio</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-48">
+        <DropdownMenuRadioGroup value="top">
+          <DropdownMenuRadioItem value="top">Top Alignment</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="middle">Middle Alignment</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="bottom">Bottom Alignment</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+
+    {/* Submenus */}
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">Submenu</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-56">
+        <DropdownMenuItem>Share Project</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>Invite Collaborators</DropdownMenuSubTrigger>
+          <DropdownMenuPortal>
+            <DropdownMenuSubContent className="w-48">
+              <DropdownMenuItem>Via Email Link</DropdownMenuItem>
+              <DropdownMenuItem>Via Phone Invite</DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>More options...</DropdownMenuItem>
+            </DropdownMenuSubContent>
+          </DropdownMenuPortal>
+        </DropdownMenuSub>
+      </DropdownMenuContent>
+    </DropdownMenu>
+
+    {/* Avatar Trigger */}
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button className="flex items-center justify-center h-10 w-10 rounded-full border bg-muted cursor-pointer overflow-hidden">
+          <span className="font-semibold text-xs">JD</span>
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-56" align="end">
+        <DropdownMenuLabel>John Doe</DropdownMenuLabel>
+        <DropdownMenuItem className="text-xs text-muted-foreground pt-0 cursor-default">john.doe@vibeuijs.com</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>Dashboard</DropdownMenuItem>
+        <DropdownMenuItem>Profile Settings</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem className="text-destructive">Log out</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+
+  </div>
+
+```tsx
+import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuPortal,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { UserIcon, SettingsIcon, LogOutIcon } from 'lucide-react'
+
+export default function DropdownMenuExamples() {
+  return (
+    <div className="flex flex-wrap items-start justify-center gap-4 w-full py-2 px-1">
+
+      {/* Basic Menu */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline">Basic</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-48">
+          <DropdownMenuItem>Profile</DropdownMenuItem>
+          <DropdownMenuItem>Settings</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem>Logout</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {/* Icons Menu */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline">Icons</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-48">
+          <DropdownMenuItem className="gap-2">
+            <UserIcon className="h-4 w-4" />
+            <span>Profile</span>
+          </DropdownMenuItem>
+          <DropdownMenuItem className="gap-2">
+            <SettingsIcon className="h-4 w-4" />
+            <span>Settings</span>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem className="gap-2 text-destructive">
+            <LogOutIcon className="h-4 w-4 text-destructive" />
+            <span>Logout</span>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {/* Shortcuts Menu */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline">Shortcuts</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-56">
+          <DropdownMenuItem>
+            New Tab <DropdownMenuShortcut>⌘T</DropdownMenuShortcut>
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            New Window <DropdownMenuShortcut>⌘N</DropdownMenuShortcut>
+          </DropdownMenuItem>
+          <DropdownMenuItem disabled>
+            New Private Window <DropdownMenuShortcut>⇧⌘N</DropdownMenuShortcut>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {/* Groups Menu */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline">Groups</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-56">
+          <DropdownMenuLabel>Personal Workspace</DropdownMenuLabel>
+          <DropdownMenuGroup>
+            <DropdownMenuItem>Project A</DropdownMenuItem>
+            <DropdownMenuItem>Project B</DropdownMenuItem>
+          </DropdownMenuGroup>
+          <DropdownMenuSeparator />
+          <DropdownMenuLabel>Team Workspaces</DropdownMenuLabel>
+          <DropdownMenuGroup>
+            <DropdownMenuItem>Vibe Organization</DropdownMenuItem>
+          </DropdownMenuGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {/* Checkboxes */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline">Checkboxes</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-56">
+          <DropdownMenuCheckboxItem checked>Show Status Bar</DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem checked={false}>Show Tab Bar</DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem checked>Show Grid Rules</DropdownMenuCheckboxItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {/* Radio Group */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline">Radio</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-48">
+          <DropdownMenuRadioGroup value="top">
+            <DropdownMenuRadioItem value="top">Top Alignment</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="middle">Middle Alignment</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="bottom">Bottom Alignment</DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {/* Submenus */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline">Submenu</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-56">
+          <DropdownMenuItem>Share Project</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger>Invite Collaborators</DropdownMenuSubTrigger>
+            <DropdownMenuPortal>
+              <DropdownMenuSubContent className="w-48">
+                <DropdownMenuItem>Via Email Link</DropdownMenuItem>
+                <DropdownMenuItem>Via Phone Invite</DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>More options...</DropdownMenuItem>
+              </DropdownMenuSubContent>
+            </DropdownMenuPortal>
+          </DropdownMenuSub>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {/* Avatar Trigger */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button className="flex items-center justify-center h-10 w-10 rounded-full border bg-muted cursor-pointer overflow-hidden">
+            <span className="font-semibold text-xs">JD</span>
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-56" align="end">
+          <DropdownMenuLabel>John Doe</DropdownMenuLabel>
+          <DropdownMenuItem className="text-xs text-muted-foreground pt-0 cursor-default">john.doe@vibeuijs.com</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem>Dashboard</DropdownMenuItem>
+          <DropdownMenuItem>Profile Settings</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem className="text-destructive">Log out</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Trigger Modes
+
+Choose between standard click activation or smooth hover-to-open behavior.
+
+<ComponentPreview>
+  <div className="flex flex-wrap items-center justify-center gap-6 w-full py-4 px-2">
+    
+    {/* Click Trigger (Glow Button) */}
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="glow">Click to Open</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-48">
+        <DropdownMenuLabel>Click Mode</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>Profile</DropdownMenuItem>
+        <DropdownMenuItem>Settings</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem className="text-destructive">Logout</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+
+    {/* Hover Trigger (Controlled with state) */}
+    <DropdownMenuHoverDemo />
+
+  </div>
+
+```tsx
+import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from '@/components/ui/dropdown-menu'
+
+export function TriggerModesDemo() {
+  // State and reference for the Hover Trigger
+  const [hoverOpen, setHoverOpen] = React.useState(false)
+  const timeoutRef = React.useRef<NodeJS.Timeout | null>(null)
+
+  const handleMouseEnter = () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current)
+    setHoverOpen(true)
+  }
+
+  const handleMouseLeave = () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current)
+    timeoutRef.current = setTimeout(() => {
+      setHoverOpen(false)
+    }, 150) // Small delay to allow moving cursor to menu content
+  }
+
+  React.useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current)
+    }
+  }, [])
+
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      {/* 1. Premium Click Trigger (Glow Style) */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="glow">Click to Open</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-48">
+          <DropdownMenuLabel>Click Mode</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem>Profile</DropdownMenuItem>
+          <DropdownMenuItem>Settings</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem className="text-destructive">Logout</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {/* 2. Premium Hover-to-Open Trigger (Glass Style) */}
+      <DropdownMenu open={hoverOpen} onOpenChange={setHoverOpen} modal={false}>
+        <DropdownMenuTrigger asChild>
+          <Button 
+            variant="glass" 
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+          >
+            Hover to Open
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent 
+          className="w-48"
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+        >
+          <DropdownMenuLabel>Hover Mode</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem>Profile</DropdownMenuItem>
+          <DropdownMenuItem>Settings</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem className="text-destructive">Logout</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Themes
+
+Explore all style variants side-by-side.
+
+<ComponentPreview>
+  <div className="flex flex-wrap items-start justify-center gap-4 w-full py-2 px-1">
+    {/* Default */}
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="default">Default</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent variant="default" className="w-48">
+        <DropdownMenuLabel>Default Layout</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>Profile Settings</DropdownMenuItem>
+        <DropdownMenuItem>Billing Stats</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem className="text-destructive">Log out</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+
+    {/* Retro */}
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="retro">Retro</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent variant="retro" className="w-48">
+        <DropdownMenuLabel>Retro Layout</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>Profile Settings</DropdownMenuItem>
+        <DropdownMenuItem>Billing Stats</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem className="text-destructive">Log out</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+
+    {/* Glass */}
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="glass">Glass</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent variant="glass" className="w-48">
+        <DropdownMenuLabel>Glassmorphic UI</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>Profile Settings</DropdownMenuItem>
+        <DropdownMenuItem>Billing Stats</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem className="text-destructive">Log out</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  </div>
+
+```tsx
+import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuItem,
+} from '@/components/ui/dropdown-menu'
+
+export default function DropdownMenuThemes() {
+  return (
+    <div className="flex flex-wrap items-start justify-center gap-4 w-full py-2 px-1">
+      {/* Default */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="default">Default</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent variant="default" className="w-48">
+          <DropdownMenuLabel>Default Layout</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem>Profile Settings</DropdownMenuItem>
+          <DropdownMenuItem>Billing Stats</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem className="text-destructive">Log out</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {/* Retro */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="retro">Retro</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent variant="retro" className="w-48">
+          <DropdownMenuLabel>Retro Layout</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem>Profile Settings</DropdownMenuItem>
+          <DropdownMenuItem>Billing Stats</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem className="text-destructive">Log out</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {/* Glass */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="glass">Glass</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent variant="glass" className="w-48">
+          <DropdownMenuLabel>Glassmorphic UI</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem>Profile Settings</DropdownMenuItem>
+          <DropdownMenuItem>Billing Stats</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem className="text-destructive">Log out</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Props
+
+### DropdownMenuContent
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'retro' | 'glass'"
+    default="'default'"
+    description="The aesthetic variant styling theme to apply to the dropdown menu content."
+  />
+  <PropRow
+    prop="sideOffset"
+    type="number"
+    default="4"
+    description="Distance in pixels between the trigger and the dropdown content."
+  />
+  <PropRow
+    prop="side"
+    type="'top' | 'right' | 'bottom' | 'left'"
+    default="'bottom'"
+    description="The preferred side of the trigger to render against."
+  />
+  <PropRow
+    prop="align"
+    type="'start' | 'center' | 'end'"
+    default="'center'"
+    description="Horizontal alignment of the content relative to the trigger."
+  />
+</PropsTable>
+
+### DropdownMenuItem
+
+<PropsTable>
+  <PropRow
+    prop="inset"
+    type="boolean"
+    default="false"
+    description="Adds left padding to align with items that have leading indicators (checkbox/radio)."
+  />
+  <PropRow
+    prop="variant"
+    type="'default' | 'destructive'"
+    default="'default'"
+    description="Applies destructive (danger) styling for irreversible actions like delete or logout."
+  />
+  <PropRow
+    prop="disabled"
+    type="boolean"
+    default="false"
+    description="Prevents interaction with the item and applies muted styling."
+  />
+</PropsTable>
+
+### DropdownMenuSubContent
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'retro' | 'glass'"
+    default="'default'"
+    description="The aesthetic variant styling theme to apply to the submenu content."
+  />
+</PropsTable>
+
+### DropdownMenuLabel
+
+<PropsTable>
+  <PropRow
+    prop="inset"
+    type="boolean"
+    default="false"
+    description="Adds left padding to visually align labels with inset menu items."
+  />
+</PropsTable>
+
+### DropdownMenuSubTrigger
+
+<PropsTable>
+  <PropRow
+    prop="inset"
+    type="boolean"
+    default="false"
+    description="Adds left padding to align with items that have leading indicators."
+  />
+</PropsTable>

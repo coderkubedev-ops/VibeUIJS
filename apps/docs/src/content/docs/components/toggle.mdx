@@ -1,0 +1,482 @@
+# Toggle
+
+A two-state button component that can be pressed or active, designed to capture boolean actions.
+
+## Preview
+
+<ComponentPreview>
+  <ToggleLike />
+
+```tsx
+import React, { useState } from 'react'
+import { Toggle } from '@/components/ui/toggle'
+import { Heart } from 'lucide-react'
+
+export default function HeartLikeDemo() {
+  const [pressed, setPressed] = useState(false)
+
+  return (
+    <Toggle pressed={pressed} onPressedChange={setPressed} variant="glow">
+      <Heart
+        className={`h-4 w-4 transition-all ${pressed ? 'fill-primary text-primary scale-110' : 'text-zinc-400'}`}
+      />
+      <span className="ml-2 text-xs">{pressed ? 'Liked' : 'Like'}</span>
+    </Toggle>
+  )
+}
+```
+</ComponentPreview>
+
+<Installation name="toggle" npmDeps="@radix-ui/react-toggle lucide-react tailwind-variants">
+
+```tsx
+"use client"
+
+import * as React from "react"
+import { tv, type VariantProps } from "tailwind-variants"
+import { cn } from "@/lib/utils"
+
+const toggleVariants = tv({
+  base: "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer border",
+  variants: {
+    variant: {
+      default: "bg-transparent text-foreground border-transparent hover:bg-muted hover:text-muted-foreground data-[state=on]:bg-accent data-[state=on]:text-accent-foreground",
+      glass: "bg-white/5 border-white/10 backdrop-blur-md text-zinc-400 hover:text-white hover:bg-white/10 data-[state=on]:bg-white/20 data-[state=on]:text-white data-[state=on]:border-white/30",
+      retro: "border-2 border-foreground bg-background text-foreground shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] hover:bg-muted hover:text-foreground data-[state=on]:translate-x-[1px] data-[state=on]:translate-y-[1px] data-[state=on]:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] dark:data-[state=on]:shadow-[1px_1px_0px_0px_rgba(255,255,255,1)] data-[state=on]:bg-foreground data-[state=on]:text-background",
+      glow: "border-primary/20 bg-primary/[0.02] text-primary/70 hover:text-primary hover:bg-primary/5 data-[state=on]:bg-primary/20 data-[state=on]:text-primary data-[state=on]:shadow-[0_0_15px_rgba(168,85,247,0.25)]",
+      cyberpunk: "border-emerald-950 bg-black text-emerald-600 font-mono hover:text-emerald-400 hover:border-emerald-500/50 data-[state=on]:border-emerald-400 data-[state=on]:text-emerald-400 data-[state=on]:bg-emerald-500/10 data-[state=on]:shadow-[0_0_10px_rgba(16,185,129,0.2)]",
+    },
+    size: {
+      default: "h-9 px-3 min-w-[36px]",
+      sm: "h-8 px-2 text-xs min-w-[32px]",
+      lg: "h-10 px-4 min-w-[40px]",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+    size: "default",
+  },
+})
+
+export interface ToggleProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof toggleVariants> {
+  pressed?: boolean
+  defaultPressed?: boolean
+  onPressedChange?: (pressed: boolean) => void
+}
+
+const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
+  ({ className, variant, size, pressed: pressedProp, defaultPressed = false, onPressedChange, onClick, ...props }, ref) => {
+    const [pressedState, setPressedState] = React.useState(defaultPressed)
+    const isControlled = pressedProp !== undefined
+    const pressed = isControlled ? pressedProp : pressedState
+
+    const handlePress = React.useCallback(
+      (e: React.MouseEvent<HTMLButtonElement>) => {
+        if (!isControlled) {
+          setPressedState(!pressed)
+        }
+        onPressedChange?.(!pressed)
+        onClick?.(e)
+      },
+      [isControlled, pressed, onPressedChange, onClick]
+    )
+
+    return (
+      <button
+        ref={ref}
+        type="button"
+        data-state={pressed ? "on" : "off"}
+        aria-pressed={pressed}
+        className={cn(toggleVariants({ variant, size }), className)}
+        onClick={handlePress}
+        {...props}
+      />
+    )
+  }
+)
+Toggle.displayName = "Toggle"
+
+export { Toggle, toggleVariants }
+```
+
+</Installation>
+
+
+
+## Variations
+
+VibeUIJS's Toggle component supports multiple visual style presets to match your application's theme:
+
+<ComponentPreview className="w-full">
+  <ToggleVariantsDemo />
+
+```tsx
+import { Toggle } from '@/components/ui/toggle'
+import { Bold } from 'lucide-react'
+
+export default function ToggleVariants() {
+  return (
+    <div className="flex gap-4">
+      {/* 1. Default Style */}
+      <Toggle variant="default">
+        <Bold className="h-4 w-4" />
+      </Toggle>
+
+      {/* 2. Glassmorphic Style */}
+      <Toggle variant="glass">
+        <Bold className="h-4 w-4" />
+      </Toggle>
+
+      {/* 3. Retro Brutalist Style */}
+      <Toggle variant="retro">
+        <Bold className="h-4 w-4" />
+      </Toggle>
+
+      {/* 4. Neon Glow Style */}
+      <Toggle variant="glow">
+        <Bold className="h-4 w-4" />
+      </Toggle>
+
+      {/* 5. Cyberpunk Matrix Style */}
+      <Toggle variant="cyberpunk">
+        <span className="font-mono text-xs">EXE</span>
+      </Toggle>
+    </div>
+  )
+}
+```
+</ComponentPreview>
+
+## Examples
+
+### Icon-Only Actions
+
+A row of border-less or circular shape variations for toggles containing only symbols:
+
+<ComponentPreview>
+  <ToggleIconShowcase />
+
+```tsx
+import React, { useState } from 'react'
+import { Toggle } from '@/components/ui/toggle'
+import {
+  Heart,
+  Bookmark,
+  VolumeX,
+  Volume2,
+  Pin,
+  Star,
+  Power,
+  Lock,
+  Unlock,
+  Eye,
+  EyeOff,
+  Bell,
+  BellOff,
+  Sun,
+  Moon,
+  Mic,
+  MicOff,
+  Wifi,
+  WifiOff,
+  Play,
+  Pause,
+  Shield,
+  ShieldAlert,
+  CheckCircle2,
+  XCircle,
+  Flame,
+  HeartCrack,
+  Sparkles,
+  Trash2,
+  HelpCircle,
+} from 'lucide-react'
+
+export default function IconToggleGrid() {
+  const [liked, setLiked] = useState(false)
+  const [saved, setSaved] = useState(false)
+  const [muted, setMuted] = useState(false)
+  const [pinned, setPinned] = useState(false)
+  const [starred, setStarred] = useState(false)
+
+  const [locked, setLocked] = useState(false)
+  const [visible, setVisible] = useState(true)
+  const [active, setActive] = useState(false)
+  const [notified, setNotified] = useState(false)
+  const [darkMode, setDarkMode] = useState(false)
+
+  const [micActive, setMicActive] = useState(false)
+  const [wifiActive, setWifiActive] = useState(true)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [shieldActive, setShieldActive] = useState(true)
+  const [statusChecked, setStatusChecked] = useState(false)
+
+  const [flameActive, setFlameActive] = useState(false)
+  const [heartBroken, setHeartBroken] = useState(false)
+  const [sparkleActive, setSparkleActive] = useState(false)
+  const [trashActive, setTrashActive] = useState(false)
+  const [helpActive, setHelpActive] = useState(false)
+
+  return (
+    <div className="flex flex-col gap-4 items-center justify-center p-0 w-full">
+      {/* Row 1 */}
+      <div className="flex flex-wrap gap-4 items-center justify-center">
+        <Toggle
+          pressed={liked}
+          onPressedChange={setLiked}
+          variant="glow"
+          size="lg"
+          className="rounded-full h-11 w-11 p-0 flex items-center justify-center"
+        >
+          <Heart className={`h-5 w-5 transition-transform duration-200 ${liked ? 'fill-red-500 text-red-500 scale-110' : 'text-zinc-400'}`} />
+        </Toggle>
+
+        <Toggle
+          pressed={saved}
+          onPressedChange={setSaved}
+          variant="glass"
+          size="lg"
+          className="h-11 w-11 p-0 flex items-center justify-center"
+        >
+          <Bookmark className={`h-5 w-5 transition-transform duration-200 ${saved ? 'fill-primary text-primary scale-110' : 'text-zinc-400'}`} />
+        </Toggle>
+
+        <Toggle
+          pressed={muted}
+          onPressedChange={setMuted}
+          variant="glow"
+          size="lg"
+          className="h-11 w-11 p-0 flex items-center justify-center"
+        >
+          {muted ? <VolumeX className="h-5 w-5 text-red-400" /> : <Volume2 className="h-5 w-5 text-zinc-400" />}
+        </Toggle>
+
+        <Toggle
+          pressed={pinned}
+          onPressedChange={setPinned}
+          variant="retro"
+          size="lg"
+          className="h-11 w-11 p-0 flex items-center justify-center"
+        >
+          <Pin className={`h-5 w-5 transition-transform duration-200 ${pinned ? 'rotate-45' : 'text-muted-foreground/60'}`} />
+        </Toggle>
+
+        <Toggle
+          pressed={starred}
+          onPressedChange={setStarred}
+          variant="glow"
+          size="lg"
+          className="h-11 w-11 p-0 flex items-center justify-center"
+        >
+          <Star className={`h-5 w-5 transition-transform duration-200 ${starred ? 'fill-amber-400 text-amber-400 scale-110' : 'text-zinc-400'}`} />
+        </Toggle>
+      </div>
+
+      {/* Row 2 */}
+      <div className="flex flex-wrap gap-4 items-center justify-center">
+        <Toggle
+          pressed={locked}
+          onPressedChange={setLocked}
+          variant="cyberpunk"
+          size="lg"
+          className="h-11 w-11 p-0 flex items-center justify-center"
+        >
+          {locked ? <Lock className="h-5 w-5 text-emerald-400" /> : <Unlock className="h-5 w-5 text-zinc-500" />}
+        </Toggle>
+
+        <Toggle
+          pressed={visible}
+          onPressedChange={setVisible}
+          variant="glass"
+          size="lg"
+          className="h-11 w-11 p-0 flex items-center justify-center"
+        >
+          {visible ? <Eye className="h-5 w-5 text-emerald-400" /> : <EyeOff className="h-5 w-5 text-zinc-500" />}
+        </Toggle>
+
+        <Toggle
+          pressed={active}
+          onPressedChange={setActive}
+          variant="retro"
+          size="lg"
+          className="rounded-full h-11 w-11 p-0 flex items-center justify-center"
+        >
+          <Power className={`h-5 w-5 transition-transform duration-200 ${active ? 'text-emerald-500 scale-110' : 'text-muted-foreground'}`} />
+        </Toggle>
+
+        <Toggle
+          pressed={notified}
+          onPressedChange={setNotified}
+          variant="glow"
+          size="lg"
+          className="h-11 w-11 p-0 flex items-center justify-center"
+        >
+          {notified ? <Bell className="h-5 w-5 text-purple-400 animate-bounce" /> : <BellOff className="h-5 w-5 text-zinc-500" />}
+        </Toggle>
+
+        <Toggle
+          pressed={darkMode}
+          onPressedChange={setDarkMode}
+          variant="glass"
+          size="lg"
+          className="h-11 w-11 p-0 flex items-center justify-center"
+        >
+          {darkMode ? <Moon className="h-5 w-5 text-yellow-400" /> : <Sun className="h-5 w-5 text-zinc-400" />}
+        </Toggle>
+      </div>
+
+      {/* Row 3 */}
+      <div className="flex flex-wrap gap-4 items-center justify-center">
+        <Toggle
+          pressed={micActive}
+          onPressedChange={setMicActive}
+          variant="glow"
+          size="lg"
+          className="h-11 w-11 p-0 flex items-center justify-center"
+        >
+          {micActive ? <Mic className="h-5 w-5 text-purple-400" /> : <MicOff className="h-5 w-5 text-zinc-500" />}
+        </Toggle>
+
+        <Toggle
+          pressed={wifiActive}
+          onPressedChange={setWifiActive}
+          variant="cyberpunk"
+          size="lg"
+          className="h-11 w-11 p-0 flex items-center justify-center"
+        >
+          {wifiActive ? <Wifi className="h-5 w-5 text-emerald-400" /> : <WifiOff className="h-5 w-5 text-red-500" />}
+        </Toggle>
+
+        <Toggle
+          pressed={isPlaying}
+          onPressedChange={setIsPlaying}
+          variant="retro"
+          size="lg"
+          className="h-11 w-11 p-0 flex items-center justify-center"
+        >
+          {isPlaying ? (
+            <Pause className="h-5 w-5 transition-transform duration-200 scale-110" />
+          ) : (
+            <Play className="h-5 w-5 transition-transform duration-200" />
+          )}
+        </Toggle>
+
+        <Toggle
+          pressed={shieldActive}
+          onPressedChange={setShieldActive}
+          variant="glass"
+          size="lg"
+          className="h-11 w-11 p-0 flex items-center justify-center"
+        >
+          {shieldActive ? <Shield className="h-5 w-5 text-emerald-400" /> : <ShieldAlert className="h-5 w-5 text-red-500" />}
+        </Toggle>
+
+        <Toggle
+          pressed={statusChecked}
+          onPressedChange={setStatusChecked}
+          variant="glow"
+          size="lg"
+          className="rounded-full h-11 w-11 p-0 flex items-center justify-center"
+        >
+          {statusChecked ? <CheckCircle2 className="h-5 w-5 text-emerald-400" /> : <XCircle className="h-5 w-5 text-zinc-500" />}
+        </Toggle>
+      </div>
+
+      {/* Row 4 */}
+      <div className="flex flex-wrap gap-4 items-center justify-center">
+        <Toggle
+          pressed={flameActive}
+          onPressedChange={setFlameActive}
+          variant="glow"
+          size="lg"
+          className="h-11 w-11 p-0 flex items-center justify-center"
+        >
+          <Flame
+            className={`h-5 w-5 transition-transform duration-200 ${flameActive ? 'text-orange-500 fill-orange-500 scale-110' : 'text-zinc-400'}`}
+          />
+        </Toggle>
+
+        <Toggle
+          pressed={heartBroken}
+          onPressedChange={setHeartBroken}
+          variant="glow"
+          size="lg"
+          className="h-11 w-11 p-0 flex items-center justify-center"
+        >
+          <HeartCrack
+            className={`h-5 w-5 transition-transform duration-200 ${heartBroken ? 'text-red-500 scale-110' : 'text-zinc-400'}`}
+          />
+        </Toggle>
+
+        <Toggle
+          pressed={sparkleActive}
+          onPressedChange={setSparkleActive}
+          variant="glass"
+          size="lg"
+          className="h-11 w-11 p-0 flex items-center justify-center"
+        >
+          <Sparkles
+            className={`h-5 w-5 transition-transform duration-200 ${sparkleActive ? 'text-purple-400 fill-purple-400 scale-110' : 'text-zinc-400'}`}
+          />
+        </Toggle>
+
+        <Toggle
+          pressed={trashActive}
+          onPressedChange={setTrashActive}
+          variant="retro"
+          size="lg"
+          className="h-11 w-11 p-0 flex items-center justify-center"
+        >
+          <Trash2
+            className={`h-5 w-5 transition-transform duration-200 ${trashActive ? 'text-red-500 scale-110' : 'text-muted-foreground'}`}
+          />
+        </Toggle>
+
+        <Toggle
+          pressed={helpActive}
+          onPressedChange={setHelpActive}
+          variant="glass"
+          size="lg"
+          className="rounded-full h-11 w-11 p-0 flex items-center justify-center"
+        >
+          <HelpCircle
+            className={`h-5 w-5 transition-transform duration-200 ${helpActive ? 'text-blue-400 scale-110' : 'text-zinc-500'}`}
+          />
+        </Toggle>
+      </div>
+    </div>
+  )
+}
+```
+</ComponentPreview>
+
+## Props
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'retro' | 'glow' | 'cyberpunk'"
+    default="'default'"
+    description="The visual theme preset style of the Toggle control."
+  />
+  <PropRow
+    prop="size"
+    type="'default' | 'sm' | 'lg'"
+    default="'default'"
+    description="The button size variation."
+  />
+  <PropRow
+    prop="pressed"
+    type="boolean"
+    default="undefined"
+    description="The controlled active state of the button."
+  />
+  <PropRow
+    prop="onPressedChange"
+    type="(pressed: boolean) => void"
+    default="undefined"
+    description="Event handler triggered when the active state changes."
+  />
+</PropsTable>

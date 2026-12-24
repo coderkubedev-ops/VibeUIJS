@@ -1,0 +1,149 @@
+# VibeUIJS
+
+> VibeUIJS is a React & Next.js copy-and-paste component library built on Radix UI, Tailwind CSS (v3 & v4), tailwind-variants, Motion, and OGL WebGL shaders with built-in multi-aesthetic presets (`default`, `glass`, `glow`, `retro`, `cyberpunk`).
+
+## Quick CLI Reference
+
+- `npx vibeuijs init --preset glass` — Initialize config, utils, and theme preset
+- `npx vibeuijs add <name> --dry-run` — Preview files, CSS keyframes, and npm packages
+- `npx vibeuijs list` — Browse all registry items
+- `npx vibeuijs mcp` — Start the stdio MCP server
+
+## Registry Endpoints
+
+- Master Index: https://vibeuijs.com/registry/index.json
+- Shadcn-Compatible Manifest: https://vibeuijs.com/registry.json
+- MCP Config: https://vibeuijs.com/mcp.json
+
+## Components & Templates
+
+### UI Primitives
+
+- [Accordion](https://vibeuijs.com/docs/components/accordion.md): `npx vibeuijs add accordion`
+- [Alert Dialog](https://vibeuijs.com/docs/components/alert-dialog.md): `npx vibeuijs add alert-dialog`
+- [Alert](https://vibeuijs.com/docs/components/alert.md): `npx vibeuijs add alert`
+- [Aspect Ratio](https://vibeuijs.com/docs/components/aspect-ratio.md): `npx vibeuijs add aspect-ratio`
+- [Avatar](https://vibeuijs.com/docs/components/avatar.md): `npx vibeuijs add avatar`
+- [Badge](https://vibeuijs.com/docs/components/badge.md): `npx vibeuijs add badge`
+- [Bento Grid](https://vibeuijs.com/docs/components/bento-grid.md): `npx vibeuijs add bento-grid`
+- [Breadcrumb](https://vibeuijs.com/docs/components/breadcrumb.md): `npx vibeuijs add breadcrumb`
+- [Button Group](https://vibeuijs.com/docs/components/button-group.md): `npx vibeuijs add button-group`
+- [Button](https://vibeuijs.com/docs/components/button.md): `npx vibeuijs add button`
+- [Calendar](https://vibeuijs.com/docs/components/calendar.md): `npx vibeuijs add calendar`
+- [Card](https://vibeuijs.com/docs/components/card.md): `npx vibeuijs add card`
+- [Carousel](https://vibeuijs.com/docs/components/carousel.md): `npx vibeuijs add carousel`
+- [Chart](https://vibeuijs.com/docs/components/chart.md): `npx vibeuijs add chart`
+- [Checkbox](https://vibeuijs.com/docs/components/checkbox.md): `npx vibeuijs add checkbox`
+- [Collapsible](https://vibeuijs.com/docs/components/collapsible.md): `npx vibeuijs add collapsible`
+- [Combobox](https://vibeuijs.com/docs/components/combobox.md): `npx vibeuijs add combobox`
+- [Command](https://vibeuijs.com/docs/components/command.md): `npx vibeuijs add command`
+- [Context Menu](https://vibeuijs.com/docs/components/context-menu.md): `npx vibeuijs add context-menu`
+- [Date Picker](https://vibeuijs.com/docs/components/date-picker.md): `npx vibeuijs add date-picker`
+- [Dialog](https://vibeuijs.com/docs/components/dialog.md): `npx vibeuijs add dialog`
+- [Drawer](https://vibeuijs.com/docs/components/drawer.md): `npx vibeuijs add drawer`
+- [Dropdown Menu](https://vibeuijs.com/docs/components/dropdown-menu.md): `npx vibeuijs add dropdown-menu`
+- [Empty](https://vibeuijs.com/docs/components/empty.md): `npx vibeuijs add empty`
+- [Field](https://vibeuijs.com/docs/components/field.md): `npx vibeuijs add field`
+- [File Tree](https://vibeuijs.com/docs/components/file-tree.md): `npx vibeuijs add file-tree`
+- [Form](https://vibeuijs.com/docs/components/form.md): `npx vibeuijs add form`
+- [Hover Card](https://vibeuijs.com/docs/components/hover-card.md): `npx vibeuijs add hover-card`
+- [Infinite Scroll](https://vibeuijs.com/docs/components/infinite-scroll.md): `npx vibeuijs add infinite-scroll`
+- [Input Group](https://vibeuijs.com/docs/components/input-group.md): `npx vibeuijs add input-group`
+- [Input Otp](https://vibeuijs.com/docs/components/input-otp.md): `npx vibeuijs add input-otp`
+- [Input](https://vibeuijs.com/docs/components/input.md): `npx vibeuijs add input`
+- [Iphone](https://vibeuijs.com/docs/components/iphone.md): `npx vibeuijs add iphone`
+- [Item](https://vibeuijs.com/docs/components/item.md): `npx vibeuijs add item`
+- [Kbd](https://vibeuijs.com/docs/components/kbd.md): `npx vibeuijs add kbd`
+- [Label](https://vibeuijs.com/docs/components/label.md): `npx vibeuijs add label`
+- [Layout Shell](https://vibeuijs.com/docs/components/layout-shell.md): `npx vibeuijs add layout-shell`
+- [Marker](https://vibeuijs.com/docs/components/marker.md): `npx vibeuijs add marker`
+- [Menubar](https://vibeuijs.com/docs/components/menubar.md): `npx vibeuijs add menubar`
+- [Message](https://vibeuijs.com/docs/components/message.md): `npx vibeuijs add message`
+- [Multi Select](https://vibeuijs.com/docs/components/multi-select.md): `npx vibeuijs add multi-select`
+- [Native Select](https://vibeuijs.com/docs/components/native-select.md): `npx vibeuijs add native-select`
+- [Navigation Menu](https://vibeuijs.com/docs/components/navigation-menu.md): `npx vibeuijs add navigation-menu`
+- [Pagination](https://vibeuijs.com/docs/components/pagination.md): `npx vibeuijs add pagination`
+- [Popover](https://vibeuijs.com/docs/components/popover.md): `npx vibeuijs add popover`
+- [Progress](https://vibeuijs.com/docs/components/progress.md): `npx vibeuijs add progress`
+- [Radio Group](https://vibeuijs.com/docs/components/radio-group.md): `npx vibeuijs add radio-group`
+- [Resizable](https://vibeuijs.com/docs/components/resizable.md): `npx vibeuijs add resizable`
+- [Safari](https://vibeuijs.com/docs/components/safari.md): `npx vibeuijs add safari`
+- [Scroll Area](https://vibeuijs.com/docs/components/scroll-area.md): `npx vibeuijs add scroll-area`
+- [Select](https://vibeuijs.com/docs/components/select.md): `npx vibeuijs add select`
+- [Separator](https://vibeuijs.com/docs/components/separator.md): `npx vibeuijs add separator`
+- [Sheet](https://vibeuijs.com/docs/components/sheet.md): `npx vibeuijs add sheet`
+- [Sidebar](https://vibeuijs.com/docs/components/sidebar.md): `npx vibeuijs add sidebar`
+- [Skeleton](https://vibeuijs.com/docs/components/skeleton.md): `npx vibeuijs add skeleton`
+- [Slider](https://vibeuijs.com/docs/components/slider.md): `npx vibeuijs add slider`
+- [Sonner](https://vibeuijs.com/docs/components/sonner.md): `npx vibeuijs add sonner`
+- [Spinner](https://vibeuijs.com/docs/components/spinner.md): `npx vibeuijs add spinner`
+- [Spotlight Card](https://vibeuijs.com/docs/components/spotlight-card.md): `npx vibeuijs add spotlight-card`
+- [Switch](https://vibeuijs.com/docs/components/switch.md): `npx vibeuijs add switch`
+- [Table](https://vibeuijs.com/docs/components/table.md): `npx vibeuijs add table`
+- [Tabs](https://vibeuijs.com/docs/components/tabs.md): `npx vibeuijs add tabs`
+- [Textarea](https://vibeuijs.com/docs/components/textarea.md): `npx vibeuijs add textarea`
+- [Theme Switcher](https://vibeuijs.com/docs/components/theme-switcher.md): `npx vibeuijs add theme-switcher`
+- [Toast](https://vibeuijs.com/docs/components/toast.md): `npx vibeuijs add toast`
+- [Toggle Group](https://vibeuijs.com/docs/components/toggle-group.md): `npx vibeuijs add toggle-group`
+- [Toggle](https://vibeuijs.com/docs/components/toggle.md): `npx vibeuijs add toggle`
+- [Tooltip](https://vibeuijs.com/docs/components/tooltip.md): `npx vibeuijs add tooltip`
+- [Uploader](https://vibeuijs.com/docs/components/uploader.md): `npx vibeuijs add uploader`
+
+### Motion & Text Animations
+
+- [Animated Beam](https://vibeuijs.com/docs/animations/animated-beam.md): `npx vibeuijs add animated-beam`
+- [Animated Gradient Text](https://vibeuijs.com/docs/animations/animated-gradient-text.md): `npx vibeuijs add animated-gradient-text`
+- [Animated List](https://vibeuijs.com/docs/animations/animated-list.md): `npx vibeuijs add animated-list`
+- [Animated Shiny Text](https://vibeuijs.com/docs/animations/animated-shiny-text.md): `npx vibeuijs add animated-shiny-text`
+- [Aurora Text](https://vibeuijs.com/docs/animations/aurora-text.md): `npx vibeuijs add aurora-text`
+- [Blur Fade](https://vibeuijs.com/docs/animations/blur-fade.md): `npx vibeuijs add blur-fade`
+- [Border Beam](https://vibeuijs.com/docs/animations/border-beam.md): `npx vibeuijs add border-beam`
+- [Comic Text](https://vibeuijs.com/docs/animations/comic-text.md): `npx vibeuijs add comic-text`
+- [Dia Text Reveal](https://vibeuijs.com/docs/animations/dia-text-reveal.md): `npx vibeuijs add dia-text-reveal`
+- [Dock](https://vibeuijs.com/docs/animations/dock.md): `npx vibeuijs add dock`
+- [Hyper Text](https://vibeuijs.com/docs/animations/hyper-text.md): `npx vibeuijs add hyper-text`
+- [Kinetic Text](https://vibeuijs.com/docs/animations/kinetic-text.md): `npx vibeuijs add kinetic-text`
+- [Line Shadow Text](https://vibeuijs.com/docs/animations/line-shadow-text.md): `npx vibeuijs add line-shadow-text`
+- [Magic Card](https://vibeuijs.com/docs/animations/magic-card.md): `npx vibeuijs add magic-card`
+- [Marquee](https://vibeuijs.com/docs/animations/marquee.md): `npx vibeuijs add marquee`
+- [Message Scroller](https://vibeuijs.com/docs/animations/message-scroller.md): `npx vibeuijs add message-scroller`
+- [Morphing Text](https://vibeuijs.com/docs/animations/morphing-text.md): `npx vibeuijs add morphing-text`
+- [Number Ticker](https://vibeuijs.com/docs/animations/number-ticker.md): `npx vibeuijs add number-ticker`
+- [Orbiting Circles](https://vibeuijs.com/docs/animations/orbiting-circles.md): `npx vibeuijs add orbiting-circles`
+- [Scroll Based Velocity](https://vibeuijs.com/docs/animations/scroll-based-velocity.md): `npx vibeuijs add scroll-based-velocity`
+- [Shimmer Button](https://vibeuijs.com/docs/animations/shimmer-button.md): `npx vibeuijs add shimmer-button`
+- [Shine Border](https://vibeuijs.com/docs/animations/shine-border.md): `npx vibeuijs add shine-border`
+- [Sparkles Text](https://vibeuijs.com/docs/animations/sparkles-text.md): `npx vibeuijs add sparkles-text`
+- [Spinning Text](https://vibeuijs.com/docs/animations/spinning-text.md): `npx vibeuijs add spinning-text`
+- [Terminal](https://vibeuijs.com/docs/animations/terminal.md): `npx vibeuijs add terminal`
+- [Text 3d Flip](https://vibeuijs.com/docs/animations/text-3d-flip.md): `npx vibeuijs add text-3d-flip`
+- [Text Animate](https://vibeuijs.com/docs/animations/text-animate.md): `npx vibeuijs add text-animate`
+- [Text Glitch](https://vibeuijs.com/docs/animations/text-glitch.md): `npx vibeuijs add text-glitch`
+- [Text Reveal](https://vibeuijs.com/docs/animations/text-reveal.md): `npx vibeuijs add text-reveal`
+- [Typing Animation](https://vibeuijs.com/docs/animations/typing-animation.md): `npx vibeuijs add typing-animation`
+- [Video Text](https://vibeuijs.com/docs/animations/video-text.md): `npx vibeuijs add video-text`
+- [Word Rotate](https://vibeuijs.com/docs/animations/word-rotate.md): `npx vibeuijs add word-rotate`
+
+### WebGL Backgrounds
+
+- [Dot Pattern](https://vibeuijs.com/docs/backgrounds/dot-pattern.md): `npx vibeuijs add dot-pattern`
+- [Grid Pattern](https://vibeuijs.com/docs/backgrounds/grid-pattern.md): `npx vibeuijs add grid-pattern`
+- [Light Tunnel](https://vibeuijs.com/docs/backgrounds/light-tunnel.md): `npx vibeuijs add light-tunnel`
+- [Lightfall](https://vibeuijs.com/docs/backgrounds/lightfall.md): `npx vibeuijs add lightfall`
+- [Meteors](https://vibeuijs.com/docs/backgrounds/meteors.md): `npx vibeuijs add meteors`
+- [Particles](https://vibeuijs.com/docs/backgrounds/particles.md): `npx vibeuijs add particles`
+- [Scanner](https://vibeuijs.com/docs/backgrounds/scanner.md): `npx vibeuijs add scanner`
+- [Sliced Waves](https://vibeuijs.com/docs/backgrounds/sliced-waves.md): `npx vibeuijs add sliced-waves`
+- [Web Threads](https://vibeuijs.com/docs/backgrounds/web-threads.md): `npx vibeuijs add web-threads`
+
+### Application Blocks
+
+- [Dashboard 02](https://vibeuijs.com/blocks/dashboard-02): `npx vibeuijs add dashboard-02`
+- [Auth 01](https://vibeuijs.com/blocks/auth-01): `npx vibeuijs add auth-01`
+- [Chat 01](https://vibeuijs.com/blocks/chat-01): `npx vibeuijs add chat-01`
+- [Crypto Glass 01](https://vibeuijs.com/blocks/crypto-glass-01): `npx vibeuijs add crypto-glass-01`
+- [Dashboard 01](https://vibeuijs.com/blocks/dashboard-01): `npx vibeuijs add dashboard-01`
+- [Ecommerce 01](https://vibeuijs.com/blocks/ecommerce-01): `npx vibeuijs add ecommerce-01`
+- [Ecommerce 02](https://vibeuijs.com/blocks/ecommerce-02): `npx vibeuijs add ecommerce-02`
+- [Kanban 01](https://vibeuijs.com/blocks/kanban-01): `npx vibeuijs add kanban-01`
+- [Pricing 01](https://vibeuijs.com/blocks/pricing-01): `npx vibeuijs add pricing-01`

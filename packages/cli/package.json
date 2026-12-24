@@ -1,0 +1,69 @@
+{
+  "name": "vibeuijs",
+  "version": "0.2.0",
+  "description": "The official CLI companion for VibeUIJS - A premium themed React and Next.js component library featuring 110+ accessible components, animations, WebGL shaders, and application blocks.",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "nextjs",
+    "tailwind",
+    "tailwind-css-v4",
+    "radix-ui",
+    "components",
+    "cli",
+    "vibeuijs",
+    "vibeuijs-cli",
+    "vibeui",
+    "vibe-ui",
+    "ui-library",
+    "component-library",
+    "glassmorphism",
+    "components-cli",
+    "dark-mode",
+    "typescript",
+    "accessible",
+    "themed-components",
+    "admin-dashboard",
+    "layout-shell",
+    "saas-pricing",
+    "kanban-board",
+    "application-blocks",
+    "motion-animations",
+    "webgl-shaders"
+  ],
+  "homepage": "https://vibeuijs.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/coderkubedev-ops/VibeUIJS.git"
+  },
+  "bugs": {
+    "url": "https://github.com/coderkubedev-ops/VibeUIJS/issues"
+  },
+  "main": "./dist/index.js",
+  "bin": {
+    "vibeuijs": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "commander": "^12.0.0",
+    "fs-extra": "^11.2.0",
+    "prompts": "^2.4.2",
+    "typescript": "^5.4.5"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/prompts": "^2.4.9",
+    "vitest": "^1.4.0"
+  }
+}

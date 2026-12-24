@@ -1,0 +1,416 @@
+# Empty State
+
+An empty state container used to present clear guidance, icons, and call-to-action buttons when content is absent.
+
+## Preview
+
+<ComponentPreview>
+  <Empty className="w-full max-w-sm">
+    <EmptyIcon>
+      <FolderOpen className="h-6 w-6" />
+    </EmptyIcon>
+    <EmptyTitle>No Projects Found</EmptyTitle>
+    <EmptyDescription>
+      You haven't created any workspace projects yet. Get started by creating your first project.
+    </EmptyDescription>
+    <EmptyActions>
+      <Button variant="default">Create Project</Button>
+    </EmptyActions>
+  </Empty>
+
+```tsx
+import {
+  Empty,
+  EmptyIcon,
+  EmptyTitle,
+  EmptyDescription,
+  EmptyActions,
+} from '@/components/ui/empty'
+import { Button } from '@/components/ui/button'
+import { FolderOpen } from 'lucide-react'
+
+export function EmptyDemo() {
+  return (
+    <Empty className="w-full max-w-sm">
+      <EmptyIcon>
+        <FolderOpen className="h-6 w-6" />
+      </EmptyIcon>
+      <EmptyTitle>No Projects Found</EmptyTitle>
+      <EmptyDescription>
+        You haven't created any workspace projects yet. Get started by creating your first project.
+      </EmptyDescription>
+      <EmptyActions>
+        <Button variant="default">Create Project</Button>
+      </EmptyActions>
+    </Empty>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="empty" vibeDeps="button" npmDeps="tailwind-variants lucide-react">
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import { tv, type VariantProps } from 'tailwind-variants'
+import { cn } from '@/lib/utils'
+
+const emptyVariants = tv({
+  base: 'flex flex-col items-center justify-center text-center p-8 rounded-2xl border transition-all duration-200',
+  variants: {
+    variant: {
+      default: 'bg-card border-border shadow-xs text-card-foreground',
+      glass:
+        'bg-white/5 dark:bg-black/30 border-white/10 dark:border-white/5 backdrop-blur-md shadow-md text-foreground',
+      retro:
+        'border-2 border-foreground bg-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] rounded-none text-foreground',
+      glow: 'bg-card border-primary/20 shadow-[0_0_25px_rgba(168,85,247,0.08)] text-card-foreground',
+    },
+  },
+  defaultVariants: {
+    variant: 'default',
+  },
+})
+
+const emptyIconVariants = tv({
+  base: 'flex items-center justify-center rounded-2xl p-3.5 mb-4 text-muted-foreground transition-all duration-200',
+  variants: {
+    variant: {
+      default: 'bg-muted border border-border/60',
+      glass: 'bg-white/10 dark:bg-white/5 border border-white/15 backdrop-blur-md text-foreground',
+      retro:
+        'border-2 border-foreground bg-background shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] rounded-none text-foreground',
+      glow: 'bg-primary/10 border border-primary/30 text-primary shadow-[0_0_15px_rgba(168,85,247,0.2)]',
+    },
+  },
+  defaultVariants: {
+    variant: 'default',
+  },
+})
+
+export interface EmptyProps
+  extends React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof emptyVariants> {}
+
+export const Empty = React.forwardRef<HTMLDivElement, EmptyProps>(
+  ({ className, variant = 'default', children, ...props }, ref) => {
+    return (
+      <div ref={ref} className={cn(emptyVariants({ variant }), className)} {...props}>
+        {children}
+      </div>
+    )
+  },
+)
+Empty.displayName = 'Empty'
+
+export interface EmptyIconProps
+  extends React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof emptyIconVariants> {}
+
+export const EmptyIcon = React.forwardRef<HTMLDivElement, EmptyIconProps>(
+  ({ className, variant = 'default', children, ...props }, ref) => {
+    return (
+      <div ref={ref} className={cn(emptyIconVariants({ variant }), className)} {...props}>
+        {children}
+      </div>
+    )
+  },
+)
+EmptyIcon.displayName = 'EmptyIcon'
+
+export const EmptyMedia = EmptyIcon
+
+export const EmptyTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHeadingElement>>(
+  ({ className, children, ...props }, ref) => {
+    return (
+      <h3 ref={ref} className={cn('text-base font-semibold tracking-tight text-foreground mb-1', className)} {...props}>
+        {children}
+      </h3>
+    )
+  },
+)
+EmptyTitle.displayName = 'EmptyTitle'
+
+export const EmptyDescription = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, children, ...props }, ref) => {
+    return (
+      <div ref={ref} className={cn('text-xs text-muted-foreground max-w-xs mb-6 leading-relaxed', className)} {...props}>
+        {children}
+      </div>
+    )
+  },
+)
+EmptyDescription.displayName = 'EmptyDescription'
+
+export const EmptyActions = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, children, ...props }, ref) => {
+    return (
+      <div ref={ref} className={cn('flex items-center justify-center gap-2.5', className)} {...props}>
+        {children}
+      </div>
+    )
+  },
+)
+EmptyActions.displayName = 'EmptyActions'
+```
+
+</Installation>
+
+## Examples
+
+Explore real-world design patterns — search filters, glassmorphic inboxes, red error states, and compact inline layouts.
+
+<ComponentPreview>
+  <div className="flex flex-wrap gap-6 items-stretch justify-center w-full py-4 px-2">
+    
+    {/* Search Filter */}
+    <Empty className="w-full max-w-sm flex-1 min-w-[280px]">
+      <EmptyIcon variant="glow">
+        <SearchIcon className="h-6 w-6" />
+      </EmptyIcon>
+      <EmptyTitle>No Search Matches</EmptyTitle>
+      <EmptyDescription>
+        We couldn't find any results matching your search terms. Try checking for typos or using different keywords.
+      </EmptyDescription>
+      <EmptyActions>
+        <Button variant="outline">Clear Search Filter</Button>
+      </EmptyActions>
+    </Empty>
+
+    {/* Connection Error */}
+    <Empty className="w-full max-w-sm flex-1 min-w-[280px]">
+      <EmptyIcon className="bg-destructive/10 text-destructive border-destructive/20">
+        <AlertTriangle className="h-6 w-6" />
+      </EmptyIcon>
+      <EmptyTitle>Connection Timeout</EmptyTitle>
+      <EmptyDescription>
+        Unable to sync data with the server. Please verify your network connection and try again.
+      </EmptyDescription>
+      <EmptyActions>
+        <Button variant="destructive" className="gap-2">
+          <RefreshCwIcon className="h-4 w-4" />
+          <span>Retry Connection</span>
+        </Button>
+      </EmptyActions>
+    </Empty>
+
+    {/* Compact Domain */}
+    <div className="rounded-xl border border-border p-6 text-center w-full max-w-sm flex-1 min-w-[280px] bg-card/50 flex flex-col items-center justify-center">
+      <EmptyIcon className="mx-auto h-12 w-12 p-0 mb-3">
+        <GlobeIcon className="h-5 w-5" />
+      </EmptyIcon>
+      <h3 className="font-semibold text-sm">No Custom Domains</h3>
+      <div className="text-xs text-muted-foreground mt-1 mb-4 max-w-[220px]">
+        Connect a custom domain name to customize your app URL.
+      </div>
+      <Button size="sm" variant="outline" className="mt-auto">
+        Connect Domain
+      </Button>
+    </div>
+
+  </div>
+
+```tsx
+import {
+  Empty,
+  EmptyIcon,
+  EmptyTitle,
+  EmptyDescription,
+  EmptyActions,
+} from '@/components/ui/empty'
+import { Button } from '@/components/ui/button'
+import { SearchIcon, AlertTriangle, RefreshCwIcon, GlobeIcon } from 'lucide-react'
+
+export default function EmptyExamples() {
+  return (
+    <div className="flex flex-wrap gap-6 items-stretch justify-center w-full">
+      {/* 1. Search Filter */}
+      <Empty className="w-full max-w-sm flex-1 min-w-[280px]">
+        <EmptyIcon variant="glow">
+          <SearchIcon className="h-6 w-6" />
+        </EmptyIcon>
+        <EmptyTitle>No Search Matches</EmptyTitle>
+        <EmptyDescription>
+          We couldn't find any results matching your search terms. Try checking for typos or using different keywords.
+        </EmptyDescription>
+        <EmptyActions>
+          <Button variant="outline">Clear Search Filter</Button>
+        </EmptyActions>
+      </Empty>
+
+      {/* 2. Connection Error */}
+      <Empty className="w-full max-w-sm flex-1 min-w-[280px]">
+        <EmptyIcon className="bg-destructive/10 text-destructive border-destructive/20">
+          <AlertTriangle className="h-6 w-6" />
+        </EmptyIcon>
+        <EmptyTitle>Connection Timeout</EmptyTitle>
+        <EmptyDescription>
+          Unable to sync data with the server. Please verify your network connection and try again.
+        </EmptyDescription>
+        <EmptyActions>
+          <Button variant="destructive" className="gap-2">
+            <RefreshCwIcon className="h-4 w-4" />
+            <span>Retry Connection</span>
+          </Button>
+        </EmptyActions>
+      </Empty>
+
+      {/* 3. Compact Domain */}
+      <div className="rounded-xl border border-border p-6 text-center w-full max-w-sm flex-1 min-w-[280px] bg-card/50 flex flex-col items-center justify-center">
+        <EmptyIcon className="mx-auto h-12 w-12 p-0 mb-3">
+          <GlobeIcon className="h-5 w-5" />
+        </EmptyIcon>
+        <h3 className="font-semibold text-sm">No Custom Domains</h3>
+        <p className="text-xs text-muted-foreground mt-1 mb-4 max-w-[220px]">
+          Connect a custom domain name to customize your app URL.
+        </p>
+        <Button size="sm" variant="outline" className="mt-auto">
+          Connect Domain
+        </Button>
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Themes
+
+Explore design aesthetics side-by-side.
+
+<ComponentPreview>
+  <div className="flex flex-wrap gap-6 items-stretch justify-center w-full py-4 px-2">
+    
+    {/* Default */}
+    <Empty variant="default" className="w-full max-w-sm flex-1 min-w-[280px]">
+      <EmptyIcon variant="default">
+        <FolderOpen className="h-6 w-6" />
+      </EmptyIcon>
+      <EmptyTitle>Default Layout</EmptyTitle>
+      <EmptyDescription>
+        Standard style featuring standard borders and soft drop shadows.
+      </EmptyDescription>
+      <EmptyActions>
+        <Button variant="default">Select</Button>
+      </EmptyActions>
+    </Empty>
+
+    {/* Glassmorphic */}
+    <Empty variant="glass" className="w-full max-w-sm flex-1 min-w-[280px]">
+      <EmptyIcon variant="glass">
+        <InboxIcon className="h-6 w-6" />
+      </EmptyIcon>
+      <EmptyTitle>Glassmorphic UI</EmptyTitle>
+      <EmptyDescription>
+        All caught up! Translucent saturation with backdrop blur textures.
+      </EmptyDescription>
+      <EmptyActions>
+        <Button variant="glass">Refresh Feed</Button>
+      </EmptyActions>
+    </Empty>
+
+    {/* Retro */}
+    <Empty variant="retro" className="w-full max-w-sm flex-1 min-w-[280px]">
+      <EmptyIcon variant="retro">
+        <Layers className="h-6 w-6" />
+      </EmptyIcon>
+      <EmptyTitle>RETRO NEOBRUTALISM</EmptyTitle>
+      <EmptyDescription>
+        Bold 2px border strokes and hard flat offset shadows.
+      </EmptyDescription>
+      <EmptyActions>
+        <Button variant="retro">INITIALIZE SYSTEM</Button>
+      </EmptyActions>
+    </Empty>
+
+  </div>
+
+```tsx
+import {
+  Empty,
+  EmptyIcon,
+  EmptyTitle,
+  EmptyDescription,
+  EmptyActions,
+} from '@/components/ui/empty'
+import { Button } from '@/components/ui/button'
+import { FolderOpen, InboxIcon, Layers } from 'lucide-react'
+
+export default function EmptyThemes() {
+  return (
+    <div className="flex flex-wrap gap-6 items-stretch justify-center w-full">
+      {/* Default */}
+      <Empty variant="default" className="w-full max-w-sm flex-1 min-w-[280px]">
+        <EmptyIcon variant="default">
+          <FolderOpen className="h-6 w-6" />
+        </EmptyIcon>
+        <EmptyTitle>Default Layout</EmptyTitle>
+        <EmptyDescription>
+          Standard style featuring standard borders and soft drop shadows.
+        </EmptyDescription>
+        <EmptyActions>
+          <Button variant="default">Select</Button>
+        </EmptyActions>
+      </Empty>
+
+      {/* Glassmorphic */}
+      <Empty variant="glass" className="w-full max-w-sm flex-1 min-w-[280px]">
+        <EmptyIcon variant="glass">
+          <InboxIcon className="h-6 w-6" />
+        </EmptyIcon>
+        <EmptyTitle>Glassmorphic UI</EmptyTitle>
+        <EmptyDescription>
+          All caught up! Translucent saturation with backdrop blur textures.
+        </EmptyDescription>
+        <EmptyActions>
+          <Button variant="glass">Refresh Feed</Button>
+        </EmptyActions>
+      </Empty>
+
+      {/* Retro */}
+      <Empty variant="retro" className="w-full max-w-sm flex-1 min-w-[280px]">
+        <EmptyIcon variant="retro">
+          <Layers className="h-6 w-6" />
+        </EmptyIcon>
+        <EmptyTitle>RETRO NEOBRUTALISM</EmptyTitle>
+        <EmptyDescription>
+          Bold 2px border strokes and hard flat offset shadows.
+        </EmptyDescription>
+        <EmptyActions>
+          <Button variant="retro">INITIALIZE SYSTEM</Button>
+        </EmptyActions>
+      </Empty>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Props
+
+### Empty
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'retro' | 'glow'"
+    default="'default'"
+    description="The visual aesthetic theme to apply to the empty state container card."
+  />
+</PropsTable>
+
+### EmptyIcon
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'retro' | 'glow'"
+    default="'default'"
+    description="The visual aesthetic theme to apply to the icon badge background."
+  />
+</PropsTable>

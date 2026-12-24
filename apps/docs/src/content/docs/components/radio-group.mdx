@@ -1,0 +1,237 @@
+# Radio Group
+
+A set of checkable buttons—known as radio buttons—where no more than one button can be checked at a time.
+
+## Preview
+
+<ComponentPreview>
+  <RadioGroupDemoBasic />
+
+```tsx
+import { Label } from '@/components/ui/label'
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+
+export function RadioGroupDemo() {
+  return (
+    <RadioGroup defaultValue="option-one">
+      <div className="flex items-center space-x-2">
+        <RadioGroupItem value="option-one" id="option-one" />
+        <Label htmlFor="option-one">Option One</Label>
+      </div>
+      <div className="flex items-center space-x-2">
+        <RadioGroupItem value="option-two" id="option-two" />
+        <Label htmlFor="option-two">Option Two</Label>
+      </div>
+    </RadioGroup>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="radio-group" npmDeps="@radix-ui/react-radio-group lucide-react tailwind-variants" vibeDeps="label">
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import * as RadioGroupPrimitive from '@radix-ui/react-radio-group'
+import { tv, type VariantProps } from 'tailwind-variants'
+import { cn } from '@/lib/utils'
+
+const radioGroupRootVariants = tv({
+  base: 'grid gap-2.5',
+})
+
+const radioItemVariants = tv({
+  base: 'aspect-square h-4 w-4 shrink-0 rounded-full border text-foreground shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer inline-flex items-center justify-center transition-all duration-200 select-none my-auto',
+  variants: {
+    variant: {
+      default:
+        'border-input bg-background hover:border-primary data-[state=checked]:border-primary data-[state=checked]:bg-primary/5',
+      retro:
+        'border-2 border-foreground bg-background shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] rounded-none h-4 w-4',
+      glass:
+        'bg-white/10 dark:bg-black/30 border-black/20 dark:border-white/20 backdrop-blur-md hover:border-primary',
+      glow:
+        'border-primary/30 bg-primary/5 hover:border-primary/50 shadow-[0_0_8px_rgba(168,85,247,0.1)] data-[state=checked]:border-primary data-[state=checked]:bg-primary/10 data-[state=checked]:shadow-[0_0_12px_rgba(168,85,247,0.35)]',
+      cyberpunk:
+        'border-emerald-500/30 bg-emerald-950/10 dark:bg-black rounded-none text-emerald-500 hover:border-emerald-500/50 data-[state=checked]:border-emerald-500',
+    },
+  },
+  defaultVariants: {
+    variant: 'default',
+  },
+})
+
+const radioIndicatorVariants = tv({
+  base: 'transition-transform duration-200',
+  variants: {
+    variant: {
+      default: 'h-2 w-2 rounded-full bg-primary',
+      retro: 'h-1.5 w-1.5 bg-foreground rounded-none',
+      glass: 'h-2 w-2 rounded-full bg-primary',
+      glow: 'h-2 w-2 rounded-full bg-primary [filter:drop-shadow(0_0_3px_rgba(168,85,247,0.85))]',
+      cyberpunk: 'h-1.5 w-1.5 bg-emerald-500 rounded-none [filter:drop-shadow(0_0_2px_rgba(16,185,129,0.85))]',
+    },
+  },
+  defaultVariants: {
+    variant: 'default',
+  },
+})
+
+const RadioGroup = React.forwardRef<
+  React.ElementRef<typeof RadioGroupPrimitive.Root>,
+  React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Root>
+>(({ className, ...props }, ref) => {
+  return (
+    <RadioGroupPrimitive.Root
+      data-slot="radio-group"
+      className={cn(radioGroupRootVariants(), className)}
+      {...props}
+      ref={ref}
+    />
+  )
+})
+RadioGroup.displayName = RadioGroupPrimitive.Root.displayName
+
+export interface RadioGroupItemProps
+  extends
+    React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Item>,
+    VariantProps<typeof radioItemVariants> {}
+
+const RadioGroupItem = React.forwardRef<
+  React.ElementRef<typeof RadioGroupPrimitive.Item>,
+  RadioGroupItemProps
+>(({ className, variant = 'default', ...props }, ref) => {
+  return (
+    <RadioGroupPrimitive.Item
+      ref={ref}
+      data-slot="radio-group-item"
+      className={cn(
+        radioItemVariants({ variant }),
+        'aria-invalid:border-destructive aria-invalid:text-destructive dark:aria-invalid:border-destructive',
+        className,
+      )}
+      {...props}
+    >
+      <RadioGroupPrimitive.Indicator
+        data-slot="radio-group-indicator"
+        className="flex items-center justify-center h-full w-full"
+      >
+        <span className={cn(radioIndicatorVariants({ variant }))} />
+      </RadioGroupPrimitive.Indicator>
+    </RadioGroupPrimitive.Item>
+  )
+})
+RadioGroupItem.displayName = RadioGroupPrimitive.Item.displayName
+
+export { RadioGroup, RadioGroupItem }
+```
+
+</Installation>
+
+## Preset Variations
+
+Explore the different preset variants of the Radio Group component, supporting Default, Glassmorphic, Retro Neobrutalist, Neon Glow, and Cyberpunk styling configurations.
+
+<ComponentPreview>
+  <RadioGroupDemoPresets />
+
+```tsx
+import { Label } from '@/components/ui/label'
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+
+export default function RadioGroupPresets() {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full">
+      {/* Default style */}
+      <RadioGroup defaultValue="1">
+        <div className="flex items-center space-x-2">
+          <RadioGroupItem value="1" id="preset-def-1" />
+          <Label htmlFor="preset-def-1">Option A</Label>
+        </div>
+        <div className="flex items-center space-x-2">
+          <RadioGroupItem value="2" id="preset-def-2" />
+          <Label htmlFor="preset-def-2">Option B</Label>
+        </div>
+      </RadioGroup>
+
+      {/* Glassmorphic */}
+      <RadioGroup defaultValue="1">
+        <div className="flex items-center space-x-2">
+          <RadioGroupItem value="1" id="preset-glass-1" variant="glass" />
+          <Label htmlFor="preset-glass-1">Option A</Label>
+        </div>
+        <div className="flex items-center space-x-2">
+          <RadioGroupItem value="2" id="preset-glass-2" variant="glass" />
+          <Label htmlFor="preset-glass-2">Option B</Label>
+        </div>
+      </RadioGroup>
+
+      {/* Retro */}
+      <RadioGroup defaultValue="1">
+        <div className="flex items-center space-x-2">
+          <RadioGroupItem value="1" id="preset-retro-1" variant="retro" />
+          <Label htmlFor="preset-retro-1">Option A</Label>
+        </div>
+        <div className="flex items-center space-x-2">
+          <RadioGroupItem value="2" id="preset-retro-2" variant="retro" />
+          <Label htmlFor="preset-retro-2">Option B</Label>
+        </div>
+      </RadioGroup>
+
+      {/* Glow */}
+      <RadioGroup defaultValue="1">
+        <div className="flex items-center space-x-2">
+          <RadioGroupItem value="1" id="preset-glow-1" variant="glow" />
+          <Label htmlFor="preset-glow-1">Option A</Label>
+        </div>
+        <div className="flex items-center space-x-2">
+          <RadioGroupItem value="2" id="preset-glow-2" variant="glow" />
+          <Label htmlFor="preset-glow-2">Option B</Label>
+        </div>
+      </RadioGroup>
+
+      {/* Cyberpunk */}
+      <RadioGroup defaultValue="1">
+        <div className="flex items-center space-x-2">
+          <RadioGroupItem value="1" id="preset-cyber-1" variant="cyberpunk" />
+          <Label htmlFor="preset-cyber-1" className="font-mono text-emerald-500">OPTION_A</Label>
+        </div>
+        <div className="flex items-center space-x-2">
+          <RadioGroupItem value="2" id="preset-cyber-2" variant="cyberpunk" />
+          <Label htmlFor="preset-cyber-2" className="font-mono text-emerald-500">OPTION_B</Label>
+        </div>
+      </RadioGroup>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+
+## Props
+
+### RadioGroupItem
+
+<PropsTable>
+  <PropRow
+    prop="value"
+    type="string"
+    description="The unique value of the radio item within the radio group."
+  />
+  <PropRow
+    prop="variant"
+    type="'default' | 'retro' | 'glass' | 'glow' | 'cyberpunk'"
+    default="'default'"
+    description="The visual preset style variant of the radio button."
+  />
+  <PropRow
+    prop="disabled"
+    type="boolean"
+    default="false"
+    description="When true, prevents the user from interacting with the radio item."
+  />
+</PropsTable>

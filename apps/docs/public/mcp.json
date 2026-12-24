@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "vibeuijs": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "vibeuijs@latest",
+        "mcp"
+      ]
+    }
+  }
+}

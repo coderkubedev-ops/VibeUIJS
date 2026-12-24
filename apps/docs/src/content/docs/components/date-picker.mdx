@@ -1,0 +1,296 @@
+# Date Picker
+
+Date selection component combining popover panels, interactive calendars, and formatted date displays.
+
+<ComponentPreview>
+  <DatePickerDemo />
+
+```tsx
+import { DatePicker } from '@/components/ui/date-picker'
+
+export default function DatePickerDemo() {
+  return <DatePicker placeholder="Pick a date" />
+}
+```
+</ComponentPreview>
+
+<Installation name="date-picker" vibeDeps="popover, calendar, button">
+
+```tsx
+// @/components/ui/date-picker.tsx
+'use client'
+
+import * as React from 'react'
+import { format } from 'date-fns'
+import { Calendar as CalendarIcon } from 'lucide-react'
+import type { DateRange } from 'react-day-picker'
+import { cn } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
+import { Calendar } from '@/components/ui/calendar'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+
+export interface DatePickerProps {
+  date?: Date
+  onDateChange?: (date?: Date) => void
+  placeholder?: string
+  className?: string
+  variant?: 'default' | 'glass' | 'retro' | 'glow'
+}
+
+export function DatePicker({
+  date,
+  onDateChange,
+  placeholder = 'Pick a date',
+  className,
+  variant = 'default',
+}: DatePickerProps) {
+  const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(date)
+
+  React.useEffect(() => {
+    if (date !== undefined) {
+      setSelectedDate(date)
+    }
+  }, [date])
+
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button
+          variant={variant}
+          data-slot="date-picker"
+          className={cn(
+            'w-[240px] justify-start text-left font-normal',
+            className,
+          )}
+        >
+          <CalendarIcon className="mr-2 h-4 w-4 shrink-0" />
+          {selectedDate ? (
+            format(selectedDate, 'PPP')
+          ) : (
+            <span
+              className={cn(
+                variant === 'default'
+                  ? 'text-zinc-400 dark:text-zinc-600'
+                  : 'text-muted-foreground',
+              )}
+            >
+              {placeholder}
+            </span>
+          )}
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        variant={variant}
+        className="w-auto p-0 shadow-xl overflow-hidden"
+        align="start"
+      >
+        <Calendar
+          variant={variant}
+          mode="single"
+          selected={selectedDate}
+          onSelect={(d) => {
+            setSelectedDate(d)
+            onDateChange?.(d)
+          }}
+          className="border-0 bg-transparent shadow-none"
+          initialFocus
+        />
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+export interface DateRangePickerProps {
+  date?: DateRange
+  onDateChange?: (date?: DateRange) => void
+  placeholder?: string
+  className?: string
+  variant?: 'default' | 'glass' | 'retro' | 'glow'
+  numberOfMonths?: number
+}
+
+export function DateRangePicker({
+  date,
+  onDateChange,
+  placeholder = 'Pick a date range',
+  className,
+  variant = 'default',
+  numberOfMonths = 2,
+}: DateRangePickerProps) {
+  const [selectedRange, setSelectedRange] = React.useState<
+    DateRange | undefined
+  >(date)
+
+  React.useEffect(() => {
+    if (date !== undefined) {
+      setSelectedRange(date)
+    }
+  }, [date])
+
+  const formatText = () => {
+    if (selectedRange?.from) {
+      if (selectedRange.to) {
+        return `${format(selectedRange.from, 'LLL dd, y')} - ${format(selectedRange.to, 'LLL dd, y')}`
+      }
+      return format(selectedRange.from, 'LLL dd, y')
+    }
+    return placeholder
+  }
+
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button
+          variant={variant}
+          data-slot="date-range-picker"
+          className={cn(
+            'w-[300px] justify-start text-left font-normal',
+            className,
+          )}
+        >
+          <CalendarIcon className="mr-2 h-4 w-4 shrink-0" />
+          <span
+            className={cn(
+              'truncate',
+              !selectedRange?.from &&
+                (variant === 'default'
+                  ? 'text-zinc-400 dark:text-zinc-600'
+                  : 'text-muted-foreground'),
+            )}
+          >
+            {formatText()}
+          </span>
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        variant={variant}
+        className="w-auto p-0 shadow-xl overflow-hidden"
+        align="start"
+      >
+        <Calendar
+          variant={variant}
+          initialFocus
+          mode="range"
+          defaultMonth={selectedRange?.from}
+          selected={selectedRange}
+          onSelect={(range) => {
+            setSelectedRange(range)
+            onDateChange?.(range)
+          }}
+          numberOfMonths={numberOfMonths}
+          className="border-0 bg-transparent shadow-none"
+        />
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+export { DateRangePicker as DatePickerWithRange }
+```
+
+</Installation>
+
+## Themes
+
+Explore all style variants side-by-side.
+
+<ComponentPreview>
+  <DatePickerDemoThemes />
+
+```tsx
+import { DatePicker } from '@/components/ui/date-picker'
+
+export default function DatePickerThemes() {
+  return (
+    <div className="flex gap-4 flex-wrap">
+      <DatePicker placeholder="Default Picker" variant="default" />
+      <DatePicker placeholder="Glass Picker" variant="glass" />
+      <DatePicker placeholder="Retro Picker" variant="retro" />
+      <DatePicker placeholder="Glow Picker" variant="glow" />
+    </div>
+  )
+}
+```
+</ComponentPreview>
+
+## Date Range Picker
+
+Select a date interval with multiple month grid viewports.
+
+<ComponentPreview>
+  <DateRangePickerDemo />
+
+```tsx
+import { DateRangePicker } from '@/components/ui/date-picker'
+
+export default function DateRangePickerDemo() {
+  return <DateRangePicker placeholder="Pick a date range" />
+}
+```
+</ComponentPreview>
+
+## Props
+
+### DatePicker
+
+<PropsTable title="DatePicker">
+  <PropRow
+    prop="date"
+    type="Date"
+    default="-"
+    description="The currently selected date value."
+  />
+  <PropRow
+    prop="onDateChange"
+    type="(date?: Date) => void"
+    default="-"
+    description="Callback function fired when a new date is selected."
+  />
+  <PropRow
+    prop="placeholder"
+    type="string"
+    default="'Pick a date'"
+    description="Trigger button label text when no date has been selected."
+  />
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'retro' | 'glow'"
+    default="'default'"
+    description="The design variant styles applied to the trigger and calendar panel."
+  />
+</PropsTable>
+
+### DateRangePicker
+
+<PropsTable title="DateRangePicker">
+  <PropRow
+    prop="date"
+    type="DateRange"
+    default="-"
+    description="The selected date interval range { from: Date; to?: Date }."
+  />
+  <PropRow
+    prop="onDateChange"
+    type="(date?: DateRange) => void"
+    default="-"
+    description="Callback function fired when the date range selection changes."
+  />
+  <PropRow
+    prop="placeholder"
+    type="string"
+    default="'Pick a date range'"
+    description="Trigger button label text when no range has been selected."
+  />
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'retro' | 'glow'"
+    default="'default'"
+    description="The design variant styles applied to the trigger and calendar panels."
+  />
+  <PropRow
+    prop="numberOfMonths"
+    type="number"
+    default="2"
+    description="The number of concurrent calendar month grids to display side-by-side."
+  />
+</PropsTable>

@@ -1,0 +1,477 @@
+# Drawer
+
+A highly interactive panel that slides in from any edge of the screen, supporting glassmorphism, neobrutalism, and glowing themes.
+
+<ComponentPreview>
+  <DrawerDemo />
+
+```tsx
+import {
+  Drawer,
+  DrawerTrigger,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerClose,
+} from '@/components/ui/drawer'
+import { Button } from '@/components/ui/button'
+
+export default function DrawerDemo() {
+  return (
+    <Drawer>
+      <DrawerTrigger asChild>
+        <Button variant="outline">Open Drawer (Right)</Button>
+      </DrawerTrigger>
+      <DrawerContent side="right">
+        <DrawerHeader className="text-left">
+          <DrawerTitle>Basic Drawer</DrawerTitle>
+          <DrawerDescription>
+            This is a standard right-aligned sliding side panel.
+          </DrawerDescription>
+        </DrawerHeader>
+        <div className="py-4 text-sm text-left px-4">
+          This panel slides in from the right edge. Use it for forms, filters,
+          or additional details.
+        </div>
+        <DrawerFooter className="mt-auto">
+          <DrawerClose asChild>
+            <Button className="w-full">Close Drawer</Button>
+          </DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  )
+}
+```
+</ComponentPreview>
+
+<Installation name="drawer" vibeDeps="button" npmDeps="vaul lucide-react tailwind-variants">
+
+```tsx
+// @/components/ui/drawer.tsx
+'use client'
+
+import * as React from 'react'
+import { Drawer as DrawerPrimitive } from 'vaul'
+import { tv, type VariantProps } from 'tailwind-variants'
+import { cn } from '@/lib/utils'
+
+const Drawer = ({
+  shouldScaleBackground = true,
+  direction = 'right',
+  ...props
+}: React.ComponentProps<typeof DrawerPrimitive.Root>) => (
+  <DrawerPrimitive.Root
+    shouldScaleBackground={shouldScaleBackground}
+    direction={direction}
+    {...props}
+  />
+)
+Drawer.displayName = 'Drawer'
+
+const DrawerTrigger = DrawerPrimitive.Trigger
+
+const DrawerPortal = DrawerPrimitive.Portal
+
+const DrawerClose = DrawerPrimitive.Close
+
+const drawerOverlayVariants = tv({
+  base: 'fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out',
+  variants: {
+    variant: {
+      default: 'backdrop-blur-sm',
+      glass: 'backdrop-blur-md bg-black/40',
+      retro: '',
+      glow: 'backdrop-blur-sm bg-black/60',
+    },
+  },
+  defaultVariants: {
+    variant: 'default',
+  },
+})
+
+const DrawerOverlay = React.forwardRef<
+  React.ElementRef<typeof DrawerPrimitive.Overlay>,
+  React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Overlay> & {
+    variant?: 'default' | 'glass' | 'retro' | 'glow'
+  }
+>(({ className, variant, ...props }, ref) => (
+  <DrawerPrimitive.Overlay
+    ref={ref}
+    data-slot="drawer-overlay"
+    className={cn(drawerOverlayVariants({ variant }), className)}
+    {...props}
+  />
+))
+DrawerOverlay.displayName = DrawerPrimitive.Overlay.displayName
+
+const drawerContentVariants = tv({
+  base: 'fixed z-50 flex flex-col bg-background shadow-lg transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]',
+  variants: {
+    side: {
+      top: 'inset-x-0 top-0 mb-24 max-h-[80vh]',
+      bottom: 'inset-x-0 bottom-0 mt-24 max-h-[80vh]',
+      left: 'inset-y-0 left-0 h-full w-full sm:max-w-sm',
+      right: 'inset-y-0 right-0 h-full w-full sm:max-w-sm',
+    },
+    variant: {
+      default: 'bg-background border-border text-foreground',
+      glass:
+        'bg-background/80 dark:bg-zinc-900/40 backdrop-blur-md border-black/10 dark:border-white/10 text-foreground shadow-[0_8px_32px_0_rgba(0,0,0,0.08)]',
+      retro:
+        'border-2 border-foreground bg-background text-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] rounded-none',
+      glow:
+        'border-purple-500/30 shadow-[0_0_30px_rgba(168,85,247,0.15)] dark:shadow-[0_0_30px_rgba(168,85,247,0.25)] bg-card/95 dark:bg-zinc-950/95 text-foreground',
+    },
+  },
+  compoundVariants: [
+    {
+      side: 'bottom',
+      variant: ['default', 'glass', 'glow'],
+      class: 'border-t rounded-t-2xl',
+    },
+    {
+      side: 'top',
+      variant: ['default', 'glass', 'glow'],
+      class: 'border-b rounded-b-2xl',
+    },
+    {
+      side: 'left',
+      variant: ['default', 'glass', 'glow'],
+      class: 'border-r rounded-r-2xl',
+    },
+    {
+      side: 'right',
+      variant: ['default', 'glass', 'glow'],
+      class: 'border-l rounded-l-2xl',
+    },
+  ],
+  defaultVariants: {
+    side: 'right',
+    variant: 'default',
+  },
+})
+
+export interface DrawerContentProps
+  extends
+    React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Content>,
+    VariantProps<typeof drawerContentVariants> {}
+
+const DrawerContent = React.forwardRef<
+  React.ElementRef<typeof DrawerPrimitive.Content>,
+  DrawerContentProps
+>(
+  (
+    { className, side = 'right', variant = 'default', children, ...props },
+    ref,
+  ) => (
+    <DrawerPortal data-slot="drawer-portal">
+      <DrawerOverlay variant={variant} />
+      <DrawerPrimitive.Content
+        ref={ref}
+        data-slot="drawer-content"
+        className={cn(
+          drawerContentVariants({ side, variant }),
+          className,
+        )}
+        {...props}
+      >
+        {side === 'bottom' && (
+          <div className="mx-auto mt-4 h-2 w-[100px] shrink-0 rounded-full bg-muted" />
+        )}
+        {children}
+      </DrawerPrimitive.Content>
+    </DrawerPortal>
+  ),
+)
+DrawerContent.displayName = 'DrawerContent'
+
+const DrawerHeader = ({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+  <div
+    data-slot="drawer-header"
+    className={cn('grid gap-1.5 p-4 text-center sm:text-left', className)}
+    {...props}
+  />
+)
+DrawerHeader.displayName = 'DrawerHeader'
+
+const DrawerFooter = ({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+  <div
+    data-slot="drawer-footer"
+    className={cn('mt-auto flex flex-col gap-2 p-4', className)}
+    {...props}
+  />
+)
+DrawerFooter.displayName = 'DrawerFooter'
+
+const DrawerTitle = React.forwardRef<
+  React.ElementRef<typeof DrawerPrimitive.Title>,
+  React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Title>
+>(({ className, ...props }, ref) => (
+  <DrawerPrimitive.Title
+    ref={ref}
+    data-slot="drawer-title"
+    className={cn(
+      'text-lg font-semibold leading-none tracking-tight text-foreground',
+      className,
+    )}
+    {...props}
+  />
+))
+DrawerTitle.displayName = DrawerPrimitive.Title.displayName
+
+const DrawerDescription = React.forwardRef<
+  React.ElementRef<typeof DrawerPrimitive.Description>,
+  React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Description>
+>(({ className, ...props }, ref) => (
+  <DrawerPrimitive.Description
+    ref={ref}
+    data-slot="drawer-description"
+    className={cn('text-sm text-muted-foreground', className)}
+    {...props}
+  />
+))
+DrawerDescription.displayName = DrawerPrimitive.Description.displayName
+
+export {
+  Drawer,
+  DrawerPortal,
+  DrawerOverlay,
+  DrawerTrigger,
+  DrawerClose,
+  DrawerContent,
+  DrawerHeader,
+  DrawerFooter,
+  DrawerTitle,
+  DrawerDescription,
+}
+```
+
+</Installation>
+
+## Themes
+
+Explore all style variants side-by-side.
+
+<ComponentPreview>
+  <DrawerDemoThemes />
+
+```tsx
+import {
+  Drawer,
+  DrawerTrigger,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerClose,
+} from '@/components/ui/drawer'
+import { Button } from '@/components/ui/button'
+
+export default function DrawerThemes() {
+  return (
+    <div className="flex gap-4 flex-wrap">
+      {/* Default Drawer */}
+      <Drawer>
+        <DrawerTrigger asChild>
+          <Button variant="default">Default Preset</Button>
+        </DrawerTrigger>
+        <DrawerContent variant="default">
+          <DrawerHeader>
+            <DrawerTitle>Default Drawer</DrawerTitle>
+            <DrawerDescription>Standard sliding drawer panel with default borders.</DrawerDescription>
+          </DrawerHeader>
+          <DrawerFooter>
+            <DrawerClose asChild>
+              <Button variant="default" className="w-full">Close</Button>
+            </DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+
+      {/* Glassmorphic Drawer */}
+      <Drawer>
+        <DrawerTrigger asChild>
+          <Button variant="glass">Glass Preset</Button>
+        </DrawerTrigger>
+        <DrawerContent variant="glass">
+          <DrawerHeader>
+            <DrawerTitle>Glassmorphic Drawer</DrawerTitle>
+            <DrawerDescription>Translucent frosted glass layout with backdrop blur.</DrawerDescription>
+          </DrawerHeader>
+          <DrawerFooter>
+            <DrawerClose asChild>
+              <Button variant="glass" className="w-full">Close</Button>
+            </DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+
+      {/* Retro Drawer */}
+      <Drawer>
+        <DrawerTrigger asChild>
+          <Button variant="retro">Retro Preset</Button>
+        </DrawerTrigger>
+        <DrawerContent variant="retro">
+          <DrawerHeader>
+            <DrawerTitle>Neobrutalist Drawer</DrawerTitle>
+            <DrawerDescription>Retro black borders and hard shadow offsets.</DrawerDescription>
+          </DrawerHeader>
+          <DrawerFooter>
+            <DrawerClose asChild>
+              <Button variant="retro" className="w-full">Dismiss</Button>
+            </DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+
+      {/* Glow Drawer */}
+      <Drawer>
+        <DrawerTrigger asChild>
+          <Button variant="glow">Glow Preset</Button>
+        </DrawerTrigger>
+        <DrawerContent variant="glow">
+          <DrawerHeader>
+            <DrawerTitle>Neon Glow Drawer</DrawerTitle>
+            <DrawerDescription>Premium sliding drawer panel with a glowing purple shadow backdrop.</DrawerDescription>
+          </DrawerHeader>
+          <DrawerFooter>
+            <DrawerClose asChild>
+              <Button variant="glow" className="w-full">Close</Button>
+            </DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+    </div>
+  )
+}
+```
+</ComponentPreview>
+
+## Sides
+
+Explore drawers sliding from different screen edges using the default variant.
+
+<ComponentPreview>
+  <DrawerDemoSides />
+
+```tsx
+import {
+  Drawer,
+  DrawerTrigger,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerClose,
+} from '@/components/ui/drawer'
+import { Button } from '@/components/ui/button'
+
+export default function DrawerSidesDemo() {
+  return (
+    <div className="flex gap-4">
+      {/* Top Drawer */}
+      <Drawer direction="top">
+        <DrawerTrigger asChild>
+          <Button variant="outline">Top Drawer</Button>
+        </DrawerTrigger>
+        <DrawerContent side="top">
+          <DrawerHeader>
+            <DrawerTitle>Top Drawer</DrawerTitle>
+            <DrawerDescription>This panel slides in from the top edge.</DrawerDescription>
+          </DrawerHeader>
+          <DrawerFooter>
+            <DrawerClose asChild>
+              <Button variant="default" className="w-full">Close</Button>
+            </DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+
+      {/* Bottom Drawer */}
+      <Drawer direction="bottom">
+        <DrawerTrigger asChild>
+          <Button variant="outline">Bottom Drawer</Button>
+        </DrawerTrigger>
+        <DrawerContent side="bottom">
+          <DrawerHeader>
+            <DrawerTitle>Bottom Drawer</DrawerTitle>
+            <DrawerDescription>This panel slides in from the bottom edge.</DrawerDescription>
+          </DrawerHeader>
+          <DrawerFooter>
+            <DrawerClose asChild>
+              <Button variant="default" className="w-full">Close</Button>
+            </DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+
+      {/* Left Drawer */}
+      <Drawer direction="left">
+        <DrawerTrigger asChild>
+          <Button variant="outline">Left Drawer</Button>
+        </DrawerTrigger>
+        <DrawerContent side="left">
+          <DrawerHeader>
+            <DrawerTitle>Left Drawer</DrawerTitle>
+            <DrawerDescription>This panel slides in from the left edge.</DrawerDescription>
+          </DrawerHeader>
+          <DrawerFooter>
+            <DrawerClose asChild>
+              <Button variant="default" className="w-full">Close</Button>
+            </DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+
+      {/* Right Drawer */}
+      <Drawer direction="right">
+        <DrawerTrigger asChild>
+          <Button variant="outline">Right Drawer</Button>
+        </DrawerTrigger>
+        <DrawerContent side="right">
+          <DrawerHeader>
+            <DrawerTitle>Right Drawer</DrawerTitle>
+            <DrawerDescription>This panel slides in from the right edge.</DrawerDescription>
+          </DrawerHeader>
+          <DrawerFooter>
+            <DrawerClose asChild>
+              <Button variant="default" className="w-full">Close</Button>
+            </DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+    </div>
+  )
+}
+```
+</ComponentPreview>
+
+## Props
+
+### DrawerContent
+
+<PropsTable>
+  <PropRow
+    prop="side"
+    type="'top' | 'bottom' | 'left' | 'right'"
+    default="'right'"
+    description="The edge of the screen the drawer slides in from."
+  />
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'retro' | 'glow'"
+    default="'default'"
+    description="The aesthetic variant styling theme to apply to the drawer content."
+  />
+</PropsTable>

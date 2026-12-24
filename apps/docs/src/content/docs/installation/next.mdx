@@ -1,0 +1,196 @@
+# Next.js Installation & Setup
+
+Integrate **VibeUIJS** components into a Next.js 15 App Router application with Tailwind CSS.
+
+<Callout type="warning" title="Important Notice">
+  VibeUIJS is distributed via our official CLI: <strong><code>npx vibeuijs</code></strong>.
+</Callout>
+
+<Steps>
+
+<Step title="1. Create a Next.js Project">
+
+Create a new Next.js application using `create-next-app` with TypeScript, Tailwind CSS, and the `@/*` alias:
+
+```bash
+npx create-next-app@latest my-vibe-app --typescript --tailwind --app --src-dir --import-alias "@/*"
+cd my-vibe-app
+```
+
+</Step>
+
+<Step title="2. Initialize VibeUIJS via CLI">
+
+Run the `vibeuijs` CLI initializer inside your project directory:
+
+```bash
+npx vibeuijs@latest init -y
+```
+
+*What this step does:*
+- Detects Next.js and your `src/` folder structure.
+- Creates `src/lib/utils.ts` with the `cn()` class merge utility.
+- Automatically writes VibeUIJS design tokens and glassmorphism styles directly into `src/app/globals.css`.
+- Installs required peer packages (`clsx`, `tailwind-merge`, `tailwind-variants`, `@radix-ui/react-slot`, `lucide-react`).
+
+</Step>
+
+<Step title="3. Add Components to Your Project">
+
+Add any component from the 94 available items directly to your project:
+
+```bash
+npx vibeuijs@latest add button card
+```
+
+The component files are created in `src/components/ui/` (e.g. `button.tsx` and `card.tsx`), giving you full code ownership.
+
+</Step>
+
+<Step title="4. Import & Use in Your Application">
+
+Open `src/app/page.tsx` and use the components with any of the built-in theme presets:
+
+```tsx
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+} from "@/components/ui/card"
+
+export default function Home() {
+  return (
+    <main className="flex min-h-screen items-center justify-center p-6 bg-background">
+      <Card className="w-[380px]">
+        <CardHeader>
+          <CardTitle>Welcome to VibeUIJS</CardTitle>
+          <CardDescription>
+            Next.js 15 + Tailwind CSS + Multi-Aesthetic Themes
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-3 pt-2">
+          <Button variant="default">Default Variant</Button>
+          <Button variant="glass">Glassmorphic Variant</Button>
+          <Button variant="glow">Neon Glow Variant</Button>
+          <Button variant="retro">Retro Card Variant</Button>
+          <Button variant="cyberpunk">Cyberpunk Variant</Button>
+        </CardContent>
+      </Card>
+    </main>
+  )
+}
+```
+
+Start your dev server to see it in action:
+
+```bash
+npm run dev
+```
+
+</Step>
+
+<Step title="5. (Optional Reference) Customizing Theme Variables">
+
+The `init` command already set up your `src/app/globals.css`. If you ever want to adjust default colors, border radiuses, or shadows, here is the reference configuration:
+
+```css
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --radius: 0.75rem;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 270 76% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 270 76% 53%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 270 76% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 270 76% 53%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: "Inter", sans-serif;
+  }
+}
+```
+
+</Step>
+
+</Steps>
