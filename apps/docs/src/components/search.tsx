@@ -666,6 +666,12 @@ const SEARCH_ITEMS: SearchItem[] = [
     href: '/docs/components/input-otp',
   },
   {
+    title: 'Interactive Globe',
+    subtitle: '3D Dotted Earth Canvas with Arcs and Pulsing Markers',
+    category: 'Components',
+    href: '/docs/components/interactive-globe',
+  },
+  {
     title: 'Item',
     subtitle: 'List or Menu Item Container Block',
     category: 'Components',
@@ -774,6 +780,12 @@ const SEARCH_ITEMS: SearchItem[] = [
     href: '/docs/components/spinner',
   },
   {
+    title: 'Spatial Pin',
+    subtitle: '3D Tilting Showcase Card with Elevated Beacon Stem',
+    category: 'Components',
+    href: '/docs/components/spatial-pin',
+  },
+  {
     title: 'Switch',
     subtitle: 'Toggle option status ON/OFF control button',
     category: 'Components',
@@ -857,6 +869,12 @@ const SEARCH_ITEMS: SearchItem[] = [
     subtitle: 'Randomizing Letter Reveal Animation',
     category: 'Components',
     href: '/docs/animations/hyper-text',
+  },
+  {
+    title: 'Isometric Marquee',
+    subtitle: '3D Tilted Multi-Column Scrolling Showcase Wall',
+    category: 'Components',
+    href: '/docs/animations/isometric-marquee',
   },
   {
     title: 'Word Rotate',

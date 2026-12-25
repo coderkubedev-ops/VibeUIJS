@@ -487,6 +487,26 @@ export const docsConfig: DocsConfig = {
       ],
     },
     {
+      title: '3D',
+      items: [
+        {
+          title: 'Interactive Globe',
+          href: '/docs/components/interactive-globe',
+          isNew: true,
+        },
+        {
+          title: 'Isometric Marquee',
+          href: '/docs/animations/isometric-marquee',
+          isNew: true,
+        },
+        {
+          title: 'Spatial Pin',
+          href: '/docs/components/spatial-pin',
+          isNew: true,
+        },
+      ],
+    },
+    {
       title: 'Backgrounds',
       items: [
         {

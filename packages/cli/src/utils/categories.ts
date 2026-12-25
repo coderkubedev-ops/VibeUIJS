@@ -35,6 +35,7 @@ export function getComponentCategory(
     'dia-text-reveal',
     'dock',
     'hyper-text',
+    'isometric-marquee',
     'kinetic-text',
     'line-shadow-text',
     'magic-card',

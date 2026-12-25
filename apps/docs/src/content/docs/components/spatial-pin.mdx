@@ -1,0 +1,220 @@
+# Spatial Pin
+
+An interactive 3D-tilting showcase card that elevates a glowing coordinate beacon pill and vertical tether stem on hover or keyboard focus.
+
+## Preview
+
+<ComponentPreview vibeDeps="badge">
+  <SpatialPinDemoBasic />
+
+```tsx
+import { SpatialPin } from '@/components/ui/spatial-pin'
+import { Badge } from '@/components/ui/badge'
+
+export default function SpatialPinDemo() {
+  return (
+    <SpatialPin
+      title="vibeuijs.com/edge"
+      coordinate="37.77°N 122.41°W"
+      variant="glow"
+    >
+      <div className="w-[260px] space-y-2 text-left">
+        <Badge variant="glow">99.98% SLA</Badge>
+        <h3 className="text-base font-bold">VibeUIJS Edge Network</h3>
+        <p className="text-xs text-muted-foreground">
+          Hover or focus to elevate the orbital beacon in 3D space.
+        </p>
+      </div>
+    </SpatialPin>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="spatial-pin" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <SpatialPinDemoPresets />
+
+```tsx
+import { SpatialPin } from '@/components/ui/spatial-pin'
+import { Layers, Sparkles, Compass, Cpu } from 'lucide-react'
+
+export default function SpatialPinPresetsDemo() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <SpatialPin title="glass.vibeuijs.com" coordinate="51.50°N" variant="glass" active>
+        <div className="w-[230px] space-y-2 text-left">
+          <div className="flex items-center gap-1.5 text-xs font-bold">
+            <Layers className="h-3.5 w-3.5 text-sky-500" />
+            <span>Frosted Surface</span>
+          </div>
+          <p className="text-[11px] text-muted-foreground">
+            Translucent backdrop blur with depth beacon elevation.
+          </p>
+        </div>
+      </SpatialPin>
+
+      <SpatialPin title="glow.vibeuijs.com" coordinate="35.67°N" variant="glow" active>
+        <div className="w-[230px] space-y-2 text-left">
+          <div className="flex items-center gap-1.5 text-xs font-bold">
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
+            <span>Ambient Radiance</span>
+          </div>
+          <p className="text-[11px] text-muted-foreground">
+            Primary neon beam and radial cursor tracking glow.
+          </p>
+        </div>
+      </SpatialPin>
+
+      <SpatialPin title="RETRO-01" coordinate="NYC" variant="retro" active>
+        <div className="w-[230px] space-y-2 text-left">
+          <div className="flex items-center gap-1.5 text-xs font-bold uppercase">
+            <Compass className="h-3.5 w-3.5" />
+            <span>Brutalist Frame</span>
+          </div>
+          <p className="text-[11px] text-muted-foreground">
+            Hard offset shadows and crisp square geometry.
+          </p>
+        </div>
+      </SpatialPin>
+
+      <SpatialPin title="NODE_09.SYS" coordinate="12.97°N" variant="cyberpunk" active>
+        <div className="w-[230px] space-y-2 text-left">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-400">
+            <Cpu className="h-3.5 w-3.5" />
+            <span>Matrix Telemetry</span>
+          </div>
+          <p className="text-[11px] text-emerald-400/75">
+            Emerald laser beam with monospace coordinate badge.
+          </p>
+        </div>
+      </SpatialPin>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <SpatialPinDemoRealWorld />
+
+```tsx
+import { SpatialPin } from '@/components/ui/spatial-pin'
+import { MapPin, ArrowUpRight } from 'lucide-react'
+
+const deployments = [
+  {
+    title: 'us-west-1 · Analytics',
+    coord: '18ms',
+    heading: 'Revenue Telemetry',
+    desc: 'Live dashboard block deployed across edge pops.',
+    img: '/images/blocks/crypto-glass-01.png',
+    href: '/blocks/crypto-glass-01',
+    variant: 'glass' as const,
+  },
+  {
+    title: 'eu-central · Storefront',
+    coord: '22ms',
+    heading: 'Commerce UI Kit',
+    desc: 'Interactive cart drawer and product showcase.',
+    img: '/images/blocks/ecommerce-01.png',
+    href: '/blocks/ecommerce-01',
+    variant: 'glow' as const,
+  },
+]
+
+export default function SpatialPinDeploymentsDemo() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-8">
+      {deployments.map((d) => (
+        <SpatialPin
+          key={d.title}
+          title={d.title}
+          coordinate={d.coord}
+          href={d.href}
+          variant={d.variant}
+        >
+          <div className="w-[250px] space-y-3 text-left">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
+                <MapPin className="h-3 w-3" />
+                Live Block
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" />
+            </div>
+            <div className="text-sm font-bold">{d.heading}</div>
+            <p className="text-xs text-muted-foreground">{d.desc}</p>
+            <img
+              src={d.img}
+              alt={d.heading}
+              className="h-24 w-full rounded-lg border border-border/60 object-cover object-top"
+            />
+          </div>
+        </SpatialPin>
+      ))}
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`SpatialPin` coordinates three layered sub-parts inside a perspective wrapper (`[perspective:1100px]`): a radial-spotlight-aware `SpatialPinCard` that tilts along `rotateX(34deg)` on hover or `focus-within`, a `SpatialPinContext` propagating the active `variant` down to the beacon stem/pill, and `SpatialPinBeacon` rendering concentric orbital rings and coordinate telemetry cleanly above the card without stealing pointer events.
+
+## Props
+
+### SpatialPin
+
+<PropsTable>
+  <PropRow
+    prop="title"
+    type="React.ReactNode"
+    default="required"
+    description="Label displayed inside the elevated floating beacon pill."
+  />
+  <PropRow
+    prop="coordinate"
+    type="string"
+    default="undefined"
+    description="Optional monospace coordinate or latency readout next to the title."
+  />
+  <PropRow
+    prop="href"
+    type="string"
+    default="undefined"
+    description="Optional URL turning the SpatialPin wrapper into an accessible anchor."
+  />
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="The visual aesthetic preset applied to the card, stem, and floating pill."
+  />
+  <PropRow
+    prop="tilt"
+    type="boolean"
+    default="true"
+    description="Enables smooth 3D X-axis card tilting when hovered or focused."
+  />
+  <PropRow
+    prop="active"
+    type="boolean"
+    default="undefined"
+    description="Controlled override keeping the 3D tilt and beacon continuously elevated."
+  />
+  <PropRow
+    prop="asChild"
+    type="boolean"
+    default="false"
+    description="Merge props onto the immediate child element via Radix Slot."
+  />
+</PropsTable>

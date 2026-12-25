@@ -66,7 +66,10 @@ export const metadata: Metadata = {
     'dark mode ui components',
   ],
   authors: [
-    { name: 'Jenish Sabhadiya', url: 'https://github.com/coderkubedev-ops' },
+    {
+      name: 'Jenish Sabhadiya',
+      url: 'https://www.linkedin.com/in/jenish-sabhadiya-b6b9a4222',
+    },
   ],
   creator: 'Jenish Sabhadiya',
   publisher: 'VibeUIJS',
@@ -145,10 +148,22 @@ const jsonLd = {
       publisher: { '@id': `${SITE_URL}/#organization` },
     },
     {
+      '@id': `${SITE_URL}/#jenish-sabhadiya`,
+      '@type': 'Person',
+      name: 'Jenish Sabhadiya',
+      jobTitle: 'Creator of VibeUIJS',
+      url: 'https://www.linkedin.com/in/jenish-sabhadiya-b6b9a4222',
+      sameAs: [
+        'https://www.linkedin.com/in/jenish-sabhadiya-b6b9a4222',
+        'https://github.com/coderkubedev-ops',
+      ],
+    },
+    {
       '@id': `${SITE_URL}/#organization`,
       '@type': 'Organization',
       name: 'VibeUIJS',
       url: SITE_URL,
+      founder: { '@id': `${SITE_URL}/#jenish-sabhadiya` },
       logo: {
         '@type': 'ImageObject',
         url: `${SITE_URL}/icon-192x192.png`,
@@ -169,6 +184,8 @@ const jsonLd = {
       operatingSystem: 'Any',
       softwareVersion: '0.2.1',
       license: 'https://opensource.org/licenses/MIT',
+      author: { '@id': `${SITE_URL}/#jenish-sabhadiya` },
+      creator: { '@id': `${SITE_URL}/#jenish-sabhadiya` },
       offers: {
         '@type': 'Offer',
         price: '0',

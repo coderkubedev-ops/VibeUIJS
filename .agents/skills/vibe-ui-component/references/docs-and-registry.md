@@ -67,21 +67,50 @@ export default function MyComponentDemo() {
   <MyComponentDemoPresets />
 
 ```tsx
-// Minimal usage snippet showing 2x2 grid: glass, glow, retro, cyberpunk
+import { MyComponent } from '@/components/ui/my-component'
+
+export default function MyComponentPresetsDemo() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <MyComponent variant="glass">Glass</MyComponent>
+      <MyComponent variant="glow">Glow</MyComponent>
+      <MyComponent variant="retro">Retro</MyComponent>
+      <MyComponent variant="cyberpunk">Cyberpunk</MyComponent>
+    </div>
+  )
+}
 ```
 
 </ComponentPreview>
 
 ## Real-World Examples
 
-<ComponentPreview>
+<ComponentPreview vibeDeps="badge, button">
   <MyComponentDemoRealWorld />
 
 ```tsx
-// Practical production composition example
+'use client'
+
+import * as React from 'react'
+import { MyComponent } from '@/components/ui/my-component'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+
+export default function MyComponentRealWorldDemo() {
+  return (
+    <MyComponent variant="glow">
+      <Badge variant="glow">Live</Badge>
+      <Button size="sm">Inspect</Button>
+    </MyComponent>
+  )
+}
 ```
 
 </ComponentPreview>
+
+> **Rules**:
+> 1. Every `<ComponentPreview>` code snippet across Preview, Aesthetic Presets, and Real-World Examples **must** include complete, copy-paste-ready `import` statements (`@/components/ui/...`, icons, React) and an exported React component (`export default function ...`) — never bare JSX fragments or `// ...` placeholder comments.
+> 2. Whenever any `<ComponentPreview>` example imports sibling VibeUIJS components other than the current page's component (common in `## Real-World Examples` or preset showcases), **always** pass `vibeDeps="<dep1>, <dep2>"` on `<ComponentPreview>` (e.g. `<ComponentPreview vibeDeps="input, switch">`) so the **Code** tab displays the *"1. Install the following dependencies"* CLI block cleanly. (`ComponentPreview` also auto-detects `@/components/ui/*` imports as a fallback, and `DocsPage` injects `name={slug}` automatically.)
 
 ## Component Concept
 

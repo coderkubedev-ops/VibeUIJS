@@ -4,7 +4,7 @@ A composable set of form layout primitives (`Field`, `FieldGroup`, `FieldLabel`,
 
 ## Preview
 
-<ComponentPreview>
+<ComponentPreview vibeDeps="input">
   <FieldDemoBasic />
 
 ```tsx
@@ -45,7 +45,7 @@ export function FieldDemo() {
 
 Use `FieldSet` with `variant` presets (`glass`, `glow`, `retro`, `cyberpunk`) in a 2x2 showcase grid to style related form fields.
 
-<ComponentPreview>
+<ComponentPreview vibeDeps="input">
   <FieldDemoPresets />
 
 ```tsx
@@ -92,10 +92,13 @@ export function FieldPresetsDemo() {
 
 ## Real-World Examples
 
-<ComponentPreview>
+<ComponentPreview vibeDeps="input, switch, textarea, button">
   <FieldDemoRealWorld />
 
 ```tsx
+'use client'
+
+import * as React from 'react'
 import {
   FieldSet,
   FieldLegend,
@@ -110,6 +113,71 @@ import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
+
+export default function FieldRealWorldDemo() {
+  const [name, setName] = React.useState('VibeUIJS Engineering')
+  const [bio, setBio] = React.useState('')
+  const [saved, setSaved] = React.useState(false)
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        setSaved(true)
+        setTimeout(() => setSaved(false), 2000)
+      }}
+      className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-xs space-y-4"
+    >
+      <FieldSet>
+        <FieldLegend>Team Profile</FieldLegend>
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="rw-team-name">Organization Name</FieldLabel>
+            <Input
+              id="rw-team-name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+            <FieldDescription>
+              Displayed on shared component presets and bills.
+            </FieldDescription>
+          </Field>
+
+          <FieldSeparator />
+
+          <Field orientation="horizontal" className="justify-between">
+            <div>
+              <FieldLabel htmlFor="rw-audit">Public Preset Sharing</FieldLabel>
+              <FieldDescription>
+                Allow teammates to clone theme tokens via URL.
+              </FieldDescription>
+            </div>
+            <Switch id="rw-audit" defaultChecked />
+          </Field>
+
+          <Field invalid={!name.trim()}>
+            <FieldLabel htmlFor="rw-bio">Release Notes</FieldLabel>
+            <Textarea
+              id="rw-bio"
+              value={bio}
+              onChange={(e) => setBio(e.target.value)}
+              placeholder="Optional summary for collaborators..."
+            />
+            {!name.trim() && (
+              <FieldError
+                errors={[{ message: 'Organization Name cannot be empty.' }]}
+              />
+            )}
+          </Field>
+
+          <Button type="submit" className="w-full">
+            {saved ? 'Profile Saved!' : 'Save Team Settings'}
+          </Button>
+        </FieldGroup>
+      </FieldSet>
+    </form>
+  )
+}
 ```
 
 </ComponentPreview>

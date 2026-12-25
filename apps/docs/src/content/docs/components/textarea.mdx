@@ -4,7 +4,7 @@ Displays a multi-line text input field, useful for longer text content inputs.
 
 ## Preview
 
-<ComponentPreview>
+<ComponentPreview vibeDeps="label">
   <div className="grid w-full gap-1.5 text-left">
     <Label htmlFor="message">Your Message</Label>
     <Textarea placeholder="Type your message here..." id="message" />
@@ -140,7 +140,7 @@ export { Textarea }
 
 VibeUIJS's Textarea component supports multiple rich aesthetic presets to match your application's design system:
 
-<ComponentPreview className="w-full">
+<ComponentPreview className="w-full" vibeDeps="label">
   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full text-left p-4">
     {/* Glassmorphic */}
     <div className="space-y-1.5 border border-border/60 rounded-xl p-4 bg-card/30 backdrop-blur-md">
@@ -209,7 +209,7 @@ export default function TextareaThemesDemo() {
 
 ### Feedback Form
 
-<ComponentPreview vibeDeps="input, button">
+<ComponentPreview vibeDeps="input, button, label">
   <form className="w-full max-w-md space-y-4 text-left p-6 rounded-lg border border-border bg-card shadow-sm">
     <div className="space-y-1">
       <Label htmlFor="form-email">Email Address</Label>

@@ -195,7 +195,18 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-12 border-t border-border pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground select-none">
-          <p>© {new Date().getFullYear()} VibeUIJS. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} VibeUIJS. Created by{' '}
+            <a
+              href="https://www.linkedin.com/in/jenish-sabhadiya-b6b9a4222"
+              target="_blank"
+              rel="author noopener noreferrer"
+              className="font-medium text-foreground/90 hover:text-foreground underline-offset-4 hover:underline transition-colors"
+            >
+              Jenish Sabhadiya
+            </a>
+            .
+          </p>
           <div className="flex space-x-6">
             <Link href="/" className="hover:text-foreground transition-colors">
               Privacy Policy

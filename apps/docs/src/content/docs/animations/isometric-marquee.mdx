@@ -1,0 +1,168 @@
+# Isometric Marquee
+
+An angled 3D perspective showcase wall that scrolls multi-column UI cards in alternating vertical directions with hover pause and optional cursor tilt.
+
+## Preview
+
+<ComponentPreview noPadding>
+  <IsometricMarqueeDemoBasic />
+
+```tsx
+import { IsometricMarquee } from '@/components/ui/isometric-marquee'
+
+export default function IsometricMarqueeDemo() {
+  return (
+    <IsometricMarquee
+      columns={4}
+      variant="default"
+      interactive
+      className="h-[520px] w-full"
+      items={[
+        { src: '/images/blocks/dashboard-01.png', title: 'Analytics Dashboard', badge: 'Block' },
+        { src: '/images/blocks/ecommerce-01.png', title: 'Commerce Storefront', badge: 'Store' },
+        { src: '/images/blocks/chat-01.png', title: 'AI Chat Workspace', badge: 'Chat' },
+        { src: '/images/blocks/kanban-01.png', title: 'Agile Kanban Board', badge: 'Sprint' },
+      ]}
+    />
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="isometric-marquee" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <IsometricMarqueeDemoPresets />
+
+```tsx
+import { IsometricMarquee } from '@/components/ui/isometric-marquee'
+
+const items = [
+  { src: '/images/blocks/dashboard-01.png', title: 'Analytics', badge: 'Dashboard' },
+  { src: '/images/blocks/ecommerce-01.png', title: 'Storefront', badge: 'Store' },
+  { src: '/images/blocks/chat-01.png', title: 'AI Chat', badge: 'Assistant' },
+  { src: '/images/blocks/crypto-glass-01.png', title: 'Crypto Glass', badge: 'Web3' },
+  { src: '/images/blocks/kanban-01.png', title: 'Kanban Board', badge: 'Sprint' },
+  { src: '/images/blocks/pricing-01.png', title: 'Pricing Matrix', badge: 'Billing' },
+]
+
+export default function IsometricMarqueePresetsDemo() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <IsometricMarquee items={items} variant="glass" columns={3} className="h-[260px]" />
+      <IsometricMarquee items={items} variant="glow" columns={3} className="h-[260px]" />
+      <IsometricMarquee items={items} variant="retro" columns={3} className="h-[260px]" />
+      <IsometricMarquee items={items} variant="cyberpunk" columns={3} className="h-[260px]" />
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview noPadding>
+  <IsometricMarqueeDemoRealWorld />
+
+```tsx
+import { Activity } from 'lucide-react'
+import {
+  IsometricMarquee,
+  IsometricMarqueeTile,
+} from '@/components/ui/isometric-marquee'
+
+const cards = [
+  { name: 'Button', tag: 'UI Primitive', metric: '5 Presets' },
+  { name: 'Data Chart', tag: 'Recharts', metric: '34 Views' },
+  { name: 'Kanban 01', tag: 'Block', metric: 'Drag & Drop' },
+  { name: 'Lightfall', tag: 'WebGL', metric: '60 FPS' },
+  { name: 'Command', tag: 'Navigation', metric: 'Cmd+K' },
+  { name: 'Spatial Pin', tag: '3D Card', metric: 'Tilt Beacon' },
+  { name: 'Sheet', tag: 'Overlay', metric: 'Radix UI' },
+  { name: 'Interactive Globe', tag: 'WebGL 3D', metric: 'Live Arcs' },
+  { name: 'Bento Grid', tag: 'Layout', metric: 'Responsive' },
+  { name: 'Tabs', tag: 'Primitives', metric: '5 Themes' },
+  { name: 'Spotlight Card', tag: 'Interactive', metric: 'Cursor Glow' },
+  { name: 'Auth 01', tag: 'Block', metric: 'Multi-View' },
+]
+
+export default function IsometricMarqueeTilesDemo() {
+  return (
+    <IsometricMarquee columns={4} speed={26} variant="default" className="h-[420px]">
+      {cards.map((c) => (
+        <IsometricMarqueeTile key={c.name} title={c.name} badge={c.tag}>
+          <div className="flex items-center justify-between pt-1 text-[10px] text-muted-foreground font-mono">
+            <span>{c.metric}</span>
+            <Activity className="h-3 w-3 text-primary" />
+          </div>
+        </IsometricMarqueeTile>
+      ))}
+    </IsometricMarquee>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`IsometricMarquee` buckets either declarative `items` or arbitrary React `children` evenly across alternating opposing columns inside a `[perspective:1200px]` stage tilted via configurable `tiltAngle` and `skewAngle` transforms. An internal `IsometricMarqueeContext` propagates the container's aesthetic `variant` down to every `IsometricMarqueeTile`, while CSS `--duration` and `--gap` variables drive GPU-accelerated vertical marquee keyframes cleanly.
+
+## Props
+
+### IsometricMarquee
+
+<PropsTable>
+  <PropRow
+    prop="items"
+    type="IsometricMarqueeItem[]"
+    default="undefined"
+    description="Optional declarative tile array { id?, src?, alt?, title?, badge?, content? }."
+  />
+  <PropRow
+    prop="columns"
+    type="number"
+    default="4"
+    description="Number of opposing vertical scrolling columns (clamped between 2 and 6)."
+  />
+  <PropRow
+    prop="speed"
+    type="number"
+    default="28"
+    description="Base loop duration in seconds per column cycle."
+  />
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="The visual aesthetic preset propagated to both stage and card tiles."
+  />
+  <PropRow
+    prop="pauseOnHover"
+    type="boolean"
+    default="true"
+    description="Pauses an individual column animation when hovered."
+  />
+  <PropRow
+    prop="interactive"
+    type="boolean"
+    default="false"
+    description="Adds subtle mouse-tracked 3D parallax tilt across the isometric plane."
+  />
+  <PropRow
+    prop="tiltAngle"
+    type="number"
+    default="52"
+    description="X-axis perspective tilt angle in degrees."
+  />
+  <PropRow
+    prop="skewAngle"
+    type="number"
+    default="-34"
+    description="Z-axis isometric plane rotation angle in degrees."
+  />
+</PropsTable>

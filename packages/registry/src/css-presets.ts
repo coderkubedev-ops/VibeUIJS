@@ -424,6 +424,26 @@ export const COMPONENT_CSS_MAP: Record<string, ComponentCssMetadata> = {
       },
     },
   },
+  'isometric-marquee': {
+    cssVars: {
+      theme: {
+        'animate-marquee-vertical':
+          'marquee-vertical var(--duration, 30s) linear infinite',
+        'animate-marquee-vertical-reverse':
+          'marquee-vertical-reverse var(--duration, 30s) linear infinite',
+      },
+    },
+    css: {
+      '@keyframes marquee-vertical': {
+        from: { transform: 'translateY(0)' },
+        to: { transform: 'translateY(-100%)' },
+      },
+      '@keyframes marquee-vertical-reverse': {
+        from: { transform: 'translateY(-100%)' },
+        to: { transform: 'translateY(0)' },
+      },
+    },
+  },
 }
 
 const BACKGROUNDS = new Set([
@@ -462,6 +482,7 @@ const ANIMATIONS = new Set([
   'dia-text-reveal',
   'dock',
   'hyper-text',
+  'isometric-marquee',
   'kinetic-text',
   'line-shadow-text',
   'magic-card',

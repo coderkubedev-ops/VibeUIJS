@@ -1,0 +1,170 @@
+# Interactive Globe
+
+A hardware-accelerated WebGL 3D Earth built with OGL, featuring satellite continent shading, Fresnel atmosphere glow, animated arcs, and elevated pin stems.
+
+## Preview
+
+<ComponentPreview noPadding>
+  <InteractiveGlobeDemoBasic />
+
+```tsx
+import { InteractiveGlobe } from '@/components/ui/interactive-globe'
+
+export default function InteractiveGlobeDemo() {
+  return (
+    <InteractiveGlobe
+      variant="default"
+      className="h-[460px] w-full"
+    />
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="interactive-globe" />
+
+## Aesthetic Presets
+
+<ComponentPreview noPadding>
+  <InteractiveGlobeDemoPresets />
+
+```tsx
+import { InteractiveGlobe } from '@/components/ui/interactive-globe'
+
+export default function InteractiveGlobePresetsDemo() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <InteractiveGlobe variant="glass" className="h-[260px]" />
+      <InteractiveGlobe variant="glow" className="h-[260px]" />
+      <InteractiveGlobe variant="retro" className="h-[260px]" />
+      <InteractiveGlobe variant="cyberpunk" className="h-[260px]" />
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview noPadding vibeDeps="button">
+  <InteractiveGlobeDemoRealWorld />
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import { Globe } from 'lucide-react'
+import { InteractiveGlobe } from '@/components/ui/interactive-globe'
+import { Button } from '@/components/ui/button'
+
+export default function InteractiveGlobeRoutingDemo() {
+  const [region, setRegion] = React.useState<'europe' | 'apac'>('europe')
+
+  const config =
+    region === 'europe'
+      ? {
+          markers: [
+            { lat: 51.5074, lng: -0.1278, label: 'London', initials: 'LD' },
+            { lat: 50.1109, lng: 8.6821, label: 'Frankfurt', initials: 'FR' },
+          ],
+          arcs: [{ from: [51.5074, -0.1278] as [number, number], to: [50.1109, 8.6821] as [number, number] }],
+        }
+      : {
+          markers: [
+            { lat: 12.9716, lng: 77.5946, label: 'Bengaluru', initials: 'BL' },
+            { lat: 35.6762, lng: 139.6503, label: 'Tokyo', initials: 'TY' },
+          ],
+          arcs: [{ from: [12.9716, 77.5946] as [number, number], to: [35.6762, 139.6503] as [number, number] }],
+        }
+
+  return (
+    <div className="w-full max-w-3xl rounded-2xl border border-border bg-card p-5 space-y-4">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2 text-sm font-bold">
+          <Globe className="h-4 w-4 text-primary" />
+          <span>Regional Edge Mesh</span>
+        </div>
+        <div className="flex gap-1.5">
+          <Button size="sm" variant={region === 'europe' ? 'default' : 'outline'} onClick={() => setRegion('europe')}>
+            Europe
+          </Button>
+          <Button size="sm" variant={region === 'apac' ? 'default' : 'outline'} onClick={() => setRegion('apac')}>
+            APAC
+          </Button>
+        </div>
+      </div>
+
+      <InteractiveGlobe variant="cyberpunk" markers={config.markers} arcs={config.arcs} className="h-[320px]" />
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`InteractiveGlobe` generates an offline equirectangular Earth texture with coastal shelf bathymetry, multi-octave biome shading, and directional day/night lighting mapped onto an `ogl` WebGL `Sphere` paired with a backface Fresnel atmospheric halo. Marker stems, great-circle Bezier arcs, and interactive avatar/initials pin buttons project smoothly from the 3D sphere matrix onto retina-crisp SVG and DOM overlays with automatic horizon occlusion.
+
+## Props
+
+### InteractiveGlobe
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Controls container chrome, Earth shader style (natural, retro, cyberpunk), and atmospheric glow palette."
+  />
+  <PropRow
+    prop="markers"
+    type="GlobeMarker[]"
+    default="DEFAULT_MARKERS"
+    description="Array of { lat, lng, label?, avatar?, initials?, color?, size?, stemHeight? } elevated 3D pins."
+  />
+  <PropRow
+    prop="arcs"
+    type="GlobeArc[]"
+    default="DEFAULT_ARCS"
+    description="Great-circle flight/network curves rendered as { from: [lat, lng], to: [lat, lng], color? }."
+  />
+  <PropRow
+    prop="showArcs"
+    type="boolean"
+    default="true"
+    description="Toggles great-circle connection arcs across the globe surface."
+  />
+  <PropRow
+    prop="pinStemHeight"
+    type="number"
+    default="0.14"
+    description="Radial distance above the 3D sphere surface where floating pin avatars hover."
+  />
+  <PropRow
+    prop="atmosphereColor"
+    type="string"
+    default="preset default"
+    description="Optional hex color overriding the Fresnel atmospheric rim glow."
+  />
+  <PropRow
+    prop="autoRotateSpeed"
+    type="number"
+    default="0.18"
+    description="Continuous yaw spin speed in radians per second when idle."
+  />
+  <PropRow
+    prop="interactive"
+    type="boolean"
+    default="true"
+    description="Enables pointer drag-to-spin physics with smooth rotational inertia."
+  />
+  <PropRow
+    prop="onMarkerClick"
+    type="(marker: GlobeMarker) => void"
+    default="undefined"
+    description="Optional click handler invoked when a user selects an elevated globe marker pin."
+  />
+</PropsTable>

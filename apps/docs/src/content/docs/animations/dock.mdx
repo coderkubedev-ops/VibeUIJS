@@ -33,20 +33,64 @@ export function DockDemo() {
   <DockPresetsDemo />
 
 ```tsx
-<div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
-  <Dock variant="glass">...</Dock>
-  <Dock variant="glow">...</Dock>
-  <Dock variant="retro">...</Dock>
-  <Dock variant="cyberpunk">...</Dock>
-</div>
+import { Dock, DockIcon } from '@/components/ui/dock'
+import { Home, Search, Bell, Settings } from 'lucide-react'
+
+export default function DockPresetsDemo() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      {(['glass', 'glow', 'retro', 'cyberpunk'] as const).map((variant) => (
+        <Dock key={variant} variant={variant}>
+          <DockIcon><Home className="h-4 w-4" /></DockIcon>
+          <DockIcon><Search className="h-4 w-4" /></DockIcon>
+          <DockIcon><Bell className="h-4 w-4" /></DockIcon>
+          <DockIcon><Settings className="h-4 w-4" /></DockIcon>
+        </Dock>
+      ))}
+    </div>
+  )
+}
 ```
 
 </ComponentPreview>
 
 ## Real-World Examples
 
-<ComponentPreview>
+<ComponentPreview vibeDeps="badge">
   <DockRealWorldDemo />
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import { Home, Search, Server, Terminal, Settings } from 'lucide-react'
+import { Dock, DockIcon } from '@/components/ui/dock'
+import { Badge } from '@/components/ui/badge'
+
+export default function DockWorkspaceDemo() {
+  const [activeApp, setActiveApp] = React.useState('Dashboard')
+
+  return (
+    <div className="w-full max-w-xl rounded-xl border border-border bg-muted/20 p-6 flex flex-col items-center justify-between min-h-[210px]">
+      <Badge variant="secondary">{activeApp}</Badge>
+      <Dock variant="glass" direction="bottom" iconMagnification={64}>
+        {[
+          { name: 'Dashboard', icon: Home },
+          { name: 'Search', icon: Search },
+          { name: 'Servers', icon: Server },
+          { name: 'Terminal', icon: Terminal },
+          { name: 'Settings', icon: Settings },
+        ].map((app) => (
+          <DockIcon key={app.name} onClick={() => setActiveApp(app.name)} title={app.name}>
+            <app.icon className="h-4 w-4" />
+          </DockIcon>
+        ))}
+      </Dock>
+    </div>
+  )
+}
+```
+
 </ComponentPreview>
 
 ## Component Concept

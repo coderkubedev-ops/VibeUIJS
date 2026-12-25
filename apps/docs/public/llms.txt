@@ -51,6 +51,7 @@
 - [Input Group](https://vibeuijs.com/docs/components/input-group.md): `npx vibeuijs add input-group`
 - [Input Otp](https://vibeuijs.com/docs/components/input-otp.md): `npx vibeuijs add input-otp`
 - [Input](https://vibeuijs.com/docs/components/input.md): `npx vibeuijs add input`
+- [Interactive Globe](https://vibeuijs.com/docs/components/interactive-globe.md): `npx vibeuijs add interactive-globe`
 - [Iphone](https://vibeuijs.com/docs/components/iphone.md): `npx vibeuijs add iphone`
 - [Item](https://vibeuijs.com/docs/components/item.md): `npx vibeuijs add item`
 - [Kbd](https://vibeuijs.com/docs/components/kbd.md): `npx vibeuijs add kbd`
@@ -76,6 +77,7 @@
 - [Skeleton](https://vibeuijs.com/docs/components/skeleton.md): `npx vibeuijs add skeleton`
 - [Slider](https://vibeuijs.com/docs/components/slider.md): `npx vibeuijs add slider`
 - [Sonner](https://vibeuijs.com/docs/components/sonner.md): `npx vibeuijs add sonner`
+- [Spatial Pin](https://vibeuijs.com/docs/components/spatial-pin.md): `npx vibeuijs add spatial-pin`
 - [Spinner](https://vibeuijs.com/docs/components/spinner.md): `npx vibeuijs add spinner`
 - [Spotlight Card](https://vibeuijs.com/docs/components/spotlight-card.md): `npx vibeuijs add spotlight-card`
 - [Switch](https://vibeuijs.com/docs/components/switch.md): `npx vibeuijs add switch`
@@ -102,6 +104,7 @@
 - [Dia Text Reveal](https://vibeuijs.com/docs/animations/dia-text-reveal.md): `npx vibeuijs add dia-text-reveal`
 - [Dock](https://vibeuijs.com/docs/animations/dock.md): `npx vibeuijs add dock`
 - [Hyper Text](https://vibeuijs.com/docs/animations/hyper-text.md): `npx vibeuijs add hyper-text`
+- [Isometric Marquee](https://vibeuijs.com/docs/animations/isometric-marquee.md): `npx vibeuijs add isometric-marquee`
 - [Kinetic Text](https://vibeuijs.com/docs/animations/kinetic-text.md): `npx vibeuijs add kinetic-text`
 - [Line Shadow Text](https://vibeuijs.com/docs/animations/line-shadow-text.md): `npx vibeuijs add line-shadow-text`
 - [Magic Card](https://vibeuijs.com/docs/animations/magic-card.md): `npx vibeuijs add magic-card`

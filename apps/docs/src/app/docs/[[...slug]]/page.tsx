@@ -265,6 +265,12 @@ import {
   InputGroupText,
   InputGroupInput,
   InputGroupTextarea,
+  SpatialPin,
+  SpatialPinCard,
+  SpatialPinBeacon,
+  IsometricMarquee,
+  IsometricMarqueeTile,
+  InteractiveGlobe,
 } from '@vibeuijs/ui'
 import {
   AreaChartDemo,
@@ -368,6 +374,7 @@ import {
 import * as NewDemos from '../../../components/new-components-demos'
 import * as ParityDemos from '../../../components/parity-demos'
 import * as MagicDropDemos from '../../../components/magic-drop-demos'
+import * as Spatial3DDemos from '../../../components/spatial-3d-demos'
 import { FormDemo, SignupFormDemo } from '../../../components/form-demo'
 import {
   TypingAnimationBasicDemo,
@@ -1887,6 +1894,13 @@ const mdxComponents = {
   ...NewDemos,
   ...ParityDemos,
   ...MagicDropDemos,
+  ...Spatial3DDemos,
+  SpatialPin,
+  SpatialPinCard,
+  SpatialPinBeacon,
+  IsometricMarquee,
+  IsometricMarqueeTile,
+  InteractiveGlobe,
   FormDemo,
   SignupFormDemo,
   LightTunnelBasicDemo,
@@ -2757,6 +2771,13 @@ export async function generateMetadata({
       'free react components',
       'dark mode react components',
     ],
+    authors: [
+      {
+        name: 'Jenish Sabhadiya',
+        url: 'https://www.linkedin.com/in/jenish-sabhadiya-b6b9a4222',
+      },
+    ],
+    creator: 'Jenish Sabhadiya',
     alternates: {
       canonical: canonicalUrl,
     },
@@ -2766,7 +2787,10 @@ export async function generateMetadata({
       url: canonicalUrl,
       type: 'article',
       siteName: 'VibeUIJS',
-      authors: ['https://github.com/coderkubedev-ops'],
+      authors: [
+        'Jenish Sabhadiya',
+        'https://www.linkedin.com/in/jenish-sabhadiya-b6b9a4222',
+      ],
       section: categoryCapitalized,
       tags: [title, 'React', 'Tailwind CSS', 'VibeUIJS', 'Next.js'],
       images: [
@@ -2827,8 +2851,13 @@ export default async function DocsPage({ params }: PageProps) {
       ['components', 'animations', 'backgrounds'].includes(slug[0]) &&
       slug.length > 1
 
+    const is3DPage =
+      slug.length > 1 &&
+      ['interactive-globe', 'isometric-marquee', 'spatial-pin'].includes(slug[1])
+
     let groupTitle = 'Components'
-    if (slug[0] === 'animations') groupTitle = 'Animations'
+    if (is3DPage) groupTitle = '3D'
+    else if (slug[0] === 'animations') groupTitle = 'Animations'
     else if (slug[0] === 'backgrounds') groupTitle = 'Backgrounds'
 
     const breadcrumbCategory =
@@ -2974,8 +3003,13 @@ export default async function DocsPage({ params }: PageProps) {
                       url: canonicalDocUrl,
                       author: {
                         '@type': 'Person',
+                        '@id': 'https://vibeuijs.com/#jenish-sabhadiya',
                         name: 'Jenish Sabhadiya',
-                        url: 'https://github.com/coderkubedev-ops',
+                        url: 'https://www.linkedin.com/in/jenish-sabhadiya-b6b9a4222',
+                        sameAs: [
+                          'https://www.linkedin.com/in/jenish-sabhadiya-b6b9a4222',
+                          'https://github.com/coderkubedev-ops',
+                        ],
                       },
                       publisher: {
                         '@type': 'Organization',
@@ -3046,7 +3080,19 @@ export default async function DocsPage({ params }: PageProps) {
                 >
                   <MDXRemote
                     source={fileContent}
-                    components={mdxComponents}
+                    components={{
+                      ...mdxComponents,
+                      ComponentPreview: (
+                        previewProps: React.ComponentProps<
+                          typeof ComponentPreview
+                        >,
+                      ) => (
+                        <ComponentPreview
+                          name={slug[slug.length - 1]}
+                          {...previewProps}
+                        />
+                      ),
+                    }}
                     options={{
                       mdxOptions: {
                         remarkPlugins: [remarkGfm],
@@ -3097,7 +3143,28 @@ export default async function DocsPage({ params }: PageProps) {
                   </div>
                 )}
 
-
+                <div className="mt-8 flex items-center justify-center text-sm text-muted-foreground">
+                  <p className="inline-flex items-center gap-1.5">
+                    <span>Created with</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 fill-current text-muted-foreground"
+                    >
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                    </svg>
+                    <span className="sr-only">love</span>
+                    <span>by</span>
+                    <a
+                      href="https://www.linkedin.com/in/jenish-sabhadiya-b6b9a4222"
+                      target="_blank"
+                      rel="author noopener noreferrer"
+                      className="font-semibold text-foreground/90 hover:text-foreground underline-offset-4 hover:underline transition-colors"
+                    >
+                      Jenish Sabhadiya
+                    </a>
+                  </p>
+                </div>
               </article>
               <aside className="hidden text-sm xl:block sticky top-24 h-[calc(100vh-6rem)] overflow-y-auto no-scrollbar w-[240px]">
                 <TableOfContents />

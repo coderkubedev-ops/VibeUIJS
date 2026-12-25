@@ -38,12 +38,21 @@ export function ToggleGroupDemo() {
   <ToggleGroupPresetsDemo />
 
 ```tsx
-<div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
-  <ToggleGroup type="single" defaultValue="week" variant="glass">...</ToggleGroup>
-  <ToggleGroup type="single" defaultValue="week" variant="glow">...</ToggleGroup>
-  <ToggleGroup type="single" defaultValue="week" variant="retro">...</ToggleGroup>
-  <ToggleGroup type="single" defaultValue="week" variant="cyberpunk">...</ToggleGroup>
-</div>
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+
+export default function ToggleGroupPresetsDemo() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      {(['glass', 'glow', 'retro', 'cyberpunk'] as const).map((variant) => (
+        <ToggleGroup key={variant} type="single" defaultValue="week" variant={variant}>
+          <ToggleGroupItem value="day">Day</ToggleGroupItem>
+          <ToggleGroupItem value="week">Week</ToggleGroupItem>
+          <ToggleGroupItem value="month">Month</ToggleGroupItem>
+        </ToggleGroup>
+      ))}
+    </div>
+  )
+}
 ```
 
 </ComponentPreview>
@@ -54,7 +63,48 @@ export function ToggleGroupDemo() {
   <ToggleGroupRealWorldDemo />
 
 ```tsx
+'use client'
+
+import * as React from 'react'
+import { LayoutGrid, List, Bold, Italic, Underline } from 'lucide-react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+
+export default function ToggleGroupRealWorldDemo() {
+  const [viewMode, setViewMode] = React.useState('grid')
+  const [formats, setFormats] = React.useState<string[]>(['bold'])
+
+  return (
+    <div className="w-full max-w-xl rounded-xl border border-border bg-card p-5 space-y-4">
+      <div className="flex items-center justify-between border-b border-border/70 pb-3">
+        <span className="text-sm font-semibold">Workspace View</span>
+        <ToggleGroup
+          type="single"
+          size="sm"
+          value={viewMode}
+          onValueChange={(v) => v && setViewMode(v)}
+        >
+          <ToggleGroupItem value="grid" aria-label="Grid view">
+            <LayoutGrid className="h-3.5 w-3.5" />
+            <span>Grid</span>
+          </ToggleGroupItem>
+          <ToggleGroupItem value="list" aria-label="List view">
+            <List className="h-3.5 w-3.5" />
+            <span>List</span>
+          </ToggleGroupItem>
+        </ToggleGroup>
+      </div>
+
+      <div className="flex items-center justify-between">
+        <span className="text-xs text-muted-foreground">Formatting:</span>
+        <ToggleGroup type="multiple" size="sm" value={formats} onValueChange={setFormats}>
+          <ToggleGroupItem value="bold"><Bold className="h-3.5 w-3.5" /></ToggleGroupItem>
+          <ToggleGroupItem value="italic"><Italic className="h-3.5 w-3.5" /></ToggleGroupItem>
+          <ToggleGroupItem value="underline"><Underline className="h-3.5 w-3.5" /></ToggleGroupItem>
+        </ToggleGroup>
+      </div>
+    </div>
+  )
+}
 ```
 
 </ComponentPreview>

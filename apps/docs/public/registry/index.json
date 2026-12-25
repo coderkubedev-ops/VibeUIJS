@@ -854,12 +854,47 @@
     ]
   },
   {
+    "name": "interactive-globe",
+    "title": "Interactive Globe",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "interactive-globe.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "ogl"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
     "name": "iphone",
     "title": "Iphone",
     "type": "registry:ui",
     "category": "components",
     "files": [
       "iphone.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "isometric-marquee",
+    "title": "Isometric Marquee",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "isometric-marquee.tsx"
     ],
     "dependencies": [
       "tailwind-variants",
@@ -1625,6 +1660,24 @@
       "clsx",
       "tailwind-merge",
       "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "spatial-pin",
+    "title": "Spatial Pin",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "spatial-pin.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-slot"
     ],
     "registryDependencies": [
       "utils"

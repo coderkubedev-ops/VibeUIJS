@@ -285,17 +285,28 @@ export function ComponentPreview({
             )}
           >
             {(() => {
-              const vibeDepsList = vibeDeps
+              const resolvedMainName = name || sandbox || ''
+              const explicitVibeDeps = vibeDeps
                 ? vibeDeps
                     .split(',')
                     .map((d) => d.trim())
-                    .filter((d) => d)
-                    .join(' ')
-                : ''
+                    .filter((d) => d && d !== resolvedMainName)
+                : []
+              const autoVibeDeps = Array.from(
+                rawCode.matchAll(
+                  /from\s+['"]@\/components\/ui\/([a-z0-9-]+)['"]/g,
+                ),
+              )
+                .map((m) => m[1])
+                .filter((d) => d !== 'utils' && d !== resolvedMainName)
+              const vibeDepsList = Array.from(
+                new Set([...explicitVibeDeps, ...autoVibeDeps]),
+              ).join(' ')
               const npmDepsList = npmDeps
                 ? npmDeps
                     .split(',')
                     .map((d) => d.trim())
+                    .filter(Boolean)
                     .join(' ')
                 : ''
 

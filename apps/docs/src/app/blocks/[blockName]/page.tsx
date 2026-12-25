@@ -136,8 +136,13 @@ export default async function BlockDetailPage({ params }: PageProps) {
     },
     author: {
       '@type': 'Person',
+      '@id': 'https://vibeuijs.com/#jenish-sabhadiya',
       name: 'Jenish Sabhadiya',
-      url: 'https://github.com/coderkubedev-ops',
+      url: 'https://www.linkedin.com/in/jenish-sabhadiya-b6b9a4222',
+      sameAs: [
+        'https://www.linkedin.com/in/jenish-sabhadiya-b6b9a4222',
+        'https://github.com/coderkubedev-ops',
+      ],
     },
   }
 
