@@ -55,6 +55,7 @@ export function BlockDetailView({
             code={code ?? ''}
             previewComponent={previewComponent}
             vibeDeps={meta.vibeDeps}
+            headingAs="h1"
           />
         </div>
       </main>

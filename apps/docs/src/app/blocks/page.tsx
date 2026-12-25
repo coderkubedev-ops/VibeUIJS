@@ -30,7 +30,7 @@ const blocksCollectionJsonLd = {
   '@type': 'CollectionPage',
   name: 'Application Blocks & Dashboard Templates | VibeUIJS',
   description:
-    'Explore 8+ production-ready application blocks including agile Kanban sprint boards, modern SaaS pricing tables, analytics dashboards, e-commerce storefronts, and AI chat workspaces for React & Next.js.',
+    'Explore 8+ production-ready React & Next.js blocks: Kanban boards, SaaS pricing tables, analytics dashboards, e-commerce storefronts, and AI chat apps.',
   url: 'https://vibeuijs.com/blocks',
   mainEntity: {
     '@type': 'ItemList',

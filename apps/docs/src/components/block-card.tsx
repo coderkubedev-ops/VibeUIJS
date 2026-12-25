@@ -21,6 +21,7 @@ interface BlockCardProps {
   code: string | Record<string, string>
   previewComponent: React.ReactNode
   vibeDeps?: string
+  headingAs?: 'h1' | 'h2' | 'h3'
 }
 
 interface FileNode {
@@ -154,6 +155,7 @@ export function BlockCard({
   code,
   previewComponent: _previewComponent,
   vibeDeps,
+  headingAs = 'h3',
 }: BlockCardProps) {
   const { resolvedTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
@@ -243,15 +245,16 @@ export function BlockCard({
   }
 
   const fileTree = buildFileTree(filePaths)
+  const HeadingTag = headingAs
 
   return (
     <div className="flex flex-col space-y-4">
       {/* Block Information */}
       <div className="flex flex-col space-y-2 text-left">
         <div className="flex flex-col space-y-1">
-          <h3 className="text-xl font-bold tracking-tight text-foreground">
+          <HeadingTag className="text-xl font-bold tracking-tight text-foreground">
             {title}
-          </h3>
+          </HeadingTag>
           <p className="text-sm text-muted-foreground">{description}</p>
         </div>
         {vibeDeps && (

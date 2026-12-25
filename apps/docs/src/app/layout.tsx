@@ -21,16 +21,22 @@ const SITE_URL = 'https://vibeuijs.com'
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   icons: {
-    icon: '/icon.svg',
-    apple: '/icon.svg',
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon-48x48.png', type: 'image/png', sizes: '48x48' },
+      { url: '/icon-96x96.png', type: 'image/png', sizes: '96x96' },
+      { url: '/icon-192x192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: ['/favicon.ico'],
   },
   title: {
-    default:
-      'VibeUIJS - Modern React & Tailwind CSS Component Library (110+ Components)',
+    default: 'VibeUIJS - React & Tailwind CSS Component Library',
     template: '%s | VibeUIJS',
   },
   description:
-    'VibeUIJS is a premium, production-ready React & Next.js component library featuring 110+ accessible UI primitives, text animations, WebGL background shaders, and full application blocks with Glassmorphism, Neon Glow, Retro, and Cyberpunk themes.',
+    'VibeUIJS offers 110+ accessible React & Next.js components, CLI presets, Motion animations, WebGL shaders, and application blocks built on Tailwind CSS v4.',
   keywords: [
     'vibeuijs',
     'vibeuijs kit',
@@ -137,21 +143,18 @@ const jsonLd = {
       description:
         'A premium, production-ready React component library with 110+ themed components, animations, WebGL shaders, and full application blocks.',
       publisher: { '@id': `${SITE_URL}/#organization` },
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: `${SITE_URL}/docs/{search_term_string}`,
-        },
-        'query-input': 'required name=search_term_string',
-      },
     },
     {
       '@id': `${SITE_URL}/#organization`,
       '@type': 'Organization',
       name: 'VibeUIJS',
       url: SITE_URL,
-      logo: `${SITE_URL}/icon.svg`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/icon-192x192.png`,
+        width: 192,
+        height: 192,
+      },
       sameAs: [
         'https://github.com/coderkubedev-ops/VibeUIJS',
         'https://www.npmjs.com/package/vibeuijs',
@@ -164,7 +167,7 @@ const jsonLd = {
       alternateName: 'VibeUIJS CLI',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Any',
-      softwareVersion: '0.2.0',
+      softwareVersion: '0.2.1',
       license: 'https://opensource.org/licenses/MIT',
       offers: {
         '@type': 'Offer',

@@ -11,7 +11,7 @@ export const BLOCKS_METADATA: Record<
   'dashboard-01': {
     title: 'VibeUIJS Analytics Dashboard',
     description:
-      'VibeUIJS statistics dashboard featuring Total Revenue metrics, an active CPU workload sparkline graph, sync card status checkers, and an interactive data table.',
+      'Analytics dashboard block featuring Total Revenue KPIs, active CPU workload sparkline graphs, sync status cards, and an interactive data table.',
     vibeDeps:
       'sidebar, card, badge, button, input, avatar, table, checkbox, select, dropdown-menu',
     category: 'Dashboard',
@@ -20,7 +20,7 @@ export const BLOCKS_METADATA: Record<
   'ecommerce-01': {
     title: 'VibeUIJS E-commerce Store',
     description:
-      'A premium, production-ready e-commerce experience featuring search dialog overlays, wishlist/shopping cart drawers, product sliders, specs listings, and special deals grids.',
+      'Production-ready React e-commerce storefront with search dialogs, wishlist and cart drawers, product sliders, spec listings, and promotional grids.',
     vibeDeps:
       'button, badge, card, input, avatar, sheet, dropdown-menu, dialog, tooltip, blur-fade',
     category: 'E-commerce',
@@ -29,7 +29,7 @@ export const BLOCKS_METADATA: Record<
   'ecommerce-02': {
     title: 'VibeUIJS E-commerce Product Details',
     description:
-      'A high-fidelity product details layout featuring interactive thumbnail-selector galleries, custom cushions and variant options, specifications accordions, and verified customer review charts.',
+      'Product details block with thumbnail galleries, variant and cushion selectors, technical specification accordions, and verified customer reviews.',
     vibeDeps:
       'button, badge, card, input, avatar, sheet, dropdown-menu, dialog, tooltip, accordion, blur-fade',
     category: 'E-commerce',
@@ -38,7 +38,7 @@ export const BLOCKS_METADATA: Record<
   'chat-01': {
     title: 'VibeUIJS Chat Assistant',
     description:
-      'A premium, responsive AI chat assistant layout featuring collapsible sidebars, streaming response states, prompt suggestion cards, file attachments, and rate inputs.',
+      'Responsive AI chat assistant block featuring collapsible sidebars, streaming responses, prompt suggestion cards, file attachments, and feedback.',
     vibeDeps:
       'button, input, scroll-area, sheet, dropdown-menu, dialog, avatar, tooltip, theme-switcher, textarea, badge, card',
     category: 'Chat',
@@ -47,7 +47,7 @@ export const BLOCKS_METADATA: Record<
   'auth-01': {
     title: 'VibeUIJS Modern Authentication',
     description:
-      'A complete authentication system block with fluid Framer Motion animations. Handles Login, Register, Forgot Password, and Reset Password views in a fully validated, routes-agnostic single-page design.',
+      'Complete React authentication block with animated Login, Register, Forgot Password, and Reset Password views in a validated single-page design.',
     vibeDeps: 'button, card, input, checkbox, form, motion',
     category: 'Authentication',
     image: '/images/blocks/auth-01.png',
@@ -64,7 +64,7 @@ export const BLOCKS_METADATA: Record<
   'pricing-01': {
     title: 'VibeUIJS Modern SaaS Pricing & Tier Matrix',
     description:
-      'A high-converting, professional SaaS pricing and plan comparison block featuring monthly/annual billing toggles, currency switching, interactive checkout drawer, feature matrix table, and FAQ accordion.',
+      'SaaS pricing and plan comparison block featuring billing toggles, currency switching, interactive checkout drawer, feature matrix, and FAQ accordion.',
     vibeDeps:
       'button, card, badge, switch, input, sheet, accordion, tooltip, table',
     category: 'Pricing',
@@ -73,7 +73,7 @@ export const BLOCKS_METADATA: Record<
   'kanban-01': {
     title: 'VibeUIJS Interactive Agile Project & Kanban Board',
     description:
-      'A high-performance agile sprint board featuring 4 workflow swimlanes, subtask checklists, priority badges, member workload allocation, interactive task creation modal, drawer inspector, and real-time sprint analytics.',
+      'Agile sprint board block featuring 4 swimlanes, subtask checklists, priority badges, task creation modal, drawer inspector, and sprint analytics.',
     vibeDeps:
       'button, card, badge, avatar, progress, input, textarea, dialog, sheet, dropdown-menu, select, tooltip, tabs, checkbox, separator, form',
     category: 'Project Management',

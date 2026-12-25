@@ -17,7 +17,7 @@ import { CardsDemo } from './components/cards-demo'
 
 const title = 'Modern React components with curated vibes'
 const description =
-  '110+ accessible, copy-paste components, motion effects, and application blocks with Glass, Glow, Retro, and Cyberpunk presets.'
+  'VibeUIJS provides 110+ accessible, copy-paste React components, motion effects, and application blocks with Glass, Glow, Retro, and Cyberpunk presets.'
 
 export default function LandingPage() {
   React.useEffect(() => {

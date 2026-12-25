@@ -11,6 +11,7 @@ function CreateWorkspace() {
 
   return (
     <div className="mx-auto w-full max-w-[1600px] flex-1 flex flex-col p-2.5 sm:p-4 lg:p-6">
+      <h1 className="sr-only">VibeUIJS Design System &amp; Theme Preset Builder</h1>
       <div className="flex flex-1 flex-col-reverse md:flex-row gap-3 sm:gap-4 lg:gap-6 items-stretch">
         <CustomizerSidebar onOpenGetCode={() => setGetCodeOpen(true)} />
         <ShowcaseCanvas />

@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Application Blocks & Dashboard Templates',
   description:
-    'Explore 8+ production-ready application blocks including agile Kanban sprint boards, modern SaaS pricing tables, analytics dashboards, e-commerce storefronts, and AI chat workspaces for React & Next.js.',
+    'Explore 8+ production-ready React & Next.js blocks: Kanban boards, SaaS pricing tables, analytics dashboards, e-commerce storefronts, and AI chat apps.',
   keywords: [
     'VibeUIJS blocks',
     'kanban board react',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Application Blocks & Dashboard Templates | VibeUIJS',
     description:
-      '8+ production-ready application blocks including agile Kanban sprint boards, modern SaaS pricing tables, enterprise analytics dashboards, and AI chat workspaces.',
+      'Explore 8+ production-ready React & Next.js blocks: Kanban boards, SaaS pricing tables, analytics dashboards, e-commerce storefronts, and AI chat apps.',
     url: 'https://vibeuijs.com/blocks',
     siteName: 'VibeUIJS',
     type: 'website',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Application Blocks & Dashboard Templates | VibeUIJS',
     description:
-      '8+ production-ready application blocks including agile Kanban sprint boards, modern SaaS pricing tables, enterprise analytics dashboards, and AI chat workspaces.',
+      'Explore 8+ production-ready React & Next.js blocks: Kanban boards, SaaS pricing tables, analytics dashboards, e-commerce storefronts, and AI chat apps.',
     creator: '@vibeuijs',
     images: [
       'https://vibeuijs.com/api/og?title=Application%20Blocks&category=Templates&desc=Agile%20Kanban%20Boards%2C%20SaaS%20Pricing%20Tables%2C%20Dashboards%20%26%20Workspaces',

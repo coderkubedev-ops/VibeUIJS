@@ -2859,6 +2859,22 @@ export default async function DocsPage({ params }: PageProps) {
 
     const seoDescription = formatSeoDescription(description)
     const canonicalDocUrl = `https://vibeuijs.com/docs/${slug.join('/')}`
+    const docRoleTitle =
+      slug[0] === 'components'
+        ? 'Component'
+        : slug[0] === 'animations'
+          ? 'Animation'
+          : slug[0] === 'backgrounds'
+            ? 'Background Shader'
+            : slug[0] === 'blocks'
+              ? 'Application Block'
+              : 'Guide'
+    let docDateModified = '2026-10-05T00:00:00.000Z'
+    try {
+      docDateModified = fs.statSync(mdxPath).mtime.toISOString()
+    } catch {
+      // keep fallback ISO date
+    }
     const docOgUrl = `https://vibeuijs.com/api/og?title=${encodeURIComponent(
       title,
     )}&category=${encodeURIComponent(breadcrumbCategory.name)}&desc=${encodeURIComponent(
@@ -2949,9 +2965,11 @@ export default async function DocsPage({ params }: PageProps) {
                     __html: JSON.stringify({
                       '@context': 'https://schema.org',
                       '@type': 'TechArticle',
-                      headline: `${title} - React & Tailwind CSS Component`,
+                      headline: `${title} - React & Tailwind CSS ${docRoleTitle}`,
                       description: seoDescription,
                       image: docOgUrl,
+                      datePublished: '2026-10-05T00:00:00.000Z',
+                      dateModified: docDateModified,
                       mainEntityOfPage: canonicalDocUrl,
                       url: canonicalDocUrl,
                       author: {
@@ -2965,7 +2983,9 @@ export default async function DocsPage({ params }: PageProps) {
                         url: 'https://vibeuijs.com',
                         logo: {
                           '@type': 'ImageObject',
-                          url: 'https://vibeuijs.com/icon.svg',
+                          url: 'https://vibeuijs.com/icon-192x192.png',
+                          width: 192,
+                          height: 192,
                         },
                       },
                     }),

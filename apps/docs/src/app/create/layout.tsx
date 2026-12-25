@@ -4,7 +4,7 @@ import { Header } from '../../components/header'
 export const metadata: Metadata = {
   title: 'Create Design System - Preset & Theme Builder',
   description:
-    'Customize everything in VibeUIJS. Pick your aesthetic style, base color, accent theme, chart palette, fonts, and radius — then export a shareable --preset code or globals.css.',
+    'Customize styles, base colors, accent themes, chart palettes, fonts, and radius live in VibeUIJS, then export a shareable CLI --preset or globals.css.',
   keywords: [
     'vibeuijs create',
     'vibeuijs preset builder',
