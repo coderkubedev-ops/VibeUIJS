@@ -1,0 +1,271 @@
+# Line Spiral
+
+Hardware-accelerated OGL WebGL background featuring glowing ribbons spiraling down an endless 3D tunnel with multi-layer depth, cursor brightening, and click wave bursts.
+
+## Preview
+
+<LineSpiralCustomizer />
+
+<Installation name="line-spiral" npmDeps="ogl" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <LineSpiralPresetsDemo />
+
+```tsx
+import { LineSpiral } from '@/components/ui/line-spiral'
+
+export default function LineSpiralPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <LineSpiral variant="glass" lines={12} layers={3} twist={2.2} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <LineSpiral variant="glow" lines={16} layers={3} twist={2.8} glow={1.5} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <LineSpiral variant="retro" lines={10} layers={2} twist={1.8} warp={0.5} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <LineSpiral variant="cyberpunk" lines={18} layers={4} twist={3.2} streaks={1.0} />
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview noPadding vibeDeps="badge, button">
+  <LineSpiralRealWorldDemo />
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { LineSpiral } from '@/components/ui/line-spiral'
+
+export default function LineSpiralHeroDemo() {
+  const [hyperdrive, setHyperdrive] = React.useState(false)
+
+  return (
+    <div className="relative flex h-[400px] w-full items-center justify-center overflow-hidden bg-[#030712]">
+      <div className="absolute inset-0 z-0">
+        <LineSpiral
+          colors={
+            hyperdrive
+              ? ['#ecfeff', '#38bdf8', '#818cf8']
+              : ['#f2f5ff', '#7fb2ff', '#2f6bff']
+          }
+          backgroundColor="#030712"
+          lines={hyperdrive ? 20 : 14}
+          layers={hyperdrive ? 4 : 3}
+          twist={hyperdrive ? 3.4 : 2.4}
+          speed={hyperdrive ? 2.1 : 1.0}
+          spin={hyperdrive ? 0.85 : 0.4}
+          glow={hyperdrive ? 1.65 : 1.25}
+          mouseInteraction={true}
+          clickBurst={true}
+        />
+      </div>
+
+      <div className="pointer-events-none relative z-10 mx-4 max-w-md rounded-2xl border border-white/15 bg-zinc-950/55 p-6 text-center backdrop-blur-xl shadow-2xl">
+        <Badge
+          variant="glass"
+          className="mb-3 border-sky-400/30 bg-sky-500/15 text-sky-200"
+        >
+          Click Anywhere to Pulse
+        </Badge>
+        <h3 className="text-xl font-extrabold tracking-tight text-white">
+          Endless Tunnel Telemetry
+        </h3>
+        <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+          Move your cursor to illuminate nearby spiral ribbons or click the
+          canvas to trigger a high-energy light wave down all depth layers.
+        </p>
+        <div className="pointer-events-auto mt-4 flex items-center justify-center gap-2.5">
+          <Button
+            size="sm"
+            variant={hyperdrive ? 'glow' : 'default'}
+            onClick={() => setHyperdrive((prev) => !prev)}
+          >
+            {hyperdrive ? 'Cruise Speed' : 'Engage Hyperdrive'}
+          </Button>
+          <Button size="sm" variant="glass" asChild>
+            <a href="/studio?bg=line-spiral">Open Studio</a>
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`LineSpiral` renders a full-bleed `ogl` WebGL2 quad projecting polar coordinates into continuous `-log(r)` tunnel depth across up to `4` attenuated layers. Each ribbon twists helically along depth while cycling across the `colors` palette, brightening smoothly near the pointer and emitting a radial shockwave down the tunnel on `pointerdown` when `clickBurst` is enabled. WebGL setup and animation loops live in a dedicated initialization `useEffect` with `ResizeObserver`, `IntersectionObserver`, `document.visibilitychange`, and `webglcontextlost` lifecycle handling, while prop changes mutate uniforms in-place at 60fps.
+
+## Props
+
+### LineSpiral
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Selects a curated VibeUIJS color palette and frame treatment when custom colors are omitted."
+  />
+  <PropRow
+    prop="colors"
+    type="string[]"
+    default="['#f2f5ff', '#7fb2ff', '#2f6bff']"
+    description="Up to 6 hex colors interpolated smoothly along the spiral depth and ribbons."
+  />
+  <PropRow
+    prop="backgroundColor"
+    type="string"
+    default="'#030712'"
+    description="Ambient background fill color behind the spiral rays."
+  />
+  <PropRow
+    prop="lines"
+    type="number"
+    default="14"
+    description="Number of spiraling lines per depth layer."
+  />
+  <PropRow
+    prop="layers"
+    type="number"
+    default="3"
+    description="Stacked depth layers (1 to 4); deeper layers render thinner and dimmer."
+  />
+  <PropRow
+    prop="twist"
+    type="number"
+    default="2.4"
+    description="Helical twist tightness down the tunnel."
+  />
+  <PropRow
+    prop="thickness"
+    type="number"
+    default="1.0"
+    description="Base line thickness multiplier."
+  />
+  <PropRow
+    prop="speed"
+    type="number"
+    default="1.0"
+    description="Forward travel speed of pulses down the tunnel."
+  />
+  <PropRow
+    prop="spin"
+    type="number"
+    default="0.4"
+    description="Angular rotation speed around the center axis."
+  />
+  <PropRow
+    prop="warp"
+    type="number"
+    default="0.35"
+    description="Organic sine-wave distortion along tunnel depth."
+  />
+  <PropRow
+    prop="streaks"
+    type="number"
+    default="0.75"
+    description="Intensity of traveling light streaks (0 to 1.5)."
+  />
+  <PropRow
+    prop="depth"
+    type="number"
+    default="1.0"
+    description="Tunnel perspective depth compression scale."
+  />
+  <PropRow
+    prop="colorSpread"
+    type="number"
+    default="1.0"
+    description="Controls how quickly palette colors change along tunnel depth."
+  />
+  <PropRow
+    prop="colorSpeed"
+    type="number"
+    default="0.4"
+    description="Speed of autonomous palette color cycling."
+  />
+  <PropRow
+    prop="glow"
+    type="number"
+    default="1.2"
+    description="Additive halo strength around each line."
+  />
+  <PropRow
+    prop="blur"
+    type="number"
+    default="0.25"
+    description="Edge feathering softness on line cores."
+  />
+  <PropRow
+    prop="brightness"
+    type="number"
+    default="1.0"
+    description="Global luminance multiplier."
+  />
+  <PropRow
+    prop="grain"
+    type="boolean"
+    default="false"
+    description="Adds subtle animated film grain."
+  />
+  <PropRow
+    prop="grainIntensity"
+    type="number"
+    default="0.05"
+    description="Grain amplitude when grain is enabled."
+  />
+  <PropRow
+    prop="opacity"
+    type="number"
+    default="1.0"
+    description="Overall canvas layer opacity (0 to 1)."
+  />
+  <PropRow
+    prop="mouseInteraction"
+    type="boolean"
+    default="true"
+    description="Brightens nearby lines and adds subtle camera parallax around the cursor."
+  />
+  <PropRow
+    prop="mouseStrength"
+    type="number"
+    default="0.85"
+    description="Strength of cursor glow and parallax offset."
+  />
+  <PropRow
+    prop="clickBurst"
+    type="boolean"
+    default="true"
+    description="Triggers an expanding shockwave of light down the spiral when clicked."
+  />
+  <PropRow
+    prop="paused"
+    type="boolean"
+    default="false"
+    description="Pauses time advancement cleanly without tearing down WebGL."
+  />
+  <PropRow
+    prop="dpr"
+    type="number"
+    default="2"
+    description="Maximum device pixel ratio used for WebGL rendering."
+  />
+</PropsTable>

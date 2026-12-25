@@ -1,0 +1,254 @@
+# Acid Squares
+
+Hardware-accelerated OGL WebGL field of glossy, 3D-shaded rounded squares that ripple across drifting colored lights with center-outward intro animation and click shockwaves.
+
+## Preview
+
+<AcidSquaresCustomizer />
+
+<Installation name="acid-squares" npmDeps="ogl" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <AcidSquaresPresetsDemo />
+
+```tsx
+import { AcidSquares } from '@/components/ui/acid-squares'
+
+export default function AcidSquaresPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <AcidSquares variant="glass" tileSize={38} gap={0.14} gloss={1.3} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <AcidSquares variant="glow" tileSize={42} bulge={1.1} gloss={1.5} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <AcidSquares variant="retro" tileSize={40} rotation={8} gap={0.18} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <AcidSquares variant="cyberpunk" tileSize={34} waveScale={1.4} lightSplit={1.3} />
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview noPadding vibeDeps="badge, button">
+  <AcidSquaresRealWorldDemo />
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import { AcidSquares } from '@/components/ui/acid-squares'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+
+export default function AcidSquaresHeroDemo() {
+  const [rotated, setRotated] = React.useState(false)
+
+  return (
+    <div className="relative flex h-[400px] w-full items-center justify-center overflow-hidden bg-[#07060d]">
+      <div className="absolute inset-0 z-0">
+        <AcidSquares
+          colors={
+            rotated
+              ? ['#22d3ee', '#818cf8', '#f472b6']
+              : ['#38bdf8', '#a855f7', '#ec4899']
+          }
+          backgroundColor="#07060d"
+          tileSize={44}
+          gap={0.14}
+          roundness={0.28}
+          bulge={0.95}
+          gloss={1.35}
+          rotation={rotated ? 18 : 0}
+          waveScale={1.15}
+          clickPulse={true}
+          mouseInteraction={true}
+        />
+      </div>
+
+      <div className="pointer-events-none relative z-10 mx-4 max-w-md rounded-2xl border border-white/15 bg-zinc-950/60 p-6 text-center backdrop-blur-xl shadow-2xl">
+        <Badge
+          variant="glow"
+          className="mb-3 border-fuchsia-400/30 bg-fuchsia-500/15 text-fuchsia-200"
+        >
+          Click Tiles to Ripple
+        </Badge>
+        <h3 className="text-xl font-extrabold tracking-tight text-white">
+          Glossy 3D Tile Matrix
+        </h3>
+        <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+          Procedural rounded squares illuminated by drifting specular lights.
+          Hover to tilt nearby tiles or click anywhere for a shockwave pulse.
+        </p>
+        <div className="pointer-events-auto mt-4 flex items-center justify-center gap-2.5">
+          <Button
+            size="sm"
+            variant={rotated ? 'glow' : 'default'}
+            onClick={() => setRotated((prev) => !prev)}
+          >
+            {rotated ? 'Reset Grid Angle' : 'Tilt Matrix 18deg'}
+          </Button>
+          <Button size="sm" variant="glass" asChild>
+            <a href="/studio?bg=acid-squares">Open Studio</a>
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`AcidSquares` renders a rotated signed-distance rounded-box grid inside a single `ogl` WebGL2 fragment pass. Finite-difference wave gradients combine with convex `bulge` normals and bevel slopes to shade every square against three orbiting colored lights, while radial distance triggers the center-outward intro reveal and pointer clicks emit shockwaves across nearby tiles.
+
+## Props
+
+### AcidSquares
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Selects a curated VibeUIJS color palette and frame styling when custom colors are omitted."
+  />
+  <PropRow
+    prop="colors"
+    type="string[]"
+    default="['#38bdf8', '#a855f7', '#ec4899']"
+    description="Up to 4 hex colors used by the drifting lights and surface tint."
+  />
+  <PropRow
+    prop="backgroundColor"
+    type="string"
+    default="'#07060d'"
+    description="Base surface color visible between tiles and under ambient light."
+  />
+  <PropRow
+    prop="tileSize"
+    type="number"
+    default="42"
+    description="Square tile size in scaled pixels."
+  />
+  <PropRow
+    prop="gap"
+    type="number"
+    default="0.14"
+    description="Spacing ratio between adjacent tiles."
+  />
+  <PropRow
+    prop="roundness"
+    type="number"
+    default="0.28"
+    description="Corner radius factor for each square (0 = sharp square, 0.9 = pill/circle)."
+  />
+  <PropRow
+    prop="softness"
+    type="number"
+    default="0.25"
+    description="Edge feather softness on the tile silhouette."
+  />
+  <PropRow
+    prop="bulge"
+    type="number"
+    default="0.85"
+    description="3D convex normal bulge intensity across each square surface."
+  />
+  <PropRow
+    prop="rotation"
+    type="number"
+    default="0"
+    description="Grid rotation angle in degrees."
+  />
+  <PropRow
+    prop="gloss"
+    type="number"
+    default="1.2"
+    description="Specular highlight sharpness and intensity under the drifting lights."
+  />
+  <PropRow
+    prop="waveScale"
+    type="number"
+    default="1.1"
+    description="Spatial frequency of the rolling elevation wave."
+  />
+  <PropRow
+    prop="speed"
+    type="number"
+    default="0.85"
+    description="Animation speed multiplier for waves and orbiting lights."
+  />
+  <PropRow
+    prop="lightSplit"
+    type="number"
+    default="1.0"
+    description="Color separation across rolling height phases."
+  />
+  <PropRow
+    prop="introAnimation"
+    type="boolean"
+    default="true"
+    description="Animates tiles switching on outward from the center on initial mount."
+  />
+  <PropRow
+    prop="grain"
+    type="boolean"
+    default="false"
+    description="Enables subtle animated film grain."
+  />
+  <PropRow
+    prop="grainIntensity"
+    type="number"
+    default="0.05"
+    description="Film grain amplitude when grain is enabled."
+  />
+  <PropRow
+    prop="opacity"
+    type="number"
+    default="1.0"
+    description="Overall WebGL canvas opacity (0 to 1)."
+  />
+  <PropRow
+    prop="mouseInteraction"
+    type="boolean"
+    default="true"
+    description="Tilts and illuminates tiles around the cursor."
+  />
+  <PropRow
+    prop="mouseStrength"
+    type="number"
+    default="0.9"
+    description="Pointer ripple and highlight intensity."
+  />
+  <PropRow
+    prop="clickPulse"
+    type="boolean"
+    default="true"
+    description="Triggers an expanding shockwave across tiles when clicked."
+  />
+  <PropRow
+    prop="paused"
+    type="boolean"
+    default="false"
+    description="Pauses shader time progression cleanly."
+  />
+  <PropRow
+    prop="dpr"
+    type="number"
+    default="2"
+    description="Maximum device pixel ratio."
+  />
+</PropsTable>

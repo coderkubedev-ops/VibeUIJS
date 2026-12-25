@@ -1,0 +1,182 @@
+# Galaxy
+
+Hardware-accelerated OGL WebGL starfield nebula rendering four parallax depth layers of twinkling diffraction stars with cursor gravity repulsion and click warp jumps.
+
+## Preview
+
+<GalaxyCustomizer />
+
+<Installation name="galaxy" npmDeps="ogl" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <GalaxyPresetsDemo />
+
+```tsx
+import { Galaxy } from '@/components/ui/galaxy'
+
+export default function GalaxyPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <Galaxy variant="glass" density={1.0} glowIntensity={0.8} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <Galaxy variant="glow" density={1.2} twinkleIntensity={0.75} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <Galaxy variant="retro" density={0.95} saturation={0.95} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <Galaxy variant="cyberpunk" density={1.15} speed={1.25} />
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview noPadding vibeDeps="badge, button">
+  <GalaxyRealWorldDemo />
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Galaxy } from '@/components/ui/galaxy'
+
+export default function GalaxyHero() {
+  const [repel, setRepel] = React.useState(true)
+
+  return (
+    <div className="relative flex h-[400px] w-full items-center justify-center overflow-hidden bg-[#02030a]">
+      <div className="absolute inset-0 z-0">
+        <Galaxy
+          backgroundColor="#02030a"
+          density={1.1}
+          hueShift={210}
+          glowIntensity={0.85}
+          mouseRepulsion={repel}
+          repulsionStrength={1.6}
+          clickWarp={true}
+        />
+      </div>
+      <div className="pointer-events-none relative z-10 mx-4 max-w-md rounded-2xl border border-white/15 bg-zinc-950/60 p-6 text-center backdrop-blur-xl shadow-2xl">
+        <Badge variant="glass" className="mb-3">
+          Click for Warp Jump
+        </Badge>
+        <h3 className="text-xl font-extrabold tracking-tight text-white">
+          Deep Space Starfield
+        </h3>
+        <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+          Four parallax star layers twinkle smoothly, bend around cursor
+          gravity, and surge into warp speed on click.
+        </p>
+        <div className="pointer-events-auto mt-4 flex items-center justify-center gap-2.5">
+          <Button
+            size="sm"
+            variant={repel ? 'glow' : 'default'}
+            onClick={() => setRepel((prev) => !prev)}
+          >
+            {repel ? 'Repulsion: On' : 'Repulsion: Off'}
+          </Button>
+          <Button size="sm" variant="glass" asChild>
+            <a href="/studio?bg=galaxy">Open Studio</a>
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`Galaxy` renders four depth-cycled procedural star grids in WebGL2 with HSV hue shifting, diffraction cross flares, smooth radial pointer repulsion, and a damped warp surge triggered on `pointerdown` when `clickWarp` is enabled.
+
+## Props
+
+### Galaxy
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Selects a curated deep-space hue and saturation preset."
+  />
+  <PropRow
+    prop="backgroundColor"
+    type="string"
+    default="'#02030a'"
+    description="Deep space backdrop color."
+  />
+  <PropRow
+    prop="density"
+    type="number"
+    default="1.0"
+    description="Star spawn density per parallax layer."
+  />
+  <PropRow
+    prop="speed"
+    type="number"
+    default="1.0"
+    description="Forward camera travel speed across star layers."
+  />
+  <PropRow
+    prop="glowIntensity"
+    type="number"
+    default="0.75"
+    description="Bloom and diffraction flare intensity around stars."
+  />
+  <PropRow
+    prop="saturation"
+    type="number"
+    default="0.75"
+    description="Spectral star color saturation (0 = crisp white, 1 = vivid)."
+  />
+  <PropRow
+    prop="hueShift"
+    type="number"
+    default="140"
+    description="Base hue offset in degrees (0 to 360)."
+  />
+  <PropRow
+    prop="rotationSpeed"
+    type="number"
+    default="0.6"
+    description="Angular swirl speed around the focal point."
+  />
+  <PropRow
+    prop="mouseRepulsion"
+    type="boolean"
+    default="true"
+    description="Bends nearby stars smoothly away from the pointer."
+  />
+  <PropRow
+    prop="repulsionStrength"
+    type="number"
+    default="1.5"
+    description="Strength of cursor radial displacement."
+  />
+  <PropRow
+    prop="twinkleIntensity"
+    type="number"
+    default="0.55"
+    description="Periodic sparkle modulation across individual stars."
+  />
+  <PropRow
+    prop="clickWarp"
+    type="boolean"
+    default="true"
+    description="Triggers a temporary hyperspace speed surge on click."
+  />
+</PropsTable>

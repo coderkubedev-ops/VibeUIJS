@@ -1,0 +1,162 @@
+# Decrypted Text
+
+Cipher-style text scrambling reveal that unlocks glyphs sequentially from the start, end, or center on viewport entry or hover.
+
+## Preview
+
+<ComponentPreview>
+  <DecryptedTextBasicDemo />
+
+```tsx
+import { DecryptedText } from '@/components/ui/decrypted-text'
+
+export default function DecryptedTextDemo() {
+  return (
+    <DecryptedText
+      text="Hover to Decrypt VibeUIJS"
+      speed={40}
+      sequential={true}
+      revealDirection="start"
+      animateOn="both"
+      className="text-2xl sm:text-3xl font-extrabold tracking-tight"
+    />
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="decrypted-text" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <DecryptedTextPresetsDemo />
+
+```tsx
+import { DecryptedText } from '@/components/ui/decrypted-text'
+
+export default function DecryptedTextPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <div className="flex items-center justify-center rounded-xl border border-border bg-card p-6">
+        <DecryptedText variant="glass" text="Encrypted Key" className="text-xl" animateOn="hover" />
+      </div>
+      <div className="flex items-center justify-center rounded-xl border border-border bg-zinc-950 p-6">
+        <DecryptedText variant="glow" text="Access Granted" className="text-xl" animateOn="hover" />
+      </div>
+      <div className="flex items-center justify-center rounded-none border-2 border-foreground bg-background p-6">
+        <DecryptedText variant="retro" text="DECODE 84" className="text-xl" animateOn="hover" />
+      </div>
+      <div className="flex items-center justify-center rounded-none border border-emerald-500/50 bg-[#020c08] p-6">
+        <DecryptedText variant="cyberpunk" text="SYS_UNLOCK" className="text-xl" animateOn="hover" />
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview vibeDeps="badge, button">
+  <DecryptedTextRealWorldDemo />
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { DecryptedText } from '@/components/ui/decrypted-text'
+
+export default function DecryptedKeyBanner() {
+  const [seed, setSeed] = React.useState(0)
+  return (
+    <div className="flex w-full flex-col items-center justify-center gap-4 rounded-xl border border-border bg-card p-8 text-center">
+      <Badge variant="cyberpunk">Zero-Knowledge Channel</Badge>
+      <DecryptedText
+        key={seed}
+        text="VIBE-API-KEY-9842-PROD"
+        variant="cyberpunk"
+        revealDirection="center"
+        sequential={true}
+        speed={35}
+        animateOn="both"
+        className="text-xl sm:text-2xl tracking-wider"
+      />
+      <Button size="sm" variant="outline" onClick={() => setSeed((s) => s + 1)}>
+        Re-Run Decryption
+      </Button>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`DecryptedText` keeps an accessible `sr-only` copy of the final `text` while animating a visual layer through random cipher glyphs via `setInterval` (triggered by `IntersectionObserver` and/or hover), revealing characters in `start`, `end`, or `center` order.
+
+## Props
+
+### DecryptedText
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Applies matching VibeUIJS typography preset styling."
+  />
+  <PropRow
+    prop="text"
+    type="string"
+    default="-"
+    description="Final plain-text string revealed after scrambling completes."
+  />
+  <PropRow
+    prop="speed"
+    type="number"
+    default="45"
+    description="Milliseconds between each scramble update frame."
+  />
+  <PropRow
+    prop="maxIterations"
+    type="number"
+    default="12"
+    description="Total scramble cycles when sequential is false."
+  />
+  <PropRow
+    prop="sequential"
+    type="boolean"
+    default="true"
+    description="Unlocks characters one by one instead of all at once."
+  />
+  <PropRow
+    prop="revealDirection"
+    type="'start' | 'end' | 'center'"
+    default="'start'"
+    description="Order in which characters decrypt in sequential mode."
+  />
+  <PropRow
+    prop="animateOn"
+    type="'hover' | 'view' | 'both'"
+    default="'both'"
+    description="Event condition that triggers decryption playback."
+  />
+  <PropRow
+    prop="characters"
+    type="string"
+    default="'A-Za-z0-9!@#$%^&*'"
+    description="Character pool sampled while glyphs are scrambled."
+  />
+  <PropRow
+    prop="encryptedClassName"
+    type="string"
+    default="'opacity-60 text-muted-foreground'"
+    description="Styling applied to glyphs that have not yet unlocked."
+  />
+</PropsTable>

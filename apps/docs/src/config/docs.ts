@@ -428,6 +428,11 @@ export const docsConfig: DocsConfig = {
           isNew: true,
         },
         {
+          title: 'Electric Border',
+          href: '/docs/animations/electric-border',
+          isNew: true,
+        },
+        {
           title: 'Orbiting Circles',
           href: '/docs/animations/orbiting-circles',
           isNew: true,
@@ -442,8 +447,23 @@ export const docsConfig: DocsConfig = {
           href: '/docs/animations/comic-text',
         },
         {
+          title: 'Curved Loop',
+          href: '/docs/animations/curved-loop',
+          isNew: true,
+        },
+        {
+          title: 'Decrypted Text',
+          href: '/docs/animations/decrypted-text',
+          isNew: true,
+        },
+        {
           title: 'Dia Text Reveal',
           href: '/docs/animations/dia-text-reveal',
+        },
+        {
+          title: 'Fuzzy Text',
+          href: '/docs/animations/fuzzy-text',
+          isNew: true,
         },
         {
           title: 'Kinetic Text',
@@ -479,6 +499,16 @@ export const docsConfig: DocsConfig = {
         {
           title: 'Text Animate',
           href: '/docs/animations/text-animate',
+        },
+        {
+          title: 'True Focus',
+          href: '/docs/animations/true-focus',
+          isNew: true,
+        },
+        {
+          title: 'Variable Proximity',
+          href: '/docs/animations/variable-proximity',
+          isNew: true,
         },
         {
           title: 'Video Text',
@@ -548,6 +578,41 @@ export const docsConfig: DocsConfig = {
         {
           title: 'Lightfall',
           href: '/docs/backgrounds/lightfall',
+        },
+        {
+          title: 'Acid Squares',
+          href: '/docs/backgrounds/acid-squares',
+          isNew: true,
+        },
+        {
+          title: 'Antigravity',
+          href: '/docs/backgrounds/antigravity',
+          isNew: true,
+        },
+        {
+          title: 'Aurora',
+          href: '/docs/backgrounds/aurora',
+          isNew: true,
+        },
+        {
+          title: 'Galaxy',
+          href: '/docs/backgrounds/galaxy',
+          isNew: true,
+        },
+        {
+          title: 'Laser Flow',
+          href: '/docs/backgrounds/laser-flow',
+          isNew: true,
+        },
+        {
+          title: 'Line Spiral',
+          href: '/docs/backgrounds/line-spiral',
+          isNew: true,
+        },
+        {
+          title: 'Prismatic Burst',
+          href: '/docs/backgrounds/prismatic-burst',
+          isNew: true,
         },
       ],
     },

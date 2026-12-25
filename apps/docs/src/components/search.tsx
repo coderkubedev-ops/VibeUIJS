@@ -901,6 +901,12 @@ const SEARCH_ITEMS: SearchItem[] = [
     href: '/docs/animations/aurora-text',
   },
   {
+    title: 'Electric Border',
+    subtitle: 'Crackling Plasma Arc Perimeter Card Wrapper',
+    category: 'Components',
+    href: '/docs/animations/electric-border',
+  },
+  {
     title: 'Animated Shiny Text',
     subtitle: 'Metallic Shimmer Gloss Light Effect',
     category: 'Components',
@@ -943,6 +949,18 @@ const SEARCH_ITEMS: SearchItem[] = [
     href: '/docs/animations/comic-text',
   },
   {
+    title: 'Curved Loop',
+    subtitle: 'Interactive Draggable SVG Path Marquee Text',
+    category: 'Components',
+    href: '/docs/animations/curved-loop',
+  },
+  {
+    title: 'Decrypted Text',
+    subtitle: 'Directional Cipher Scramble Reveal Typography',
+    category: 'Components',
+    href: '/docs/animations/decrypted-text',
+  },
+  {
     title: 'Dia Text Reveal',
     subtitle: 'Slide and Fade Block Letter Reveal',
     category: 'Components',
@@ -977,6 +995,24 @@ const SEARCH_ITEMS: SearchItem[] = [
     subtitle: 'Configurable Motion CSS/JS Letter Transitions',
     category: 'Components',
     href: '/docs/animations/text-animate',
+  },
+  {
+    title: 'Fuzzy Text',
+    subtitle: 'CRT Scanline Distortion & RGB Split Text',
+    category: 'Components',
+    href: '/docs/animations/fuzzy-text',
+  },
+  {
+    title: 'True Focus',
+    subtitle: 'Camera Autofocus Reticle Word Highlighter',
+    category: 'Components',
+    href: '/docs/animations/true-focus',
+  },
+  {
+    title: 'Variable Proximity',
+    subtitle: 'Cursor-Reactive Variable Weight Typography',
+    category: 'Components',
+    href: '/docs/animations/variable-proximity',
   },
   {
     title: 'Video Text',
@@ -1014,6 +1050,48 @@ const SEARCH_ITEMS: SearchItem[] = [
     subtitle: 'Matrix Style Cascading Vertical Beam Rain',
     category: 'Components',
     href: '/docs/backgrounds/lightfall',
+  },
+  {
+    title: 'Acid Squares',
+    subtitle: 'Glossy 3D Rippling Squares & Drifting Specular Lights',
+    category: 'Components',
+    href: '/docs/backgrounds/acid-squares',
+  },
+  {
+    title: 'Antigravity',
+    subtitle: 'Interactive Magnetic Particle Ring & Click Shockwave Field',
+    category: 'Components',
+    href: '/docs/backgrounds/antigravity',
+  },
+  {
+    title: 'Aurora',
+    subtitle: 'Simplex Noise Northern Lights Sky Shader',
+    category: 'Components',
+    href: '/docs/backgrounds/aurora',
+  },
+  {
+    title: 'Galaxy',
+    subtitle: 'Parallax Starfield Nebula with Repulsion & Warp',
+    category: 'Components',
+    href: '/docs/backgrounds/galaxy',
+  },
+  {
+    title: 'Laser Flow',
+    subtitle: 'Vertical Beam Splash Horizon & Rising Mist',
+    category: 'Components',
+    href: '/docs/backgrounds/laser-flow',
+  },
+  {
+    title: 'Line Spiral',
+    subtitle: '3D Spiraling Light Tunnel with Cursor & Click Burst',
+    category: 'Components',
+    href: '/docs/backgrounds/line-spiral',
+  },
+  {
+    title: 'Prismatic Burst',
+    subtitle: 'Spectral Prism Light Rays & Click Wave Shader',
+    category: 'Components',
+    href: '/docs/backgrounds/prismatic-burst',
   },
 
   // 7 Application Blocks

@@ -26,22 +26,22 @@ export function PropRow({
 
   return (
     <tr className="hover:bg-muted/30 transition-colors border-b border-border/50 last:border-b-0">
-      <td className="px-4 py-3 align-middle">
-        <span className="inline-flex items-center rounded bg-muted px-1.5 py-0.5 font-mono text-xs font-semibold text-foreground border border-border/60 whitespace-nowrap">
+      <td className="px-4 py-3 align-top min-w-0">
+        <span className="inline-block max-w-full rounded bg-muted px-1.5 py-0.5 font-mono text-xs font-semibold text-foreground border border-border/60 whitespace-normal break-words [overflow-wrap:anywhere]">
           {propName}
         </span>
       </td>
-      <td className="px-4 py-3 align-middle break-words">
-        <span className="inline-flex items-center rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground border border-border/60 whitespace-normal break-all">
+      <td className="px-4 py-3 align-top min-w-0">
+        <span className="inline-block max-w-full rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground border border-border/60 whitespace-normal break-words [overflow-wrap:anywhere]">
           {propType}
         </span>
       </td>
-      <td className="px-4 py-3 align-middle">
-        <span className="inline-flex items-center rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground border border-border/60 whitespace-nowrap">
+      <td className="px-4 py-3 align-top min-w-0">
+        <span className="inline-block max-w-full rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground border border-border/60 whitespace-normal break-words [overflow-wrap:anywhere]">
           {propDefault}
         </span>
       </td>
-      <td className="px-4 py-3 align-middle leading-normal text-muted-foreground text-xs font-medium">
+      <td className="px-4 py-3 align-top leading-relaxed text-muted-foreground text-xs font-medium min-w-[180px]">
         {propDesc}
       </td>
     </tr>
@@ -75,13 +75,13 @@ export function PropsTable({
         </h4>
       )}
       <div className="w-full overflow-x-auto rounded-lg border border-border custom-scrollbar bg-card shadow-xs">
-        <table className="w-full min-w-[650px] text-sm text-left border-collapse">
+        <table className="w-full min-w-[680px] table-fixed text-sm text-left border-collapse">
           <thead className="bg-muted/50 border-b border-border text-foreground font-semibold">
             <tr>
-              <th className="w-[25%] px-4 py-3 whitespace-nowrap">Prop</th>
-              <th className="w-[35%] px-4 py-3 whitespace-nowrap">Type</th>
-              <th className="w-[15%] px-4 py-3 whitespace-nowrap">Default</th>
-              <th className="w-[25%] px-4 py-3 whitespace-nowrap">
+              <th className="w-[21%] px-4 py-3 whitespace-nowrap">Prop</th>
+              <th className="w-[27%] px-4 py-3 whitespace-nowrap">Type</th>
+              <th className="w-[20%] px-4 py-3 whitespace-nowrap">Default</th>
+              <th className="w-[32%] px-4 py-3 whitespace-nowrap">
                 Description
               </th>
             </tr>

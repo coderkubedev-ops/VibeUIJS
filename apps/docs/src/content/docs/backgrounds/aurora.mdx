@@ -1,0 +1,160 @@
+# Aurora
+
+Hardware-accelerated OGL WebGL northern lights sky shader blending multi-octave 2D simplex noise curtains with customizable color stops and smooth pointer parallax.
+
+## Preview
+
+<AuroraCustomizer />
+
+<Installation name="aurora" npmDeps="ogl" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <AuroraPresetsDemo />
+
+```tsx
+import { Aurora } from '@/components/ui/aurora'
+
+export default function AuroraPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <Aurora variant="glass" amplitude={1.1} blend={0.55} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <Aurora variant="glow" amplitude={1.25} speed={1.1} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <Aurora variant="retro" amplitude={0.95} blend={0.4} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <Aurora variant="cyberpunk" amplitude={1.3} speed={1.3} />
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview noPadding vibeDeps="badge, button">
+  <AuroraRealWorldDemo />
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import { Aurora } from '@/components/ui/aurora'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+
+export default function AuroraHero() {
+  const [intense, setIntense] = React.useState(false)
+
+  return (
+    <div className="relative flex h-[400px] w-full items-center justify-center overflow-hidden bg-[#030712]">
+      <div className="absolute inset-0 z-0">
+        <Aurora
+          colorStops={
+            intense
+              ? ['#00f5d4', '#7b2cbf', '#f72585']
+              : ['#3A29FF', '#FF94B4', '#FF3232']
+          }
+          backgroundColor="#030712"
+          amplitude={intense ? 1.45 : 1.0}
+          blend={0.5}
+          speed={intense ? 1.5 : 1.0}
+        />
+      </div>
+      <div className="pointer-events-none relative z-10 mx-4 max-w-md rounded-2xl border border-white/15 bg-zinc-950/55 p-6 text-center backdrop-blur-xl shadow-2xl">
+        <Badge variant="glass" className="mb-3">
+          Simplex Sky Shader
+        </Badge>
+        <h3 className="text-xl font-extrabold tracking-tight text-white">
+          Atmospheric Northern Lights
+        </h3>
+        <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+          Multi-octave simplex curtains drift seamlessly above real content with
+          subtle pointer parallax.
+        </p>
+        <div className="pointer-events-auto mt-4 flex items-center justify-center gap-2.5">
+          <Button
+            size="sm"
+            variant={intense ? 'glow' : 'default'}
+            onClick={() => setIntense((prev) => !prev)}
+          >
+            {intense ? 'Calm Horizon' : 'Solar Storm'}
+          </Button>
+          <Button size="sm" variant="glass" asChild>
+            <a href="/studio?bg=aurora">Open Studio</a>
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`Aurora` layers exponential 2D simplex noise waves across a horizontal three-stop color ramp in WebGL2, modulating vertical striations over time and shifting gently with pointer movement. Visibility and ResizeObserver hooks pause rendering when offscreen or hidden.
+
+## Props
+
+### Aurora
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Selects a curated three-stop aurora color scheme when colorStops is omitted."
+  />
+  <PropRow
+    prop="colorStops"
+    type="[string, string, string]"
+    default="['#3A29FF', '#FF94B4', '#FF3232']"
+    description="Three hex colors blended smoothly across the sky curtains."
+  />
+  <PropRow
+    prop="backgroundColor"
+    type="string"
+    default="'#030712'"
+    description="Deep sky color behind the luminous aurora."
+  />
+  <PropRow
+    prop="amplitude"
+    type="number"
+    default="1.0"
+    description="Vertical wave elevation multiplier of the aurora band."
+  />
+  <PropRow
+    prop="blend"
+    type="number"
+    default="0.5"
+    description="Feather transition softness along the bottom curtain edge."
+  />
+  <PropRow
+    prop="speed"
+    type="number"
+    default="1.0"
+    description="Animation drift speed multiplier."
+  />
+  <PropRow
+    prop="mouseInteraction"
+    type="boolean"
+    default="true"
+    description="Enables subtle pointer parallax across the noise field."
+  />
+  <PropRow
+    prop="opacity"
+    type="number"
+    default="1.0"
+    description="Overall canvas layer opacity (0 to 1)."
+  />
+</PropsTable>

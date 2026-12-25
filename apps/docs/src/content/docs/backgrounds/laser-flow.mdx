@@ -1,0 +1,171 @@
+# Laser Flow
+
+Hardware-accelerated OGL WebGL vertical laser beam that splashes dynamically onto a horizontal content edge with turbulent wisps, pouring glow, mist, and dust particles.
+
+## Preview
+
+<LaserFlowCustomizer />
+
+<Installation name="laser-flow" npmDeps="ogl" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <LaserFlowPresetsDemo />
+
+```tsx
+import { LaserFlow } from '@/components/ui/laser-flow'
+
+export default function LaserFlowPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <LaserFlow variant="glass" verticalBeamOffset={-0.12} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <LaserFlow variant="glow" fogIntensity={1.0} verticalBeamOffset={-0.12} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <LaserFlow variant="retro" beamWidth={1.25} verticalBeamOffset={-0.12} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <LaserFlow variant="cyberpunk" flowSpeed={1.3} verticalBeamOffset={-0.12} />
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview noPadding vibeDeps="badge, button">
+  <LaserFlowRealWorldDemo />
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { LaserFlow } from '@/components/ui/laser-flow'
+
+export default function LaserFlowHero() {
+  const [beamColor, setBeamColor] = React.useState('#ff79c6')
+
+  return (
+    <div className="relative flex h-[400px] w-full flex-col justify-end overflow-hidden bg-[#06030f] p-6">
+      <div className="absolute inset-0 z-0">
+        <LaserFlow
+          color={beamColor}
+          backgroundColor="#06030f"
+          verticalBeamOffset={-0.06}
+          beamWidth={1.05}
+          fogIntensity={0.95}
+        />
+      </div>
+      <div className="relative z-10 mx-auto w-full max-w-2xl rounded-2xl border border-white/15 bg-zinc-950/75 p-5 backdrop-blur-xl shadow-2xl">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <Badge variant="glow" className="mb-2">
+              Edge Splash Horizon
+            </Badge>
+            <h3 className="text-lg font-extrabold text-white">
+              Concentrated Energy Flow
+            </h3>
+            <p className="mt-1 text-xs text-zinc-300">
+              Position verticalBeamOffset along card tops so light splashes onto
+              your content border.
+            </p>
+          </div>
+          <div className="flex shrink-0 gap-2">
+            <Button
+              size="sm"
+              variant="default"
+              onClick={() =>
+                setBeamColor((c) => (c === '#ff79c6' ? '#38bdf8' : '#ff79c6'))
+              }
+            >
+              Switch Spectrum
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`LaserFlow` pairs an FBM-modulated Gaussian core beam with a crisp horizontal splash horizon at `verticalBeamOffset`, simulating glowing light spilling down the surface below while rising atmospheric mist and dust particles drift through the halo.
+
+## Props
+
+### LaserFlow
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Selects a curated VibeUIJS laser hue and canvas palette."
+  />
+  <PropRow
+    prop="color"
+    type="string"
+    default="'#ff79c6'"
+    description="Hex color of the laser beam, horizon splash, and volumetric mist."
+  />
+  <PropRow
+    prop="backgroundColor"
+    type="string"
+    default="'#06030f'"
+    description="Base dark canvas color behind the beam."
+  />
+  <PropRow
+    prop="horizontalBeamOffset"
+    type="number"
+    default="0.0"
+    description="Horizontal beam placement offset (-0.4 to 0.4)."
+  />
+  <PropRow
+    prop="verticalBeamOffset"
+    type="number"
+    default="-0.1"
+    description="Vertical horizon impact elevation (-0.45 to 0.45)."
+  />
+  <PropRow
+    prop="beamWidth"
+    type="number"
+    default="1.0"
+    description="Width multiplier of the core beam and halo."
+  />
+  <PropRow
+    prop="fogIntensity"
+    type="number"
+    default="0.85"
+    description="Atmospheric fog glow around the splash horizon."
+  />
+  <PropRow
+    prop="flowSpeed"
+    type="number"
+    default="1.0"
+    description="Turbulence flow velocity down the beam."
+  />
+  <PropRow
+    prop="wiggleStrength"
+    type="number"
+    default="0.7"
+    description="Sinusoidal beam sway amplitude."
+  />
+  <PropRow
+    prop="dustStrength"
+    type="number"
+    default="0.75"
+    description="Sparkling ambient dust particle intensity."
+  />
+</PropsTable>

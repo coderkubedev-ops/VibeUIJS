@@ -1,0 +1,225 @@
+# Antigravity
+
+Physics-driven magnetic particle background forming dynamic orbital rings of capsules, spheres, boxes, or tetrahedrons around the cursor with click dispersion shockwaves.
+
+## Preview
+
+<AntigravityCustomizer />
+
+<Installation name="antigravity" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <AntigravityPresetsDemo />
+
+```tsx
+import { Antigravity } from '@/components/ui/antigravity'
+
+export default function AntigravityPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <Antigravity variant="glass" count={260} ringRadius={72} magnetRadius={140} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <Antigravity variant="glow" count={280} particleShape="sphere" ringRadius={70} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <Antigravity variant="retro" count={240} particleShape="box" ringRadius={68} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <Antigravity variant="cyberpunk" count={280} particleShape="tetrahedron" ringRadius={72} />
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview noPadding vibeDeps="badge, button">
+  <AntigravityRealWorldDemo />
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import { Antigravity } from '@/components/ui/antigravity'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+
+export default function AntigravityHeroDemo() {
+  const [repelMode, setRepelMode] = React.useState(false)
+
+  return (
+    <div className="relative flex h-[400px] w-full items-center justify-center overflow-hidden bg-background">
+      <div className="absolute inset-0 z-0">
+        <Antigravity
+          colors={['#2C64ED', '#F84240', '#FFD200', '#16A34A']}
+          count={420}
+          particleShape="capsule"
+          fieldMode={repelMode ? 'repel' : 'attract'}
+          colorMode="conic"
+          ringRadius={115}
+          magnetRadius={185}
+          clickBurst={true}
+        />
+      </div>
+
+      <div className="pointer-events-none relative z-10 mx-4 max-w-md rounded-2xl border border-border/80 bg-card/80 p-6 text-center backdrop-blur-xl shadow-xl">
+        <Badge variant="glass" className="mb-3">
+          Move Cursor & Click
+        </Badge>
+        <h3 className="text-xl font-extrabold tracking-tight text-foreground">
+          Orbital Magnetic Field
+        </h3>
+        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+          Capsules align toward the focal ring under cursor magnetism. Switch
+          between Attract and Repel or click anywhere for a radial burst.
+        </p>
+        <div className="pointer-events-auto mt-4 flex items-center justify-center gap-2.5">
+          <Button
+            size="sm"
+            variant={repelMode ? 'destructive' : 'default'}
+            onClick={() => setRepelMode((prev) => !prev)}
+          >
+            {repelMode ? 'Mode: Repel' : 'Mode: Attract'}
+          </Button>
+          <Button size="sm" variant="outline" asChild>
+            <a href="/studio?bg=antigravity">Open Studio</a>
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`Antigravity` simulates spring-damped particles on a HiDPI 2D `<canvas>` (`ResizeObserver`, `IntersectionObserver`, `document.visibilitychange`, and `prefers-reduced-motion` aware). When the pointer enters (or `autoAnimate` orbits autonomously), particles inside `magnetRadius` orient toward the focal center and converge onto an undulating `ringRadius` halo—or scatter outward in `repel` mode—with click-triggered shockwaves propagating across the field.
+
+## Props
+
+### Antigravity
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Selects a curated VibeUIJS color palette and frame treatment."
+  />
+  <PropRow
+    prop="colors"
+    type="string[]"
+    default="['#2C64ED', '#F84240', '#FFD200', '#16A34A']"
+    description="Palette of hex colors interpolated across the particle field."
+  />
+  <PropRow
+    prop="color"
+    type="string"
+    description="Single solid hex color overriding the colors array."
+  />
+  <PropRow
+    prop="colorMode"
+    type="'flow' | 'conic' | 'radial' | 'random'"
+    default="'conic'"
+    description="Controls how colors map and drift across particles."
+  />
+  <PropRow
+    prop="colorSpeed"
+    type="number"
+    default="0.6"
+    description="Speed at which colors drift or rotate."
+  />
+  <PropRow
+    prop="count"
+    type="number"
+    default="420"
+    description="Total number of particles rendered in the field (10 to 2000)."
+  />
+  <PropRow
+    prop="particleSize"
+    type="number"
+    default="2.2"
+    description="Base scale factor for each rendered particle."
+  />
+  <PropRow
+    prop="particleShape"
+    type="'capsule' | 'sphere' | 'box' | 'tetrahedron'"
+    default="'capsule'"
+    description="Geometry rendered for each particle; capsules orient radially toward the ring center."
+  />
+  <PropRow
+    prop="fieldMode"
+    type="'attract' | 'repel'"
+    default="'attract'"
+    description="Whether nearby particles orbit into the focal ring or disperse outward."
+  />
+  <PropRow
+    prop="magnetRadius"
+    type="number"
+    default="180"
+    description="Radius of magnetic field influence in CSS pixels."
+  />
+  <PropRow
+    prop="ringRadius"
+    type="number"
+    default="110"
+    description="Target orbital ring radius around the cursor in CSS pixels."
+  />
+  <PropRow
+    prop="fieldStrength"
+    type="number"
+    default="1.0"
+    description="Strength of orbital pull or repulsion."
+  />
+  <PropRow
+    prop="waveSpeed"
+    type="number"
+    default="1.0"
+    description="Harmonic ripple speed along the orbital ring perimeter."
+  />
+  <PropRow
+    prop="rotationSpeed"
+    type="number"
+    default="0.55"
+    description="Angular swirl velocity around the focal center."
+  />
+  <PropRow
+    prop="depthFactor"
+    type="number"
+    default="1.0"
+    description="Depth perspective scaling across foreground and background particles."
+  />
+  <PropRow
+    prop="autoAnimate"
+    type="boolean"
+    default="true"
+    description="Smoothly drifts the magnetic ring autonomously when the cursor is outside."
+  />
+  <PropRow
+    prop="clickBurst"
+    type="boolean"
+    default="true"
+    description="Emits a radial shockwave across particles when clicked."
+  />
+  <PropRow
+    prop="opacity"
+    type="number"
+    default="1.0"
+    description="Global particle field opacity (0 to 1)."
+  />
+  <PropRow
+    prop="paused"
+    type="boolean"
+    default="false"
+    description="Pauses physics simulation updates cleanly."
+  />
+</PropsTable>

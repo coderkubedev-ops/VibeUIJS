@@ -25,6 +25,26 @@
       ]
     },
     {
+      "name": "acid-squares",
+      "type": "registry:ui",
+      "title": "Acid Squares",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge",
+        "ogl"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/acid-squares.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",
@@ -143,6 +163,25 @@
       ]
     },
     {
+      "name": "antigravity",
+      "type": "registry:ui",
+      "title": "Antigravity",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/antigravity.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "aspect-ratio",
       "type": "registry:ui",
       "title": "Aspect Ratio",
@@ -176,6 +215,26 @@
       "files": [
         {
           "path": "components/ui/aurora-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aurora",
+      "type": "registry:ui",
+      "title": "Aurora",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge",
+        "ogl"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/aurora.tsx",
           "type": "registry:ui"
         }
       ]
@@ -553,6 +612,25 @@
       ]
     },
     {
+      "name": "curved-loop",
+      "type": "registry:ui",
+      "title": "Curved Loop",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/curved-loop.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dashboard-02",
       "type": "registry:block",
       "title": "Dashboard 02",
@@ -599,6 +677,25 @@
       "files": [
         {
           "path": "components/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "decrypted-text",
+      "type": "registry:ui",
+      "title": "Decrypted Text",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/decrypted-text.tsx",
           "type": "registry:ui"
         }
       ]
@@ -725,6 +822,25 @@
       ]
     },
     {
+      "name": "electric-border",
+      "type": "registry:ui",
+      "title": "Electric Border",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/electric-border.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "empty",
       "type": "registry:ui",
       "title": "Empty",
@@ -805,6 +921,45 @@
       "files": [
         {
           "path": "components/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fuzzy-text",
+      "type": "registry:ui",
+      "title": "Fuzzy Text",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/fuzzy-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "galaxy",
+      "type": "registry:ui",
+      "title": "Galaxy",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge",
+        "ogl"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/galaxy.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1087,6 +1242,26 @@
       ]
     },
     {
+      "name": "laser-flow",
+      "type": "registry:ui",
+      "title": "Laser Flow",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge",
+        "ogl"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/laser-flow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "layout-shell",
       "type": "registry:ui",
       "title": "Layout Shell",
@@ -1162,6 +1337,26 @@
       "files": [
         {
           "path": "components/ui/line-shadow-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "line-spiral",
+      "type": "registry:ui",
+      "title": "Line Spiral",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge",
+        "ogl"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/line-spiral.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1480,6 +1675,26 @@
       "files": [
         {
           "path": "components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prismatic-burst",
+      "type": "registry:ui",
+      "title": "Prismatic Burst",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge",
+        "ogl"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/prismatic-burst.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2211,6 +2426,26 @@
       ]
     },
     {
+      "name": "true-focus",
+      "type": "registry:ui",
+      "title": "True Focus",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/true-focus.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "typing-animation",
       "type": "registry:ui",
       "title": "Typing Animation",
@@ -2248,6 +2483,25 @@
       "files": [
         {
           "path": "components/ui/uploader.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "variable-proximity",
+      "type": "registry:ui",
+      "title": "Variable Proximity",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/variable-proximity.tsx",
           "type": "registry:ui"
         }
       ]

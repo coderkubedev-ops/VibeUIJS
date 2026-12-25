@@ -1,0 +1,157 @@
+# Fuzzy Text
+
+Canvas 2D scanline distortion headline component with CRT static fuzz, optional RGB chromatic channel splitting, and hover-reactive intensity surges.
+
+## Preview
+
+<ComponentPreview>
+  <FuzzyTextBasicDemo />
+
+```tsx
+import { FuzzyText } from '@/components/ui/fuzzy-text'
+
+export default function FuzzyTextDemo() {
+  return (
+    <div className="flex w-full items-center justify-center py-8 bg-zinc-950 rounded-xl">
+      <FuzzyText baseIntensity={0.2} hoverIntensity={0.75} rgbSplit={true}>
+        VibeUIJS
+      </FuzzyText>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="fuzzy-text" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <FuzzyTextPresetsDemo />
+
+```tsx
+import { FuzzyText } from '@/components/ui/fuzzy-text'
+
+export default function FuzzyTextPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <div className="flex items-center justify-center rounded-xl border border-border bg-slate-950 p-6">
+        <FuzzyText variant="glass" fontSize={36} baseIntensity={0.14} hoverIntensity={0.55}>ICE</FuzzyText>
+      </div>
+      <div className="flex items-center justify-center rounded-xl border border-border bg-[#0b0419] p-6">
+        <FuzzyText variant="glow" fontSize={36} baseIntensity={0.2} hoverIntensity={0.65}>PULSE</FuzzyText>
+      </div>
+      <div className="flex items-center justify-center rounded-none border-2 border-foreground bg-[#120a04] p-6">
+        <FuzzyText variant="retro" fontSize={36} baseIntensity={0.22} hoverIntensity={0.7}>VHS</FuzzyText>
+      </div>
+      <div className="flex items-center justify-center rounded-none border border-emerald-500/50 bg-[#020c08] p-6">
+        <FuzzyText variant="cyberpunk" fontSize={36} baseIntensity={0.24} hoverIntensity={0.8}>404</FuzzyText>
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview vibeDeps="button">
+  <FuzzyTextRealWorldDemo />
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import { FuzzyText } from '@/components/ui/fuzzy-text'
+
+export default function Fuzzy404Demo() {
+  const [highFuzz, setHighFuzz] = React.useState(false)
+  return (
+    <div className="flex w-full flex-col items-center justify-center gap-4 rounded-xl bg-zinc-950 p-8 text-center">
+      <FuzzyText
+        variant={highFuzz ? 'cyberpunk' : 'glow'}
+        fontSize={64}
+        baseIntensity={highFuzz ? 0.55 : 0.18}
+        hoverIntensity={0.85}
+      >
+        404
+      </FuzzyText>
+      <p className="max-w-sm text-xs text-zinc-400">
+        Hover over the signal text to spike scanline displacement, or toggle
+        signal interference below.
+      </p>
+      <Button
+        size="sm"
+        variant={highFuzz ? 'glow' : 'glass'}
+        onClick={() => setHighFuzz((v) => !v)}
+      >
+        {highFuzz ? 'Stabilize Signal' : 'Boost Static'}
+      </Button>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`FuzzyText` renders the source headline to an offscreen `<canvas>` once per text update, then copies each horizontal 1px scanline row with random horizontal jitter and optional dual-channel RGB offset passes. An `sr-only` span keeps the text readable to screen readers and search engines.
+
+## Props
+
+### FuzzyText
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Selects a harmonious VibeUIJS preset tint and styling."
+  />
+  <PropRow
+    prop="fontSize"
+    type="number | string"
+    default="'clamp(2rem, 6vw, 4.25rem)'"
+    description="Font size used when rendering text onto the canvas."
+  />
+  <PropRow
+    prop="fontWeight"
+    type="number | string"
+    default="900"
+    description="Font weight passed to the canvas context."
+  />
+  <PropRow
+    prop="color"
+    type="string"
+    default="-"
+    description="Hex color overriding the active preset color."
+  />
+  <PropRow
+    prop="enableHover"
+    type="boolean"
+    default="true"
+    description="Switches fuzz amplitude to hoverIntensity on pointer hover."
+  />
+  <PropRow
+    prop="baseIntensity"
+    type="number"
+    default="0.18"
+    description="Resting static distortion strength (0 to 1)."
+  />
+  <PropRow
+    prop="hoverIntensity"
+    type="number"
+    default="0.65"
+    description="Peak distortion strength while hovered (0 to 1)."
+  />
+  <PropRow
+    prop="rgbSplit"
+    type="boolean"
+    default="true"
+    description="Splits horizontal RGB offset passes during fuzz frames."
+  />
+</PropsTable>

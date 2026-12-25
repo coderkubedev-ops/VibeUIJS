@@ -101,8 +101,12 @@
 - [Blur Fade](https://vibeuijs.com/docs/animations/blur-fade.md): `npx vibeuijs add blur-fade`
 - [Border Beam](https://vibeuijs.com/docs/components/border-beam.md): `npx vibeuijs add border-beam`
 - [Comic Text](https://vibeuijs.com/docs/animations/comic-text.md): `npx vibeuijs add comic-text`
+- [Curved Loop](https://vibeuijs.com/docs/animations/curved-loop.md): `npx vibeuijs add curved-loop`
+- [Decrypted Text](https://vibeuijs.com/docs/animations/decrypted-text.md): `npx vibeuijs add decrypted-text`
 - [Dia Text Reveal](https://vibeuijs.com/docs/animations/dia-text-reveal.md): `npx vibeuijs add dia-text-reveal`
 - [Dock](https://vibeuijs.com/docs/animations/dock.md): `npx vibeuijs add dock`
+- [Electric Border](https://vibeuijs.com/docs/animations/electric-border.md): `npx vibeuijs add electric-border`
+- [Fuzzy Text](https://vibeuijs.com/docs/animations/fuzzy-text.md): `npx vibeuijs add fuzzy-text`
 - [Hyper Text](https://vibeuijs.com/docs/animations/hyper-text.md): `npx vibeuijs add hyper-text`
 - [Isometric Marquee](https://vibeuijs.com/docs/animations/isometric-marquee.md): `npx vibeuijs add isometric-marquee`
 - [Kinetic Text](https://vibeuijs.com/docs/animations/kinetic-text.md): `npx vibeuijs add kinetic-text`
@@ -123,18 +127,27 @@
 - [Text Animate](https://vibeuijs.com/docs/animations/text-animate.md): `npx vibeuijs add text-animate`
 - [Text Glitch](https://vibeuijs.com/docs/components/text-glitch.md): `npx vibeuijs add text-glitch`
 - [Text Reveal](https://vibeuijs.com/docs/animations/text-reveal.md): `npx vibeuijs add text-reveal`
+- [True Focus](https://vibeuijs.com/docs/animations/true-focus.md): `npx vibeuijs add true-focus`
 - [Typing Animation](https://vibeuijs.com/docs/animations/typing-animation.md): `npx vibeuijs add typing-animation`
+- [Variable Proximity](https://vibeuijs.com/docs/animations/variable-proximity.md): `npx vibeuijs add variable-proximity`
 - [Video Text](https://vibeuijs.com/docs/animations/video-text.md): `npx vibeuijs add video-text`
 - [Word Rotate](https://vibeuijs.com/docs/animations/word-rotate.md): `npx vibeuijs add word-rotate`
 
 ### WebGL Backgrounds
 
+- [Acid Squares](https://vibeuijs.com/docs/backgrounds/acid-squares.md): `npx vibeuijs add acid-squares`
+- [Antigravity](https://vibeuijs.com/docs/backgrounds/antigravity.md): `npx vibeuijs add antigravity`
+- [Aurora](https://vibeuijs.com/docs/backgrounds/aurora.md): `npx vibeuijs add aurora`
 - [Dot Pattern](https://vibeuijs.com/docs/backgrounds/dot-pattern.md): `npx vibeuijs add dot-pattern`
+- [Galaxy](https://vibeuijs.com/docs/backgrounds/galaxy.md): `npx vibeuijs add galaxy`
 - [Grid Pattern](https://vibeuijs.com/docs/backgrounds/grid-pattern.md): `npx vibeuijs add grid-pattern`
+- [Laser Flow](https://vibeuijs.com/docs/backgrounds/laser-flow.md): `npx vibeuijs add laser-flow`
 - [Light Tunnel](https://vibeuijs.com/docs/backgrounds/light-tunnel.md): `npx vibeuijs add light-tunnel`
 - [Lightfall](https://vibeuijs.com/docs/backgrounds/lightfall.md): `npx vibeuijs add lightfall`
+- [Line Spiral](https://vibeuijs.com/docs/backgrounds/line-spiral.md): `npx vibeuijs add line-spiral`
 - [Meteors](https://vibeuijs.com/docs/backgrounds/meteors.md): `npx vibeuijs add meteors`
 - [Particles](https://vibeuijs.com/docs/backgrounds/particles.md): `npx vibeuijs add particles`
+- [Prismatic Burst](https://vibeuijs.com/docs/backgrounds/prismatic-burst.md): `npx vibeuijs add prismatic-burst`
 - [Scanner](https://vibeuijs.com/docs/backgrounds/scanner.md): `npx vibeuijs add scanner`
 - [Sliced Waves](https://vibeuijs.com/docs/backgrounds/sliced-waves.md): `npx vibeuijs add sliced-waves`
 - [Web Threads](https://vibeuijs.com/docs/backgrounds/web-threads.md): `npx vibeuijs add web-threads`

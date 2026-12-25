@@ -1,0 +1,206 @@
+# Electric Border
+
+Interactive Canvas 2D animated perimeter wrapper that crackles high-voltage plasma arcs around any card or container with localized cursor surge and VibeUIJS aesthetic presets.
+
+## Preview
+
+<ComponentPreview>
+  <ElectricBorderBasicDemo />
+
+```tsx
+import { ElectricBorder } from '@/components/ui/electric-border'
+
+export default function ElectricBorderDemo() {
+  return (
+    <ElectricBorder
+      variant="default"
+      color="#7df9ff"
+      chaos={0.45}
+      speed={1.0}
+      className="w-full max-w-sm border border-border/40 bg-zinc-950 p-6 text-white"
+    >
+      <div className="space-y-2">
+        <span className="inline-block rounded-full bg-cyan-500/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
+          High Voltage
+        </span>
+        <h3 className="text-lg font-bold tracking-tight">Electric Border Card</h3>
+        <p className="text-xs leading-relaxed text-zinc-300">
+          Dynamic plasma arcs crackle smoothly along the rounded perimeter and
+          surge brighter near your cursor.
+        </p>
+      </div>
+    </ElectricBorder>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="electric-border" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <ElectricBorderPresetsDemo />
+
+```tsx
+import { ElectricBorder } from '@/components/ui/electric-border'
+
+export default function ElectricBorderPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <ElectricBorder variant="glass" className="p-5">
+        <div className="text-xs font-bold uppercase tracking-wider text-sky-400">
+          Glass
+        </div>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Frosted ice cyan lightning silhouette.
+        </p>
+      </ElectricBorder>
+      <ElectricBorder variant="glow" className="p-5">
+        <div className="text-xs font-bold uppercase tracking-wider text-purple-400">
+          Glow
+        </div>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Violet plasma aura with ambient bloom.
+        </p>
+      </ElectricBorder>
+      <ElectricBorder variant="retro" className="p-5">
+        <div className="text-xs font-bold uppercase tracking-wider text-amber-500">
+          Retro
+        </div>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Crisp cornered brutalist amber charge.
+        </p>
+      </ElectricBorder>
+      <ElectricBorder variant="cyberpunk" className="p-5">
+        <div className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+          Cyberpunk
+        </div>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Matrix emerald perimeter current.
+        </p>
+      </ElectricBorder>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview vibeDeps="badge, button">
+  <ElectricBorderRealWorldDemo />
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { ElectricBorder } from '@/components/ui/electric-border'
+
+export default function ElectricBorderComputeCard() {
+  const [overdrive, setOverdrive] = React.useState(false)
+
+  return (
+    <ElectricBorder
+      variant={overdrive ? 'glow' : 'glass'}
+      color={overdrive ? '#f472b6' : '#38bdf8'}
+      chaos={overdrive ? 0.8 : 0.4}
+      speed={overdrive ? 1.8 : 1.0}
+      thickness={overdrive ? 2.5 : 2}
+      className="w-full max-w-md border border-border/60 p-6"
+    >
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <Badge variant={overdrive ? 'glow' : 'glass'}>
+            {overdrive ? 'Overdrive Active' : 'Nominal Load'}
+          </Badge>
+          <span className="font-mono text-xs text-muted-foreground">
+            {overdrive ? '2.4 kV' : '1.1 kV'}
+          </span>
+        </div>
+        <h3 className="text-lg font-extrabold text-foreground">
+          Pro Compute Node
+        </h3>
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          Hover along any edge to trigger localized plasma surges, or toggle
+          Overdrive to amplify arc chaos and frequency.
+        </p>
+        <div className="pt-1 flex gap-2">
+          <Button
+            size="sm"
+            variant={overdrive ? 'glow' : 'default'}
+            onClick={() => setOverdrive((v) => !v)}
+          >
+            {overdrive ? 'Stabilize Voltage' : 'Boost Voltage'}
+          </Button>
+        </div>
+      </div>
+    </ElectricBorder>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`ElectricBorder` observes container dimensions with `ResizeObserver` and traces two jittered HiDPI `<canvas>` arc paths—an outer glowing stroke and an inner white plasma core—around the rounded-rectangle perimeter, locally amplifying displacement when `mouseSurge` detects pointer proximity and automatically respecting `prefers-reduced-motion`.
+
+## Props
+
+### ElectricBorder
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Applies matching surface styling, corner geometry, and default plasma arc color."
+  />
+  <PropRow
+    prop="color"
+    type="string"
+    default="'#7df9ff'"
+    description="Hex color of the glowing outer electric arc."
+  />
+  <PropRow
+    prop="speed"
+    type="number"
+    default="1.0"
+    description="Frequency/speed multiplier of the crackling arcs."
+  />
+  <PropRow
+    prop="chaos"
+    type="number"
+    default="0.45"
+    description="Jitter amplitude along the perimeter path."
+  />
+  <PropRow
+    prop="borderRadius"
+    type="number"
+    default="16"
+    description="Corner border radius in pixels (defaults to 0 on retro and cyberpunk)."
+  />
+  <PropRow
+    prop="thickness"
+    type="number"
+    default="2"
+    description="Stroke thickness of the outer plasma line in pixels."
+  />
+  <PropRow
+    prop="glowBlur"
+    type="number"
+    default="12"
+    description="Shadow bloom blur radius around the border arcs."
+  />
+  <PropRow
+    prop="mouseSurge"
+    type="boolean"
+    default="true"
+    description="Increases arc turbulence and amplitude near the hovered pointer."
+  />
+</PropsTable>

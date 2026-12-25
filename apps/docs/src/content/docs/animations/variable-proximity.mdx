@@ -1,0 +1,156 @@
+# Variable Proximity
+
+Interactive cursor-proximity typography that smoothly modulates per-letter font weight, scale, elevation, and opacity as the pointer glides across text.
+
+## Preview
+
+<ComponentPreview>
+  <VariableProximityBasicDemo />
+
+```tsx
+import { VariableProximity } from '@/components/ui/variable-proximity'
+
+export default function VariableProximityDemo() {
+  return (
+    <VariableProximity
+      label="Hover VibeUIJS"
+      radius={130}
+      falloff="gaussian"
+      minWeight={350}
+      maxWeight={900}
+    />
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="variable-proximity" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <VariableProximityPresetsDemo />
+
+```tsx
+import { VariableProximity } from '@/components/ui/variable-proximity'
+
+export default function VariableProximityPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <div className="flex items-center justify-center rounded-xl border border-border bg-card p-6">
+        <VariableProximity variant="glass" label="Frosted" className="text-3xl" />
+      </div>
+      <div className="flex items-center justify-center rounded-xl border border-border bg-zinc-950 p-6">
+        <VariableProximity variant="glow" label="Radiant" className="text-3xl" />
+      </div>
+      <div className="flex items-center justify-center rounded-none border-2 border-foreground bg-background p-6">
+        <VariableProximity variant="retro" label="BRUTAL" className="text-3xl" />
+      </div>
+      <div className="flex items-center justify-center rounded-none border border-emerald-500/50 bg-[#020c08] p-6">
+        <VariableProximity variant="cyberpunk" label="MATRIX" className="text-3xl" />
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview vibeDeps="badge, button">
+  <VariableProximityRealWorldDemo />
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { VariableProximity } from '@/components/ui/variable-proximity'
+
+export default function VariableProximityInteractive() {
+  const [falloff, setFalloff] = React.useState<'gaussian' | 'linear' | 'exponential'>('gaussian')
+  return (
+    <div className="flex w-full flex-col items-center justify-center gap-4 py-8 text-center">
+      <VariableProximity
+        label="Fluid Typography"
+        variant="glow"
+        falloff={falloff}
+        radius={150}
+        scaleBoost={0.28}
+      />
+      <div className="flex items-center gap-2">
+        <Badge variant="glow">Falloff: {falloff}</Badge>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() =>
+            setFalloff((f) =>
+              f === 'gaussian' ? 'linear' : f === 'linear' ? 'exponential' : 'gaussian',
+            )
+          }
+        >
+          Cycle Curve
+        </Button>
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`VariableProximity` splits text into individual spans and directly updates `fontWeight`, `fontVariationSettings`, `transform`, and `opacity` refs inside `onPointerMove`—avoiding React re-renders during high-frequency mouse tracking while preserving `aria-label` accessibility on the root element.
+
+## Props
+
+### VariableProximity
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Selects VibeUIJS typography tint and font treatment."
+  />
+  <PropRow
+    prop="label"
+    type="string"
+    default="-"
+    description="Text string split into proximity-reactive glyphs."
+  />
+  <PropRow
+    prop="radius"
+    type="number"
+    default="120"
+    description="Influence radius around the cursor in CSS pixels."
+  />
+  <PropRow
+    prop="falloff"
+    type="'linear' | 'exponential' | 'gaussian'"
+    default="'gaussian'"
+    description="Attenuation curve controlling smoothness across the radius."
+  />
+  <PropRow
+    prop="minWeight"
+    type="number"
+    default="350"
+    description="Resting font weight for unaffected letters."
+  />
+  <PropRow
+    prop="maxWeight"
+    type="number"
+    default="900"
+    description="Peak font weight applied closest to the pointer."
+  />
+  <PropRow
+    prop="scaleBoost"
+    type="number"
+    default="0.22"
+    description="Maximum scale expansion for letters under the cursor."
+  />
+</PropsTable>

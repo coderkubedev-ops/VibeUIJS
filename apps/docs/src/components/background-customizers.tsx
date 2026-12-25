@@ -12,6 +12,13 @@ import {
   SlicedWaves,
   Scanner,
   Lightfall,
+  LineSpiral,
+  AcidSquares,
+  Antigravity,
+  PrismaticBurst,
+  Aurora,
+  Galaxy,
+  LaserFlow,
   Switch,
   Button,
   ButtonGroup,
@@ -1113,6 +1120,1036 @@ export default function LightfallDemo() {
         value={backgroundGlow}
         onChange={setBackgroundGlow}
       />
+    </CustomizerWrapper>
+  )
+}
+
+// ── 6. LINE SPIRAL CUSTOMIZER ──
+export function LineSpiralCustomizer() {
+  const { resolvedTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  const [canvasBg, setCanvasBg] = useState('#030712')
+  const [color1, setColor1] = useState('#f2f5ff')
+  const [color2, setColor2] = useState('#7fb2ff')
+  const [color3, setColor3] = useState('#2f6bff')
+
+  const [lines, setLines] = useState(14)
+  const [layers, setLayers] = useState(3)
+  const [twist, setTwist] = useState(2.4)
+  const [thickness, setThickness] = useState(1.0)
+  const [speed, setSpeed] = useState(1.0)
+  const [spin, setSpin] = useState(0.4)
+  const [warp, setWarp] = useState(0.35)
+  const [streaks, setStreaks] = useState(0.75)
+  const [colorSpread, setColorSpread] = useState(1.0)
+  const [colorSpeed, setColorSpeed] = useState(0.4)
+  const [glow, setGlow] = useState(1.2)
+  const [blur, setBlur] = useState(0.25)
+  const [brightness, setBrightness] = useState(1.0)
+  const [grain, setGrain] = useState(false)
+  const [clickBurst, setClickBurst] = useState(true)
+  const [mouseInteraction, setMouseInteraction] = useState(true)
+
+  useEffect(() => {
+    if (!mounted) return
+    if (resolvedTheme === 'light') {
+      if (canvasBg === '#030712') setCanvasBg('#f8fafc')
+      if (color1 === '#f2f5ff') setColor1('#1d4ed8')
+      if (color2 === '#7fb2ff') setColor2('#3b82f6')
+      if (color3 === '#2f6bff') setColor3('#60a5fa')
+    } else {
+      if (canvasBg === '#f8fafc') setCanvasBg('#030712')
+      if (color1 === '#1d4ed8') setColor1('#f2f5ff')
+      if (color2 === '#3b82f6') setColor2('#7fb2ff')
+      if (color3 === '#60a5fa') setColor3('#2f6bff')
+    }
+  }, [resolvedTheme, mounted])
+
+  const code = (showDemo: boolean) => `import { LineSpiral } from '@/components/ui/line-spiral'
+
+export default function LineSpiralDemo() {
+  return (
+    <div
+      className="relative w-full h-[400px] flex items-center justify-center rounded-xl overflow-hidden"
+      style={{ backgroundColor: '${canvasBg}' }}
+    >
+      <div className="absolute inset-0 z-0">
+        <LineSpiral
+          colors={['${color1}', '${color2}', '${color3}']}
+          backgroundColor="${canvasBg}"
+          lines={${lines}}
+          layers={${layers}}
+          twist={${twist}}
+          thickness={${thickness}}
+          speed={${speed}}
+          spin={${spin}}
+          warp={${warp}}
+          streaks={${streaks}}
+          colorSpread={${colorSpread}}
+          colorSpeed={${colorSpeed}}
+          glow={${glow}}
+          blur={${blur}}
+          brightness={${brightness}}
+          grain={${grain}}
+          clickBurst={${clickBurst}}
+          mouseInteraction={${mouseInteraction}}
+        />
+      </div>
+      ${
+        showDemo
+          ? `<div className="pointer-events-none relative z-10 text-white font-extrabold text-xl">
+        VibeUIJS
+      </div>`
+          : ''
+      }
+    </div>
+  )
+}`
+
+  return (
+    <CustomizerWrapper
+      canvasBg={canvasBg}
+      bgId="line-spiral"
+      code={code}
+      preview={
+        <LineSpiral
+          colors={[color1, color2, color3]}
+          backgroundColor={canvasBg}
+          lines={lines}
+          layers={layers}
+          twist={twist}
+          thickness={thickness}
+          speed={speed}
+          spin={spin}
+          warp={warp}
+          streaks={streaks}
+          colorSpread={colorSpread}
+          colorSpeed={colorSpeed}
+          glow={glow}
+          blur={blur}
+          brightness={brightness}
+          grain={grain}
+          clickBurst={clickBurst}
+          mouseInteraction={mouseInteraction}
+        />
+      }
+    >
+      <PlaygroundParameterCard label="Canvas BG">
+        <PlaygroundColorPicker value={canvasBg} onChange={setCanvasBg} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Color 1">
+        <PlaygroundColorPicker value={color1} onChange={setColor1} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Color 2">
+        <PlaygroundColorPicker value={color2} onChange={setColor2} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Color 3">
+        <PlaygroundColorPicker value={color3} onChange={setColor3} />
+      </PlaygroundParameterCard>
+      <DialSlider
+        label="Lines"
+        min={4}
+        max={32}
+        step={1}
+        value={lines}
+        onChange={setLines}
+      />
+      <DialSlider
+        label="Layers"
+        min={1}
+        max={4}
+        step={1}
+        value={layers}
+        onChange={setLayers}
+      />
+      <DialSlider
+        label="Twist"
+        min={0.0}
+        max={6.0}
+        step={0.1}
+        value={twist}
+        onChange={setTwist}
+      />
+      <DialSlider
+        label="Thickness"
+        min={0.2}
+        max={3.0}
+        step={0.1}
+        value={thickness}
+        onChange={setThickness}
+      />
+      <DialSlider
+        label="Speed"
+        min={0.1}
+        max={3.0}
+        step={0.1}
+        value={speed}
+        onChange={setSpeed}
+      />
+      <DialSlider
+        label="Spin"
+        min={-2.0}
+        max={2.0}
+        step={0.1}
+        value={spin}
+        onChange={setSpin}
+      />
+      <DialSlider
+        label="Warp"
+        min={0.0}
+        max={1.5}
+        step={0.05}
+        value={warp}
+        onChange={setWarp}
+      />
+      <DialSlider
+        label="Streaks"
+        min={0.0}
+        max={1.5}
+        step={0.05}
+        value={streaks}
+        onChange={setStreaks}
+      />
+      <DialSlider
+        label="Color Spread"
+        min={0.2}
+        max={3.0}
+        step={0.1}
+        value={colorSpread}
+        onChange={setColorSpread}
+      />
+      <DialSlider
+        label="Color Speed"
+        min={0.0}
+        max={2.0}
+        step={0.1}
+        value={colorSpeed}
+        onChange={setColorSpeed}
+      />
+      <DialSlider
+        label="Glow"
+        min={0.0}
+        max={2.5}
+        step={0.1}
+        value={glow}
+        onChange={setGlow}
+      />
+      <DialSlider
+        label="Blur"
+        min={0.0}
+        max={1.0}
+        step={0.05}
+        value={blur}
+        onChange={setBlur}
+      />
+      <DialSlider
+        label="Brightness"
+        min={0.3}
+        max={2.0}
+        step={0.05}
+        value={brightness}
+        onChange={setBrightness}
+      />
+      <PlaygroundParameterCard label="Grain">
+        <Switch checked={grain} onCheckedChange={setGrain} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Click Burst">
+        <Switch checked={clickBurst} onCheckedChange={setClickBurst} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Mouse Hover">
+        <Switch
+          checked={mouseInteraction}
+          onCheckedChange={setMouseInteraction}
+        />
+      </PlaygroundParameterCard>
+    </CustomizerWrapper>
+  )
+}
+
+// ── 7. ACID SQUARES CUSTOMIZER ──
+export function AcidSquaresCustomizer() {
+  const { resolvedTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  const [canvasBg, setCanvasBg] = useState('#07060d')
+  const [color1, setColor1] = useState('#38bdf8')
+  const [color2, setColor2] = useState('#a855f7')
+  const [color3, setColor3] = useState('#ec4899')
+
+  const [tileSize, setTileSize] = useState(42)
+  const [gap, setGap] = useState(0.14)
+  const [roundness, setRoundness] = useState(0.28)
+  const [softness, setSoftness] = useState(0.25)
+  const [bulge, setBulge] = useState(0.85)
+  const [rotation, setRotation] = useState(0)
+  const [gloss, setGloss] = useState(1.2)
+  const [waveScale, setWaveScale] = useState(1.1)
+  const [speed, setSpeed] = useState(0.85)
+  const [lightSplit, setLightSplit] = useState(1.0)
+  const [introAnimation, setIntroAnimation] = useState(true)
+  const [grain, setGrain] = useState(false)
+  const [clickPulse, setClickPulse] = useState(true)
+
+  useEffect(() => {
+    if (!mounted) return
+    if (resolvedTheme === 'light') {
+      if (canvasBg === '#07060d') setCanvasBg('#f8fafc')
+      if (color1 === '#38bdf8') setColor1('#0284c7')
+      if (color2 === '#a855f7') setColor2('#7c3aed')
+      if (color3 === '#ec4899') setColor3('#db2777')
+    } else {
+      if (canvasBg === '#f8fafc') setCanvasBg('#07060d')
+      if (color1 === '#0284c7') setColor1('#38bdf8')
+      if (color2 === '#7c3aed') setColor2('#a855f7')
+      if (color3 === '#db2777') setColor3('#ec4899')
+    }
+  }, [resolvedTheme, mounted])
+
+  const code = (showDemo: boolean) => `import { AcidSquares } from '@/components/ui/acid-squares'
+
+export default function AcidSquaresDemo() {
+  return (
+    <div
+      className="relative w-full h-[400px] flex items-center justify-center rounded-xl overflow-hidden"
+      style={{ backgroundColor: '${canvasBg}' }}
+    >
+      <div className="absolute inset-0 z-0">
+        <AcidSquares
+          colors={['${color1}', '${color2}', '${color3}']}
+          backgroundColor="${canvasBg}"
+          tileSize={${tileSize}}
+          gap={${gap}}
+          roundness={${roundness}}
+          softness={${softness}}
+          bulge={${bulge}}
+          rotation={${rotation}}
+          gloss={${gloss}}
+          waveScale={${waveScale}}
+          speed={${speed}}
+          lightSplit={${lightSplit}}
+          introAnimation={${introAnimation}}
+          grain={${grain}}
+          clickPulse={${clickPulse}}
+        />
+      </div>
+      ${
+        showDemo
+          ? `<div className="pointer-events-none relative z-10 text-white font-extrabold text-xl">
+        VibeUIJS
+      </div>`
+          : ''
+      }
+    </div>
+  )
+}`
+
+  return (
+    <CustomizerWrapper
+      canvasBg={canvasBg}
+      bgId="acid-squares"
+      code={code}
+      preview={
+        <AcidSquares
+          colors={[color1, color2, color3]}
+          backgroundColor={canvasBg}
+          tileSize={tileSize}
+          gap={gap}
+          roundness={roundness}
+          softness={softness}
+          bulge={bulge}
+          rotation={rotation}
+          gloss={gloss}
+          waveScale={waveScale}
+          speed={speed}
+          lightSplit={lightSplit}
+          introAnimation={introAnimation}
+          grain={grain}
+          clickPulse={clickPulse}
+        />
+      }
+    >
+      <PlaygroundParameterCard label="Canvas BG">
+        <PlaygroundColorPicker value={canvasBg} onChange={setCanvasBg} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Color 1">
+        <PlaygroundColorPicker value={color1} onChange={setColor1} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Color 2">
+        <PlaygroundColorPicker value={color2} onChange={setColor2} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Color 3">
+        <PlaygroundColorPicker value={color3} onChange={setColor3} />
+      </PlaygroundParameterCard>
+      <DialSlider
+        label="Tile Size"
+        min={18}
+        max={96}
+        step={2}
+        value={tileSize}
+        onChange={setTileSize}
+      />
+      <DialSlider
+        label="Gap"
+        min={0.02}
+        max={0.45}
+        step={0.02}
+        value={gap}
+        onChange={setGap}
+      />
+      <DialSlider
+        label="Roundness"
+        min={0.0}
+        max={0.9}
+        step={0.05}
+        value={roundness}
+        onChange={setRoundness}
+      />
+      <DialSlider
+        label="Softness"
+        min={0.0}
+        max={1.0}
+        step={0.05}
+        value={softness}
+        onChange={setSoftness}
+      />
+      <DialSlider
+        label="Bulge"
+        min={0.0}
+        max={2.0}
+        step={0.05}
+        value={bulge}
+        onChange={setBulge}
+      />
+      <DialSlider
+        label="Rotation"
+        min={-45}
+        max={45}
+        step={1}
+        value={rotation}
+        onChange={setRotation}
+      />
+      <DialSlider
+        label="Gloss"
+        min={0.1}
+        max={2.5}
+        step={0.1}
+        value={gloss}
+        onChange={setGloss}
+      />
+      <DialSlider
+        label="Wave Scale"
+        min={0.3}
+        max={3.0}
+        step={0.1}
+        value={waveScale}
+        onChange={setWaveScale}
+      />
+      <DialSlider
+        label="Speed"
+        min={0.1}
+        max={2.5}
+        step={0.05}
+        value={speed}
+        onChange={setSpeed}
+      />
+      <DialSlider
+        label="Light Split"
+        min={0.0}
+        max={2.5}
+        step={0.1}
+        value={lightSplit}
+        onChange={setLightSplit}
+      />
+      <PlaygroundParameterCard label="Intro Wave">
+        <Switch checked={introAnimation} onCheckedChange={setIntroAnimation} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Grain">
+        <Switch checked={grain} onCheckedChange={setGrain} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Click Pulse">
+        <Switch checked={clickPulse} onCheckedChange={setClickPulse} />
+      </PlaygroundParameterCard>
+    </CustomizerWrapper>
+  )
+}
+
+// ── 8. ANTIGRAVITY CUSTOMIZER ──
+export function AntigravityCustomizer() {
+  const { resolvedTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  const [canvasBg, setCanvasBg] = useState('#09090b')
+  const [color1, setColor1] = useState('#2C64ED')
+  const [color2, setColor2] = useState('#F84240')
+  const [color3, setColor3] = useState('#FFD200')
+
+  const [count, setCount] = useState(420)
+  const [particleSize, setParticleSize] = useState(2.2)
+  const [particleShape, setParticleShape] = useState<
+    'capsule' | 'sphere' | 'box' | 'tetrahedron'
+  >('capsule')
+  const [fieldMode, setFieldMode] = useState<'attract' | 'repel'>('attract')
+  const [colorMode, setColorMode] = useState<
+    'conic' | 'flow' | 'radial' | 'random'
+  >('conic')
+  const [magnetRadius, setMagnetRadius] = useState(180)
+  const [ringRadius, setRingRadius] = useState(110)
+  const [fieldStrength, setFieldStrength] = useState(1.0)
+  const [waveSpeed, setWaveSpeed] = useState(1.0)
+  const [rotationSpeed, setRotationSpeed] = useState(0.55)
+  const [colorSpeed, setColorSpeed] = useState(0.6)
+  const [depthFactor, setDepthFactor] = useState(1.0)
+  const [clickBurst, setClickBurst] = useState(true)
+
+  useEffect(() => {
+    if (!mounted) return
+    if (resolvedTheme === 'light') {
+      if (canvasBg === '#09090b') setCanvasBg('#fafafa')
+    } else {
+      if (canvasBg === '#fafafa') setCanvasBg('#09090b')
+    }
+  }, [resolvedTheme, mounted])
+
+  const code = (showDemo: boolean) => `import { Antigravity } from '@/components/ui/antigravity'
+
+export default function AntigravityDemo() {
+  return (
+    <div
+      className="relative w-full h-[400px] flex items-center justify-center rounded-xl overflow-hidden"
+      style={{ backgroundColor: '${canvasBg}' }}
+    >
+      <div className="absolute inset-0 z-0">
+        <Antigravity
+          colors={['${color1}', '${color2}', '${color3}']}
+          colorMode="${colorMode}"
+          colorSpeed={${colorSpeed}}
+          count={${count}}
+          particleSize={${particleSize}}
+          particleShape="${particleShape}"
+          fieldMode="${fieldMode}"
+          magnetRadius={${magnetRadius}}
+          ringRadius={${ringRadius}}
+          fieldStrength={${fieldStrength}}
+          waveSpeed={${waveSpeed}}
+          rotationSpeed={${rotationSpeed}}
+          depthFactor={${depthFactor}}
+          clickBurst={${clickBurst}}
+        />
+      </div>
+      ${
+        showDemo
+          ? `<div className="pointer-events-none relative z-10 text-zinc-900 dark:text-white font-extrabold text-xl">
+        VibeUIJS
+      </div>`
+          : ''
+      }
+    </div>
+  )
+}`
+
+  return (
+    <CustomizerWrapper
+      canvasBg={canvasBg}
+      bgId="antigravity"
+      code={code}
+      preview={
+        <Antigravity
+          colors={[color1, color2, color3]}
+          colorMode={colorMode}
+          colorSpeed={colorSpeed}
+          count={count}
+          particleSize={particleSize}
+          particleShape={particleShape}
+          fieldMode={fieldMode}
+          magnetRadius={magnetRadius}
+          ringRadius={ringRadius}
+          fieldStrength={fieldStrength}
+          waveSpeed={waveSpeed}
+          rotationSpeed={rotationSpeed}
+          depthFactor={depthFactor}
+          clickBurst={clickBurst}
+          className="bg-transparent"
+        />
+      }
+    >
+      <PlaygroundParameterCard label="Canvas BG">
+        <PlaygroundColorPicker value={canvasBg} onChange={setCanvasBg} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Color 1">
+        <PlaygroundColorPicker value={color1} onChange={setColor1} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Color 2">
+        <PlaygroundColorPicker value={color2} onChange={setColor2} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Color 3">
+        <PlaygroundColorPicker value={color3} onChange={setColor3} />
+      </PlaygroundParameterCard>
+      <DialSlider
+        label="Count"
+        min={100}
+        max={1000}
+        step={20}
+        value={count}
+        onChange={setCount}
+      />
+      <DialSlider
+        label="Size"
+        min={1.0}
+        max={5.0}
+        step={0.1}
+        value={particleSize}
+        onChange={setParticleSize}
+      />
+      <DialSlider
+        label="Ring Radius"
+        min={40}
+        max={200}
+        step={5}
+        value={ringRadius}
+        onChange={setRingRadius}
+      />
+      <DialSlider
+        label="Magnet"
+        min={80}
+        max={320}
+        step={10}
+        value={magnetRadius}
+        onChange={setMagnetRadius}
+      />
+      <DialSlider
+        label="Strength"
+        min={0.2}
+        max={2.5}
+        step={0.1}
+        value={fieldStrength}
+        onChange={setFieldStrength}
+      />
+      <DialSlider
+        label="Wave Speed"
+        min={0.0}
+        max={3.0}
+        step={0.1}
+        value={waveSpeed}
+        onChange={setWaveSpeed}
+      />
+      <DialSlider
+        label="Rotation"
+        min={-2.0}
+        max={2.0}
+        step={0.05}
+        value={rotationSpeed}
+        onChange={setRotationSpeed}
+      />
+      <DialSlider
+        label="Color Speed"
+        min={0.0}
+        max={2.0}
+        step={0.1}
+        value={colorSpeed}
+        onChange={setColorSpeed}
+      />
+      <DialSlider
+        label="Depth"
+        min={0.0}
+        max={1.5}
+        step={0.1}
+        value={depthFactor}
+        onChange={setDepthFactor}
+      />
+      <PlaygroundParameterCard label="Field Mode">
+        <ButtonGroup
+          value={fieldMode}
+          onValueChange={(v) => v && setFieldMode(v as 'attract' | 'repel')}
+          className="h-7 p-0.5 bg-zinc-100 dark:bg-zinc-950/60 border border-zinc-200 dark:border-white/5 rounded-lg [&_button]:!h-6 [&_button]:!text-[10px] [&_button]:!px-2.5 cursor-pointer"
+        >
+          <ButtonGroupItem value="attract">Attract</ButtonGroupItem>
+          <ButtonGroupItem value="repel">Repel</ButtonGroupItem>
+        </ButtonGroup>
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Shape">
+        <ButtonGroup
+          value={particleShape}
+          onValueChange={(v) =>
+            v &&
+            setParticleShape(
+              v as 'capsule' | 'sphere' | 'box' | 'tetrahedron',
+            )
+          }
+          className="h-7 p-0.5 bg-zinc-100 dark:bg-zinc-950/60 border border-zinc-200 dark:border-white/5 rounded-lg [&_button]:!h-6 [&_button]:!text-[10px] [&_button]:!px-2 cursor-pointer"
+        >
+          <ButtonGroupItem value="capsule">Cap</ButtonGroupItem>
+          <ButtonGroupItem value="sphere">Dot</ButtonGroupItem>
+          <ButtonGroupItem value="box">Box</ButtonGroupItem>
+          <ButtonGroupItem value="tetrahedron">Tri</ButtonGroupItem>
+        </ButtonGroup>
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Color Mode">
+        <ButtonGroup
+          value={colorMode}
+          onValueChange={(v) =>
+            v &&
+            setColorMode(v as 'conic' | 'flow' | 'radial' | 'random')
+          }
+          className="h-7 p-0.5 bg-zinc-100 dark:bg-zinc-950/60 border border-zinc-200 dark:border-white/5 rounded-lg [&_button]:!h-6 [&_button]:!text-[10px] [&_button]:!px-2 cursor-pointer"
+        >
+          <ButtonGroupItem value="conic">Conic</ButtonGroupItem>
+          <ButtonGroupItem value="flow">Flow</ButtonGroupItem>
+          <ButtonGroupItem value="radial">Radial</ButtonGroupItem>
+        </ButtonGroup>
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Click Burst">
+        <Switch checked={clickBurst} onCheckedChange={setClickBurst} />
+      </PlaygroundParameterCard>
+    </CustomizerWrapper>
+  )
+}
+
+// ── 9. PRISMATIC BURST CUSTOMIZER ──
+export function PrismaticBurstCustomizer() {
+  const [canvasBg, setCanvasBg] = useState('#04030c')
+  const [color1, setColor1] = useState('#ff007a')
+  const [color2, setColor2] = useState('#4d3dff')
+  const [color3, setColor3] = useState('#00e5ff')
+  const [intensity, setIntensity] = useState(1.35)
+  const [speed, setSpeed] = useState(0.8)
+  const [rayCount, setRayCount] = useState(8)
+  const [distort, setDistort] = useState(0.65)
+  const [animationType, setAnimationType] = useState<'rotate' | 'rotate3d' | 'hover'>('rotate3d')
+  const [clickBurst, setClickBurst] = useState(true)
+
+  const code = (showDemo: boolean) => `import { PrismaticBurst } from '@/components/ui/prismatic-burst'
+
+export default function PrismaticBurstDemo() {
+  return (
+    <div
+      className="relative w-full h-[400px] flex items-center justify-center rounded-xl overflow-hidden"
+      style={{ backgroundColor: '${canvasBg}' }}
+    >
+      <div className="absolute inset-0 z-0">
+        <PrismaticBurst
+          colors={['${color1}', '${color2}', '${color3}']}
+          backgroundColor="${canvasBg}"
+          intensity={${intensity}}
+          speed={${speed}}
+          rayCount={${rayCount}}
+          distort={${distort}}
+          animationType="${animationType}"
+          clickBurst={${clickBurst}}
+        />
+      </div>
+      ${
+        showDemo
+          ? `<div className="pointer-events-none relative z-10 text-white font-extrabold text-xl">
+        VibeUIJS
+      </div>`
+          : ''
+      }
+    </div>
+  )
+}`
+
+  return (
+    <CustomizerWrapper
+      canvasBg={canvasBg}
+      bgId="prismatic-burst"
+      code={code}
+      preview={
+        <PrismaticBurst
+          colors={[color1, color2, color3]}
+          backgroundColor={canvasBg}
+          intensity={intensity}
+          speed={speed}
+          rayCount={rayCount}
+          distort={distort}
+          animationType={animationType}
+          clickBurst={clickBurst}
+        />
+      }
+    >
+      <PlaygroundParameterCard label="Canvas BG">
+        <PlaygroundColorPicker value={canvasBg} onChange={setCanvasBg} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Color 1">
+        <PlaygroundColorPicker value={color1} onChange={setColor1} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Color 2">
+        <PlaygroundColorPicker value={color2} onChange={setColor2} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Color 3">
+        <PlaygroundColorPicker value={color3} onChange={setColor3} />
+      </PlaygroundParameterCard>
+      <DialSlider label="Intensity" min={0.4} max={2.5} step={0.05} value={intensity} onChange={setIntensity} />
+      <DialSlider label="Speed" min={0.1} max={2.5} step={0.05} value={speed} onChange={setSpeed} />
+      <DialSlider label="Rays" min={3} max={20} step={1} value={rayCount} onChange={setRayCount} />
+      <DialSlider label="Distort" min={0.0} max={2.0} step={0.05} value={distort} onChange={setDistort} />
+      <PlaygroundParameterCard label="Motion Mode">
+        <ButtonGroup
+          value={animationType}
+          onValueChange={(v) => v && setAnimationType(v as 'rotate' | 'rotate3d' | 'hover')}
+          className="h-7 p-0.5 bg-zinc-100 dark:bg-zinc-950/60 border border-zinc-200 dark:border-white/5 rounded-lg [&_button]:!h-6 [&_button]:!text-[10px] [&_button]:!px-2 cursor-pointer"
+        >
+          <ButtonGroupItem value="rotate">Rot</ButtonGroupItem>
+          <ButtonGroupItem value="rotate3d">3D</ButtonGroupItem>
+          <ButtonGroupItem value="hover">Hover</ButtonGroupItem>
+        </ButtonGroup>
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Click Burst">
+        <Switch checked={clickBurst} onCheckedChange={setClickBurst} />
+      </PlaygroundParameterCard>
+    </CustomizerWrapper>
+  )
+}
+
+// ── 10. AURORA CUSTOMIZER ──
+export function AuroraCustomizer() {
+  const [canvasBg, setCanvasBg] = useState('#030712')
+  const [stop1, setStop1] = useState('#3A29FF')
+  const [stop2, setStop2] = useState('#FF94B4')
+  const [stop3, setStop3] = useState('#FF3232')
+  const [amplitude, setAmplitude] = useState(1.0)
+  const [blend, setBlend] = useState(0.5)
+  const [speed, setSpeed] = useState(1.0)
+  const [mouseInteraction, setMouseInteraction] = useState(true)
+
+  const code = (showDemo: boolean) => `import { Aurora } from '@/components/ui/aurora'
+
+export default function AuroraDemo() {
+  return (
+    <div
+      className="relative w-full h-[400px] flex items-center justify-center rounded-xl overflow-hidden"
+      style={{ backgroundColor: '${canvasBg}' }}
+    >
+      <div className="absolute inset-0 z-0">
+        <Aurora
+          colorStops={['${stop1}', '${stop2}', '${stop3}']}
+          backgroundColor="${canvasBg}"
+          amplitude={${amplitude}}
+          blend={${blend}}
+          speed={${speed}}
+          mouseInteraction={${mouseInteraction}}
+        />
+      </div>
+      ${
+        showDemo
+          ? `<div className="pointer-events-none relative z-10 text-white font-extrabold text-xl">
+        VibeUIJS
+      </div>`
+          : ''
+      }
+    </div>
+  )
+}`
+
+  return (
+    <CustomizerWrapper
+      canvasBg={canvasBg}
+      bgId="aurora"
+      code={code}
+      preview={
+        <Aurora
+          colorStops={[stop1, stop2, stop3]}
+          backgroundColor={canvasBg}
+          amplitude={amplitude}
+          blend={blend}
+          speed={speed}
+          mouseInteraction={mouseInteraction}
+        />
+      }
+    >
+      <PlaygroundParameterCard label="Sky BG">
+        <PlaygroundColorPicker value={canvasBg} onChange={setCanvasBg} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Stop 1">
+        <PlaygroundColorPicker value={stop1} onChange={setStop1} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Stop 2">
+        <PlaygroundColorPicker value={stop2} onChange={setStop2} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Stop 3">
+        <PlaygroundColorPicker value={stop3} onChange={setStop3} />
+      </PlaygroundParameterCard>
+      <DialSlider label="Amplitude" min={0.2} max={2.0} step={0.05} value={amplitude} onChange={setAmplitude} />
+      <DialSlider label="Blend" min={0.1} max={1.0} step={0.05} value={blend} onChange={setBlend} />
+      <DialSlider label="Speed" min={0.1} max={2.5} step={0.05} value={speed} onChange={setSpeed} />
+      <PlaygroundParameterCard label="Mouse Parallax">
+        <Switch checked={mouseInteraction} onCheckedChange={setMouseInteraction} />
+      </PlaygroundParameterCard>
+    </CustomizerWrapper>
+  )
+}
+
+// ── 11. GALAXY CUSTOMIZER ──
+export function GalaxyCustomizer() {
+  const [canvasBg, setCanvasBg] = useState('#02030a')
+  const [density, setDensity] = useState(1.0)
+  const [speed, setSpeed] = useState(1.0)
+  const [glowIntensity, setGlowIntensity] = useState(0.75)
+  const [saturation, setSaturation] = useState(0.75)
+  const [hueShift, setHueShift] = useState(140)
+  const [rotationSpeed, setRotationSpeed] = useState(0.6)
+  const [twinkleIntensity, setTwinkleIntensity] = useState(0.55)
+  const [mouseRepulsion, setMouseRepulsion] = useState(true)
+  const [clickWarp, setClickWarp] = useState(true)
+
+  const code = (showDemo: boolean) => `import { Galaxy } from '@/components/ui/galaxy'
+
+export default function GalaxyDemo() {
+  return (
+    <div
+      className="relative w-full h-[400px] flex items-center justify-center rounded-xl overflow-hidden"
+      style={{ backgroundColor: '${canvasBg}' }}
+    >
+      <div className="absolute inset-0 z-0">
+        <Galaxy
+          backgroundColor="${canvasBg}"
+          density={${density}}
+          speed={${speed}}
+          glowIntensity={${glowIntensity}}
+          saturation={${saturation}}
+          hueShift={${hueShift}}
+          rotationSpeed={${rotationSpeed}}
+          twinkleIntensity={${twinkleIntensity}}
+          mouseRepulsion={${mouseRepulsion}}
+          clickWarp={${clickWarp}}
+        />
+      </div>
+      ${
+        showDemo
+          ? `<div className="pointer-events-none relative z-10 text-white font-extrabold text-xl">
+        VibeUIJS
+      </div>`
+          : ''
+      }
+    </div>
+  )
+}`
+
+  return (
+    <CustomizerWrapper
+      canvasBg={canvasBg}
+      bgId="galaxy"
+      code={code}
+      preview={
+        <Galaxy
+          backgroundColor={canvasBg}
+          density={density}
+          speed={speed}
+          glowIntensity={glowIntensity}
+          saturation={saturation}
+          hueShift={hueShift}
+          rotationSpeed={rotationSpeed}
+          twinkleIntensity={twinkleIntensity}
+          mouseRepulsion={mouseRepulsion}
+          clickWarp={clickWarp}
+        />
+      }
+    >
+      <PlaygroundParameterCard label="Space BG">
+        <PlaygroundColorPicker value={canvasBg} onChange={setCanvasBg} />
+      </PlaygroundParameterCard>
+      <DialSlider label="Density" min={0.2} max={1.5} step={0.05} value={density} onChange={setDensity} />
+      <DialSlider label="Speed" min={0.1} max={2.5} step={0.05} value={speed} onChange={setSpeed} />
+      <DialSlider label="Glow" min={0.2} max={1.5} step={0.05} value={glowIntensity} onChange={setGlowIntensity} />
+      <DialSlider label="Saturation" min={0.0} max={1.0} step={0.05} value={saturation} onChange={setSaturation} />
+      <DialSlider label="Hue Shift" min={0} max={360} step={5} value={hueShift} onChange={setHueShift} />
+      <DialSlider label="Rotation" min={-2.0} max={2.0} step={0.05} value={rotationSpeed} onChange={setRotationSpeed} />
+      <DialSlider label="Twinkle" min={0.0} max={1.0} step={0.05} value={twinkleIntensity} onChange={setTwinkleIntensity} />
+      <PlaygroundParameterCard label="Repulsion">
+        <Switch checked={mouseRepulsion} onCheckedChange={setMouseRepulsion} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Click Warp">
+        <Switch checked={clickWarp} onCheckedChange={setClickWarp} />
+      </PlaygroundParameterCard>
+    </CustomizerWrapper>
+  )
+}
+
+// ── 12. LASER FLOW CUSTOMIZER ──
+export function LaserFlowCustomizer() {
+  const [canvasBg, setCanvasBg] = useState('#06030f')
+  const [beamColor, setBeamColor] = useState('#ff79c6')
+  const [horizontalBeamOffset, setHorizontalBeamOffset] = useState(0.0)
+  const [verticalBeamOffset, setVerticalBeamOffset] = useState(-0.1)
+  const [beamWidth, setBeamWidth] = useState(1.0)
+  const [fogIntensity, setFogIntensity] = useState(0.85)
+  const [flowSpeed, setFlowSpeed] = useState(1.0)
+  const [wiggleStrength, setWiggleStrength] = useState(0.7)
+  const [dustStrength, setDustStrength] = useState(0.75)
+
+  const code = (showDemo: boolean) => `import { LaserFlow } from '@/components/ui/laser-flow'
+
+export default function LaserFlowDemo() {
+  return (
+    <div
+      className="relative w-full h-[400px] flex items-center justify-center rounded-xl overflow-hidden"
+      style={{ backgroundColor: '${canvasBg}' }}
+    >
+      <div className="absolute inset-0 z-0">
+        <LaserFlow
+          color="${beamColor}"
+          backgroundColor="${canvasBg}"
+          horizontalBeamOffset={${horizontalBeamOffset}}
+          verticalBeamOffset={${verticalBeamOffset}}
+          beamWidth={${beamWidth}}
+          fogIntensity={${fogIntensity}}
+          flowSpeed={${flowSpeed}}
+          wiggleStrength={${wiggleStrength}}
+          dustStrength={${dustStrength}}
+        />
+      </div>
+      ${
+        showDemo
+          ? `<div className="pointer-events-none relative z-10 text-white font-extrabold text-xl">
+        VibeUIJS
+      </div>`
+          : ''
+      }
+    </div>
+  )
+}`
+
+  return (
+    <CustomizerWrapper
+      canvasBg={canvasBg}
+      bgId="laser-flow"
+      code={code}
+      preview={
+        <LaserFlow
+          color={beamColor}
+          backgroundColor={canvasBg}
+          horizontalBeamOffset={horizontalBeamOffset}
+          verticalBeamOffset={verticalBeamOffset}
+          beamWidth={beamWidth}
+          fogIntensity={fogIntensity}
+          flowSpeed={flowSpeed}
+          wiggleStrength={wiggleStrength}
+          dustStrength={dustStrength}
+        />
+      }
+    >
+      <PlaygroundParameterCard label="Canvas BG">
+        <PlaygroundColorPicker value={canvasBg} onChange={setCanvasBg} />
+      </PlaygroundParameterCard>
+      <PlaygroundParameterCard label="Beam Color">
+        <PlaygroundColorPicker value={beamColor} onChange={setBeamColor} />
+      </PlaygroundParameterCard>
+      <DialSlider label="Horiz Offset" min={-0.4} max={0.4} step={0.02} value={horizontalBeamOffset} onChange={setHorizontalBeamOffset} />
+      <DialSlider label="Vert Horizon" min={-0.4} max={0.3} step={0.02} value={verticalBeamOffset} onChange={setVerticalBeamOffset} />
+      <DialSlider label="Beam Width" min={0.3} max={2.2} step={0.05} value={beamWidth} onChange={setBeamWidth} />
+      <DialSlider label="Fog" min={0.0} max={1.8} step={0.05} value={fogIntensity} onChange={setFogIntensity} />
+      <DialSlider label="Flow Speed" min={0.1} max={2.5} step={0.05} value={flowSpeed} onChange={setFlowSpeed} />
+      <DialSlider label="Wiggle" min={0.0} max={1.5} step={0.05} value={wiggleStrength} onChange={setWiggleStrength} />
+      <DialSlider label="Dust" min={0.0} max={1.5} step={0.05} value={dustStrength} onChange={setDustStrength} />
     </CustomizerWrapper>
   )
 }

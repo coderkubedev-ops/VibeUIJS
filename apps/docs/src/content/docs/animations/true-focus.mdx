@@ -1,0 +1,152 @@
+# True Focus
+
+Camera autofocus text effect with an animated corner-bracket reticle that locks onto active words while smoothly blurring surrounding context.
+
+## Preview
+
+<ComponentPreview>
+  <TrueFocusBasicDemo />
+
+```tsx
+import { TrueFocus } from '@/components/ui/true-focus'
+
+export default function TrueFocusDemo() {
+  return (
+    <TrueFocus
+      sentence="VibeUIJS True Focus"
+      blurAmount={5}
+      animationDuration={0.45}
+      pauseBetweenAnimations={1.1}
+    />
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="true-focus" npmDeps="motion" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <TrueFocusPresetsDemo />
+
+```tsx
+import { TrueFocus } from '@/components/ui/true-focus'
+
+export default function TrueFocusPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <div className="flex items-center justify-center rounded-xl border border-border bg-card p-6">
+        <TrueFocus variant="glass" sentence="Craft Clear" className="[&>span]:text-2xl" />
+      </div>
+      <div className="flex items-center justify-center rounded-xl border border-border bg-zinc-950 p-6">
+        <TrueFocus variant="glow" sentence="Ship Fast" className="[&>span]:text-2xl" />
+      </div>
+      <div className="flex items-center justify-center rounded-none border-2 border-foreground bg-background p-6">
+        <TrueFocus variant="retro" sentence="BOLD UI" className="[&>span]:text-2xl" />
+      </div>
+      <div className="flex items-center justify-center rounded-none border border-emerald-500/50 bg-[#020c08] p-6">
+        <TrueFocus variant="cyberpunk" sentence="SYNC NODE" className="[&>span]:text-2xl" />
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview vibeDeps="badge, button">
+  <TrueFocusRealWorldDemo />
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { TrueFocus } from '@/components/ui/true-focus'
+
+export default function TrueFocusInteractive() {
+  const [manual, setManual] = React.useState(false)
+  return (
+    <div className="flex w-full flex-col items-center justify-center gap-5 py-8">
+      <TrueFocus
+        sentence="Design Build Deploy"
+        manualMode={manual}
+        variant="glass"
+        blurAmount={6}
+      />
+      <div className="flex items-center gap-2.5">
+        <Badge variant="glass">{manual ? 'Hover Words' : 'Auto Focus'}</Badge>
+        <Button size="sm" variant="outline" onClick={() => setManual((m) => !m)}>
+          Switch to {manual ? 'Auto Cycle' : 'Manual Hover'}
+        </Button>
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`TrueFocus` measures each word span relative to its container via `getBoundingClientRect()` and animates a Motion corner-bracket reticle directly to the active bounding box while toggling CSS `filter: blur(...)` and `opacity` across sibling words.
+
+## Props
+
+### TrueFocus
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Selects typography treatment and default reticle bracket color."
+  />
+  <PropRow
+    prop="sentence"
+    type="string"
+    default="'VibeUIJS True Focus'"
+    description="Space-separated words cycled by the focus reticle."
+  />
+  <PropRow
+    prop="manualMode"
+    type="boolean"
+    default="false"
+    description="When true, moves focus strictly on word hover instead of auto-cycling."
+  />
+  <PropRow
+    prop="blurAmount"
+    type="number"
+    default="5"
+    description="Gaussian blur radius in pixels applied to inactive words."
+  />
+  <PropRow
+    prop="borderColor"
+    type="string"
+    default="-"
+    description="Custom CSS color overriding the bracket reticle color."
+  />
+  <PropRow
+    prop="glowColor"
+    type="string"
+    default="-"
+    description="Custom drop-shadow color around the reticle corners."
+  />
+  <PropRow
+    prop="animationDuration"
+    type="number"
+    default="0.5"
+    description="Transition duration between focused words in seconds."
+  />
+  <PropRow
+    prop="pauseBetweenAnimations"
+    type="number"
+    default="1.2"
+    description="Hold time on each focused word in seconds."
+  />
+</PropsTable>

@@ -1,0 +1,172 @@
+# Prismatic Burst
+
+Hardware-accelerated OGL WebGL shader projecting iridescent prismatic rays that rotate in 3D perspective, lean dynamically toward the pointer, and emit spectral shockwaves on click.
+
+## Preview
+
+<PrismaticBurstCustomizer />
+
+<Installation name="prismatic-burst" npmDeps="ogl" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <PrismaticBurstPresetsDemo />
+
+```tsx
+import { PrismaticBurst } from '@/components/ui/prismatic-burst'
+
+export default function PrismaticBurstPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <PrismaticBurst variant="glass" rayCount={8} intensity={1.25} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <PrismaticBurst variant="glow" rayCount={10} distort={0.85} />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <PrismaticBurst variant="retro" rayCount={6} animationType="rotate" />
+      </div>
+      <div className="relative h-52 w-full rounded-xl overflow-hidden border border-border">
+        <PrismaticBurst variant="cyberpunk" rayCount={12} speed={1.15} />
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview noPadding vibeDeps="badge, button">
+  <PrismaticBurstRealWorldDemo />
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { PrismaticBurst } from '@/components/ui/prismatic-burst'
+
+export default function PrismaticBurstHero() {
+  const [prismMode, setPrismMode] = React.useState<'rotate3d' | 'hover'>('rotate3d')
+
+  return (
+    <div className="relative flex h-[400px] w-full items-center justify-center overflow-hidden bg-[#04030c]">
+      <div className="absolute inset-0 z-0">
+        <PrismaticBurst
+          colors={['#ff007a', '#4d3dff', '#00e5ff']}
+          backgroundColor="#04030c"
+          animationType={prismMode}
+          rayCount={8}
+          intensity={1.35}
+          distort={0.7}
+          clickBurst={true}
+        />
+      </div>
+      <div className="pointer-events-none relative z-10 mx-4 max-w-md rounded-2xl border border-white/15 bg-zinc-950/60 p-6 text-center backdrop-blur-xl shadow-2xl">
+        <Badge variant="glass" className="mb-3">
+          Move Cursor & Click
+        </Badge>
+        <h3 className="text-xl font-extrabold tracking-tight text-white">
+          Chromatic Light Dispersion
+        </h3>
+        <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+          Spectral rays bend dynamically toward your cursor and emit a prism
+          shockwave on click.
+        </p>
+        <div className="pointer-events-auto mt-4 flex items-center justify-center gap-2.5">
+          <Button
+            size="sm"
+            variant={prismMode === 'hover' ? 'glow' : 'default'}
+            onClick={() =>
+              setPrismMode((m) => (m === 'rotate3d' ? 'hover' : 'rotate3d'))
+            }
+          >
+            {prismMode === 'hover' ? 'Enable 3D Auto' : 'Cursor Track Only'}
+          </Button>
+          <Button size="sm" variant="glass" asChild>
+            <a href="/studio?bg=prismatic-burst">Open Studio</a>
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`PrismaticBurst` samples three offset angular dispersion channels across a customizable hex spectrum in `ogl` WebGL2. Smoothed pointer coordinates tilt the 3D projection matrix while `pointerdown` events inject expanding radial light rings without recreating the WebGL context.
+
+## Props
+
+### PrismaticBurst
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Selects a curated VibeUIJS spectral palette when custom colors are omitted."
+  />
+  <PropRow
+    prop="colors"
+    type="string[]"
+    default="['#ff007a', '#4d3dff', '#00e5ff']"
+    description="Up to 6 hex color stops forming the dispersion rays."
+  />
+  <PropRow
+    prop="backgroundColor"
+    type="string"
+    default="'#04030c'"
+    description="Base dark canvas color behind the prismatic rays."
+  />
+  <PropRow
+    prop="intensity"
+    type="number"
+    default="1.35"
+    description="Brightness multiplier of the spectral burst."
+  />
+  <PropRow
+    prop="speed"
+    type="number"
+    default="0.8"
+    description="Continuous rotation and wave shimmer speed."
+  />
+  <PropRow
+    prop="animationType"
+    type="'rotate' | 'rotate3d' | 'hover'"
+    default="'rotate3d'"
+    description="Selects flat rotation, 3D tilt rotation, or pointer-only ray steering."
+  />
+  <PropRow
+    prop="rayCount"
+    type="number"
+    default="8"
+    description="Number of radial ray lobes fanned around the center."
+  />
+  <PropRow
+    prop="distort"
+    type="number"
+    default="0.65"
+    description="Curvature and chromatic separation across ray channels."
+  />
+  <PropRow
+    prop="hoverDampness"
+    type="number"
+    default="0.25"
+    description="Smoothing factor controlling pointer follow inertia."
+  />
+  <PropRow
+    prop="clickBurst"
+    type="boolean"
+    default="true"
+    description="Triggers an expanding spectral shockwave ring on pointer click."
+  />
+</PropsTable>

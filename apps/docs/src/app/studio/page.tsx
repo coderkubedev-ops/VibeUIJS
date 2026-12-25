@@ -29,6 +29,13 @@ import {
   ButtonGroup,
   ButtonGroupItem,
   Lightfall,
+  LineSpiral,
+  AcidSquares,
+  Antigravity,
+  PrismaticBurst,
+  Aurora,
+  Galaxy,
+  LaserFlow,
 } from '@vibeuijs/ui'
 
 // Reusable card element for parameters inside the Studio sidebar (Theme-aware)
@@ -207,13 +214,33 @@ const BG_IDS = [
   { id: 'sliced-waves', name: 'Sliced Waves' },
   { id: 'scanner', name: 'Scanner' },
   { id: 'lightfall', name: 'Lightfall' },
+  { id: 'line-spiral', name: 'Line Spiral' },
+  { id: 'acid-squares', name: 'Acid Squares' },
+  { id: 'antigravity', name: 'Antigravity' },
+  { id: 'prismatic-burst', name: 'Prismatic Burst' },
+  { id: 'aurora', name: 'Aurora' },
+  { id: 'galaxy', name: 'Galaxy' },
+  { id: 'laser-flow', name: 'Laser Flow' },
 ]
 
 export default function BackgroundStudio() {
   const { resolvedTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   const [studioMode, setStudioMode] = useState<'backgrounds' | 'themes'>('backgrounds')
-  const [activeBg, setActiveBg] = useState<'light-tunnel' | 'web-threads' | 'sliced-waves' | 'scanner' | 'lightfall'>('light-tunnel')
+  const [activeBg, setActiveBg] = useState<
+    | 'light-tunnel'
+    | 'web-threads'
+    | 'sliced-waves'
+    | 'scanner'
+    | 'lightfall'
+    | 'line-spiral'
+    | 'acid-squares'
+    | 'antigravity'
+    | 'prismatic-burst'
+    | 'aurora'
+    | 'galaxy'
+    | 'laser-flow'
+  >('light-tunnel')
   const [showDemoContent, setShowDemoContent] = useState(true)
   const [copied, setCopied] = useState(false)
   const [showCodeModal, setShowCodeModal] = useState(false)
@@ -262,6 +289,87 @@ export default function BackgroundStudio() {
   const [lfTwinkle, setLfTwinkle] = useState(1.0)
   const [lfZoom, setLfZoom] = useState(3.5)
   const [lfBackgroundGlow, setLfBackgroundGlow] = useState(0.6)
+
+  // ── 6. LINE SPIRAL PARAMETERS ──
+  const [lsCanvasBg, setLsCanvasBg] = useState('#030712')
+  const [lsColor1, setLsColor1] = useState('#f2f5ff')
+  const [lsColor2, setLsColor2] = useState('#7fb2ff')
+  const [lsColor3, setLsColor3] = useState('#2f6bff')
+  const [lsLines, setLsLines] = useState(14)
+  const [lsLayers, setLsLayers] = useState(3)
+  const [lsTwist, setLsTwist] = useState(2.4)
+  const [lsThickness, setLsThickness] = useState(1.0)
+  const [lsSpeed, setLsSpeed] = useState(1.0)
+  const [lsSpin, setLsSpin] = useState(0.4)
+  const [lsWarp, setLsWarp] = useState(0.35)
+  const [lsStreaks, setLsStreaks] = useState(0.75)
+  const [lsGlow, setLsGlow] = useState(1.2)
+
+  // ── 7. ACID SQUARES PARAMETERS ──
+  const [asCanvasBg, setAsCanvasBg] = useState('#07060d')
+  const [asColor1, setAsColor1] = useState('#38bdf8')
+  const [asColor2, setAsColor2] = useState('#a855f7')
+  const [asColor3, setAsColor3] = useState('#ec4899')
+  const [asTileSize, setAsTileSize] = useState(42)
+  const [asGap, setAsGap] = useState(0.14)
+  const [asRoundness, setAsRoundness] = useState(0.28)
+  const [asBulge, setAsBulge] = useState(0.85)
+  const [asRotation, setAsRotation] = useState(0)
+  const [asGloss, setAsGloss] = useState(1.2)
+  const [asWaveScale, setAsWaveScale] = useState(1.1)
+  const [asSpeed, setAsSpeed] = useState(0.85)
+
+  // ── 8. ANTIGRAVITY PARAMETERS ──
+  const [agCanvasBg, setAgCanvasBg] = useState('#09090b')
+  const [agColor1, setAgColor1] = useState('#2C64ED')
+  const [agColor2, setAgColor2] = useState('#F84240')
+  const [agColor3, setAgColor3] = useState('#FFD200')
+  const [agCount, setAgCount] = useState(420)
+  const [agParticleSize, setAgParticleSize] = useState(2.2)
+  const [agParticleShape, setAgParticleShape] = useState<'capsule' | 'sphere' | 'box' | 'tetrahedron'>('capsule')
+  const [agFieldMode, setAgFieldMode] = useState<'attract' | 'repel'>('attract')
+  const [agRingRadius, setAgRingRadius] = useState(110)
+  const [agMagnetRadius, setAgMagnetRadius] = useState(180)
+  const [agFieldStrength, setAgFieldStrength] = useState(1.0)
+  const [agWaveSpeed, setAgWaveSpeed] = useState(1.0)
+  const [agRotationSpeed, setAgRotationSpeed] = useState(0.55)
+
+  // ── 9. PRISMATIC BURST PARAMETERS ──
+  const [pbCanvasBg, setPbCanvasBg] = useState('#04030c')
+  const [pbColor1, setPbColor1] = useState('#ff007a')
+  const [pbColor2, setPbColor2] = useState('#4d3dff')
+  const [pbColor3, setPbColor3] = useState('#00e5ff')
+  const [pbIntensity, setPbIntensity] = useState(1.35)
+  const [pbSpeed, setPbSpeed] = useState(0.8)
+  const [pbRayCount, setPbRayCount] = useState(8)
+  const [pbDistort, setPbDistort] = useState(0.65)
+
+  // ── 10. AURORA PARAMETERS ──
+  const [auCanvasBg, setAuCanvasBg] = useState('#030712')
+  const [auStop1, setAuStop1] = useState('#3A29FF')
+  const [auStop2, setAuStop2] = useState('#FF94B4')
+  const [auStop3, setAuStop3] = useState('#FF3232')
+  const [auAmplitude, setAuAmplitude] = useState(1.0)
+  const [auBlend, setAuBlend] = useState(0.5)
+  const [auSpeed, setAuSpeed] = useState(1.0)
+
+  // ── 11. GALAXY PARAMETERS ──
+  const [gxCanvasBg, setGxCanvasBg] = useState('#02030a')
+  const [gxDensity, setGxDensity] = useState(1.0)
+  const [gxSpeed, setGxSpeed] = useState(1.0)
+  const [gxGlow, setGxGlow] = useState(0.75)
+  const [gxHue, setGxHue] = useState(140)
+  const [gxSaturation, setGxSaturation] = useState(0.75)
+  const [gxTwinkle, setGxTwinkle] = useState(0.55)
+
+  // ── 12. LASER FLOW PARAMETERS ──
+  const [laCanvasBg, setLaCanvasBg] = useState('#06030f')
+  const [laColor, setLaColor] = useState('#ff79c6')
+  const [laHoriz, setLaHoriz] = useState(0.0)
+  const [laVert, setLaVert] = useState(-0.1)
+  const [laWidth, setLaWidth] = useState(1.0)
+  const [laFog, setLaFog] = useState(0.85)
+  const [laSpeed, setLaSpeed] = useState(1.0)
 
   // ── 2. WEB THREADS PARAMETERS ──
   const [wtCanvasBg, setWtCanvasBg] = useState('#120f17')
@@ -339,6 +447,15 @@ export default function BackgroundStudio() {
       if (lfColor1 === '#A6C8FF') setLfColor1('#2563eb')
       if (lfColor2 === '#5227FF') setLfColor2('#7c3aed')
       if (lfColor3 === '#FF9FFC') setLfColor3('#db2777')
+
+      // Line Spiral
+      if (lsCanvasBg === '#030712') setLsCanvasBg('#f8fafc')
+
+      // Acid Squares
+      if (asCanvasBg === '#07060d') setAsCanvasBg('#f8fafc')
+
+      // Antigravity
+      if (agCanvasBg === '#09090b') setAgCanvasBg('#fafafa')
     } else {
       // Light Tunnel
       if (ltCanvasBg === '#ffffff') setLtCanvasBg('#120f17')
@@ -368,6 +485,15 @@ export default function BackgroundStudio() {
       if (lfColor1 === '#2563eb') setLfColor1('#A6C8FF')
       if (lfColor2 === '#7c3aed') setLfColor2('#5227FF')
       if (lfColor3 === '#db2777') setLfColor3('#FF9FFC')
+
+      // Line Spiral
+      if (lsCanvasBg === '#f8fafc') setLsCanvasBg('#030712')
+
+      // Acid Squares
+      if (asCanvasBg === '#f8fafc') setAsCanvasBg('#07060d')
+
+      // Antigravity
+      if (agCanvasBg === '#fafafa') setAgCanvasBg('#09090b')
     }
   }, [resolvedTheme, mounted])
 
@@ -441,6 +567,80 @@ export default function BackgroundStudio() {
       setLfTwinkle(1.0)
       setLfZoom(3.5)
       setLfBackgroundGlow(0.6)
+    } else if (activeBg === 'line-spiral') {
+      setLsCanvasBg(isLight ? '#f8fafc' : '#030712')
+      setLsColor1('#f2f5ff')
+      setLsColor2('#7fb2ff')
+      setLsColor3('#2f6bff')
+      setLsLines(14)
+      setLsLayers(3)
+      setLsTwist(2.4)
+      setLsThickness(1.0)
+      setLsSpeed(1.0)
+      setLsSpin(0.4)
+      setLsWarp(0.35)
+      setLsStreaks(0.75)
+      setLsGlow(1.2)
+    } else if (activeBg === 'acid-squares') {
+      setAsCanvasBg(isLight ? '#f8fafc' : '#07060d')
+      setAsColor1('#38bdf8')
+      setAsColor2('#a855f7')
+      setAsColor3('#ec4899')
+      setAsTileSize(42)
+      setAsGap(0.14)
+      setAsRoundness(0.28)
+      setAsBulge(0.85)
+      setAsRotation(0)
+      setAsGloss(1.2)
+      setAsWaveScale(1.1)
+      setAsSpeed(0.85)
+    } else if (activeBg === 'antigravity') {
+      setAgCanvasBg(isLight ? '#fafafa' : '#09090b')
+      setAgColor1('#2C64ED')
+      setAgColor2('#F84240')
+      setAgColor3('#FFD200')
+      setAgCount(420)
+      setAgParticleSize(2.2)
+      setAgParticleShape('capsule')
+      setAgFieldMode('attract')
+      setAgRingRadius(110)
+      setAgMagnetRadius(180)
+      setAgFieldStrength(1.0)
+      setAgWaveSpeed(1.0)
+      setAgRotationSpeed(0.55)
+    } else if (activeBg === 'prismatic-burst') {
+      setPbCanvasBg('#04030c')
+      setPbColor1('#ff007a')
+      setPbColor2('#4d3dff')
+      setPbColor3('#00e5ff')
+      setPbIntensity(1.35)
+      setPbSpeed(0.8)
+      setPbRayCount(8)
+      setPbDistort(0.65)
+    } else if (activeBg === 'aurora') {
+      setAuCanvasBg('#030712')
+      setAuStop1('#3A29FF')
+      setAuStop2('#FF94B4')
+      setAuStop3('#FF3232')
+      setAuAmplitude(1.0)
+      setAuBlend(0.5)
+      setAuSpeed(1.0)
+    } else if (activeBg === 'galaxy') {
+      setGxCanvasBg('#02030a')
+      setGxDensity(1.0)
+      setGxSpeed(1.0)
+      setGxGlow(0.75)
+      setGxHue(140)
+      setGxSaturation(0.75)
+      setGxTwinkle(0.55)
+    } else if (activeBg === 'laser-flow') {
+      setLaCanvasBg('#06030f')
+      setLaColor('#ff79c6')
+      setLaHoriz(0.0)
+      setLaVert(-0.1)
+      setLaWidth(1.0)
+      setLaFog(0.85)
+      setLaSpeed(1.0)
     }
   }
 
@@ -450,8 +650,29 @@ export default function BackgroundStudio() {
     if (activeBg === 'web-threads') return wtCanvasBg
     if (activeBg === 'sliced-waves') return swCanvasBg
     if (activeBg === 'lightfall') return lfCanvasBg
+    if (activeBg === 'line-spiral') return lsCanvasBg
+    if (activeBg === 'acid-squares') return asCanvasBg
+    if (activeBg === 'antigravity') return agCanvasBg
+    if (activeBg === 'prismatic-burst') return pbCanvasBg
+    if (activeBg === 'aurora') return auCanvasBg
+    if (activeBg === 'galaxy') return gxCanvasBg
+    if (activeBg === 'laser-flow') return laCanvasBg
     return scCanvasBg
-  }, [activeBg, ltCanvasBg, wtCanvasBg, swCanvasBg, lfCanvasBg, scCanvasBg])
+  }, [
+    activeBg,
+    ltCanvasBg,
+    wtCanvasBg,
+    swCanvasBg,
+    lfCanvasBg,
+    lsCanvasBg,
+    asCanvasBg,
+    agCanvasBg,
+    pbCanvasBg,
+    auCanvasBg,
+    gxCanvasBg,
+    laCanvasBg,
+    scCanvasBg,
+  ])
 
   // Screenshot handler
   const downloadImage = () => {
@@ -677,6 +898,237 @@ export default function LightfallDemo() {
 }`
     }
 
+    if (activeBg === 'line-spiral') {
+      return `import { LineSpiral } from '@/components/ui/line-spiral'
+
+export default function LineSpiralDemo() {
+  return (
+    <div
+      className="relative w-full h-[400px] flex items-center justify-center rounded-xl overflow-hidden border border-white/10"
+      style={{ backgroundColor: '${lsCanvasBg}' }}
+    >
+      <div className="absolute inset-0 z-0">
+        <LineSpiral
+          colors={['${lsColor1}', '${lsColor2}', '${lsColor3}']}
+          backgroundColor="${lsCanvasBg}"
+          lines={${lsLines}}
+          layers={${lsLayers}}
+          twist={${lsTwist}}
+          thickness={${lsThickness}}
+          speed={${lsSpeed}}
+          spin={${lsSpin}}
+          warp={${lsWarp}}
+          streaks={${lsStreaks}}
+          glow={${lsGlow}}
+        />
+      </div>
+      ${
+        showDemoContent
+          ? `<div className="pointer-events-none relative z-10 text-white font-extrabold text-xl">
+        VibeUIJS
+      </div>`
+          : ''
+      }
+    </div>
+  )
+}`
+    }
+
+    if (activeBg === 'acid-squares') {
+      return `import { AcidSquares } from '@/components/ui/acid-squares'
+
+export default function AcidSquaresDemo() {
+  return (
+    <div
+      className="relative w-full h-[400px] flex items-center justify-center rounded-xl overflow-hidden border border-white/10"
+      style={{ backgroundColor: '${asCanvasBg}' }}
+    >
+      <div className="absolute inset-0 z-0">
+        <AcidSquares
+          colors={['${asColor1}', '${asColor2}', '${asColor3}']}
+          backgroundColor="${asCanvasBg}"
+          tileSize={${asTileSize}}
+          gap={${asGap}}
+          roundness={${asRoundness}}
+          bulge={${asBulge}}
+          rotation={${asRotation}}
+          gloss={${asGloss}}
+          waveScale={${asWaveScale}}
+          speed={${asSpeed}}
+        />
+      </div>
+      ${
+        showDemoContent
+          ? `<div className="pointer-events-none relative z-10 text-white font-extrabold text-xl">
+        VibeUIJS
+      </div>`
+          : ''
+      }
+    </div>
+  )
+}`
+    }
+
+    if (activeBg === 'antigravity') {
+      return `import { Antigravity } from '@/components/ui/antigravity'
+
+export default function AntigravityDemo() {
+  return (
+    <div
+      className="relative w-full h-[400px] flex items-center justify-center rounded-xl overflow-hidden border border-white/10"
+      style={{ backgroundColor: '${agCanvasBg}' }}
+    >
+      <div className="absolute inset-0 z-0">
+        <Antigravity
+          colors={['${agColor1}', '${agColor2}', '${agColor3}']}
+          count={${agCount}}
+          particleSize={${agParticleSize}}
+          particleShape="${agParticleShape}"
+          fieldMode="${agFieldMode}"
+          ringRadius={${agRingRadius}}
+          magnetRadius={${agMagnetRadius}}
+          fieldStrength={${agFieldStrength}}
+          waveSpeed={${agWaveSpeed}}
+          rotationSpeed={${agRotationSpeed}}
+        />
+      </div>
+      ${
+        showDemoContent
+          ? `<div className="pointer-events-none relative z-10 text-zinc-900 dark:text-white font-extrabold text-xl">
+        VibeUIJS
+      </div>`
+          : ''
+      }
+    </div>
+  )
+}`
+    }
+
+    if (activeBg === 'prismatic-burst') {
+      return `import { PrismaticBurst } from '@/components/ui/prismatic-burst'
+
+export default function PrismaticBurstDemo() {
+  return (
+    <div
+      className="relative w-full h-[400px] flex items-center justify-center rounded-xl overflow-hidden border border-white/10"
+      style={{ backgroundColor: '${pbCanvasBg}' }}
+    >
+      <div className="absolute inset-0 z-0">
+        <PrismaticBurst
+          colors={['${pbColor1}', '${pbColor2}', '${pbColor3}']}
+          backgroundColor="${pbCanvasBg}"
+          intensity={${pbIntensity}}
+          speed={${pbSpeed}}
+          rayCount={${pbRayCount}}
+          distort={${pbDistort}}
+        />
+      </div>
+      ${
+        showDemoContent
+          ? `<div className="pointer-events-none relative z-10 text-white font-extrabold text-xl">
+        VibeUIJS
+      </div>`
+          : ''
+      }
+    </div>
+  )
+}`
+    }
+
+    if (activeBg === 'aurora') {
+      return `import { Aurora } from '@/components/ui/aurora'
+
+export default function AuroraDemo() {
+  return (
+    <div
+      className="relative w-full h-[400px] flex items-center justify-center rounded-xl overflow-hidden border border-white/10"
+      style={{ backgroundColor: '${auCanvasBg}' }}
+    >
+      <div className="absolute inset-0 z-0">
+        <Aurora
+          colorStops={['${auStop1}', '${auStop2}', '${auStop3}']}
+          backgroundColor="${auCanvasBg}"
+          amplitude={${auAmplitude}}
+          blend={${auBlend}}
+          speed={${auSpeed}}
+        />
+      </div>
+      ${
+        showDemoContent
+          ? `<div className="pointer-events-none relative z-10 text-white font-extrabold text-xl">
+        VibeUIJS
+      </div>`
+          : ''
+      }
+    </div>
+  )
+}`
+    }
+
+    if (activeBg === 'galaxy') {
+      return `import { Galaxy } from '@/components/ui/galaxy'
+
+export default function GalaxyDemo() {
+  return (
+    <div
+      className="relative w-full h-[400px] flex items-center justify-center rounded-xl overflow-hidden border border-white/10"
+      style={{ backgroundColor: '${gxCanvasBg}' }}
+    >
+      <div className="absolute inset-0 z-0">
+        <Galaxy
+          backgroundColor="${gxCanvasBg}"
+          density={${gxDensity}}
+          speed={${gxSpeed}}
+          glowIntensity={${gxGlow}}
+          hueShift={${gxHue}}
+          saturation={${gxSaturation}}
+          twinkleIntensity={${gxTwinkle}}
+        />
+      </div>
+      ${
+        showDemoContent
+          ? `<div className="pointer-events-none relative z-10 text-white font-extrabold text-xl">
+        VibeUIJS
+      </div>`
+          : ''
+      }
+    </div>
+  )
+}`
+    }
+
+    if (activeBg === 'laser-flow') {
+      return `import { LaserFlow } from '@/components/ui/laser-flow'
+
+export default function LaserFlowDemo() {
+  return (
+    <div
+      className="relative w-full h-[400px] flex items-center justify-center rounded-xl overflow-hidden border border-white/10"
+      style={{ backgroundColor: '${laCanvasBg}' }}
+    >
+      <div className="absolute inset-0 z-0">
+        <LaserFlow
+          color="${laColor}"
+          backgroundColor="${laCanvasBg}"
+          horizontalBeamOffset={${laHoriz}}
+          verticalBeamOffset={${laVert}}
+          beamWidth={${laWidth}}
+          fogIntensity={${laFog}}
+          flowSpeed={${laSpeed}}
+        />
+      </div>
+      ${
+        showDemoContent
+          ? `<div className="pointer-events-none relative z-10 text-white font-extrabold text-xl">
+        VibeUIJS
+      </div>`
+          : ''
+      }
+    </div>
+  )
+}`
+    }
+
     return ''
   }, [
     activeBg,
@@ -730,6 +1182,73 @@ export default function LightfallDemo() {
     scScale,
     scRipple,
     scGlow,
+    lsCanvasBg,
+    lsColor1,
+    lsColor2,
+    lsColor3,
+    lsLines,
+    lsLayers,
+    lsTwist,
+    lsThickness,
+    lsSpeed,
+    lsSpin,
+    lsWarp,
+    lsStreaks,
+    lsGlow,
+    asCanvasBg,
+    asColor1,
+    asColor2,
+    asColor3,
+    asTileSize,
+    asGap,
+    asRoundness,
+    asBulge,
+    asRotation,
+    asGloss,
+    asWaveScale,
+    asSpeed,
+    agCanvasBg,
+    agColor1,
+    agColor2,
+    agColor3,
+    agCount,
+    agParticleSize,
+    agParticleShape,
+    agFieldMode,
+    agRingRadius,
+    agMagnetRadius,
+    agFieldStrength,
+    agWaveSpeed,
+    agRotationSpeed,
+    pbCanvasBg,
+    pbColor1,
+    pbColor2,
+    pbColor3,
+    pbIntensity,
+    pbSpeed,
+    pbRayCount,
+    pbDistort,
+    auCanvasBg,
+    auStop1,
+    auStop2,
+    auStop3,
+    auAmplitude,
+    auBlend,
+    auSpeed,
+    gxCanvasBg,
+    gxDensity,
+    gxSpeed,
+    gxGlow,
+    gxHue,
+    gxSaturation,
+    gxTwinkle,
+    laCanvasBg,
+    laColor,
+    laHoriz,
+    laVert,
+    laWidth,
+    laFog,
+    laSpeed,
   ])
 
   const copyToClipboard = () => {
@@ -1319,6 +1838,154 @@ export default function LightfallDemo() {
                   />
                 </div>
               )}
+
+              {activeBg === 'line-spiral' && (
+                <div className="space-y-2 pb-6">
+                  <ParameterCard label="Canvas BG">
+                    <ColorPicker value={lsCanvasBg} onChange={setLsCanvasBg} />
+                  </ParameterCard>
+                  <ParameterCard label="Color 1">
+                    <ColorPicker value={lsColor1} onChange={setLsColor1} />
+                  </ParameterCard>
+                  <ParameterCard label="Color 2">
+                    <ColorPicker value={lsColor2} onChange={setLsColor2} />
+                  </ParameterCard>
+                  <ParameterCard label="Color 3">
+                    <ColorPicker value={lsColor3} onChange={setLsColor3} />
+                  </ParameterCard>
+                  <StudioSlider label="Lines" min={4} max={32} step={1} value={lsLines} onChange={setLsLines} />
+                  <StudioSlider label="Layers" min={1} max={4} step={1} value={lsLayers} onChange={setLsLayers} />
+                  <StudioSlider label="Twist" min={0} max={6} step={0.1} value={lsTwist} onChange={setLsTwist} />
+                  <StudioSlider label="Thickness" min={0.2} max={3} step={0.1} value={lsThickness} onChange={setLsThickness} />
+                  <StudioSlider label="Speed" min={0.1} max={3} step={0.1} value={lsSpeed} onChange={setLsSpeed} />
+                  <StudioSlider label="Spin" min={-2} max={2} step={0.1} value={lsSpin} onChange={setLsSpin} />
+                  <StudioSlider label="Warp" min={0} max={1.5} step={0.05} value={lsWarp} onChange={setLsWarp} />
+                  <StudioSlider label="Streaks" min={0} max={1.5} step={0.05} value={lsStreaks} onChange={setLsStreaks} />
+                  <StudioSlider label="Glow" min={0} max={2.5} step={0.1} value={lsGlow} onChange={setLsGlow} />
+                </div>
+              )}
+
+              {activeBg === 'acid-squares' && (
+                <div className="space-y-2 pb-6">
+                  <ParameterCard label="Canvas BG">
+                    <ColorPicker value={asCanvasBg} onChange={setAsCanvasBg} />
+                  </ParameterCard>
+                  <ParameterCard label="Color 1">
+                    <ColorPicker value={asColor1} onChange={setAsColor1} />
+                  </ParameterCard>
+                  <ParameterCard label="Color 2">
+                    <ColorPicker value={asColor2} onChange={setAsColor2} />
+                  </ParameterCard>
+                  <ParameterCard label="Color 3">
+                    <ColorPicker value={asColor3} onChange={setAsColor3} />
+                  </ParameterCard>
+                  <StudioSlider label="Tile Size" min={18} max={96} step={2} value={asTileSize} onChange={setAsTileSize} />
+                  <StudioSlider label="Gap" min={0.02} max={0.45} step={0.02} value={asGap} onChange={setAsGap} />
+                  <StudioSlider label="Roundness" min={0} max={0.9} step={0.05} value={asRoundness} onChange={setAsRoundness} />
+                  <StudioSlider label="Bulge" min={0} max={2} step={0.05} value={asBulge} onChange={setAsBulge} />
+                  <StudioSlider label="Rotation" min={-45} max={45} step={1} value={asRotation} onChange={setAsRotation} />
+                  <StudioSlider label="Gloss" min={0.1} max={2.5} step={0.1} value={asGloss} onChange={setAsGloss} />
+                  <StudioSlider label="Wave Scale" min={0.3} max={3} step={0.1} value={asWaveScale} onChange={setAsWaveScale} />
+                  <StudioSlider label="Speed" min={0.1} max={2.5} step={0.05} value={asSpeed} onChange={setAsSpeed} />
+                </div>
+              )}
+
+              {activeBg === 'antigravity' && (
+                <div className="space-y-2 pb-6">
+                  <ParameterCard label="Canvas BG">
+                    <ColorPicker value={agCanvasBg} onChange={setAgCanvasBg} />
+                  </ParameterCard>
+                  <ParameterCard label="Color 1">
+                    <ColorPicker value={agColor1} onChange={setAgColor1} />
+                  </ParameterCard>
+                  <ParameterCard label="Color 2">
+                    <ColorPicker value={agColor2} onChange={setAgColor2} />
+                  </ParameterCard>
+                  <ParameterCard label="Color 3">
+                    <ColorPicker value={agColor3} onChange={setAgColor3} />
+                  </ParameterCard>
+                  <StudioSlider label="Count" min={100} max={1000} step={20} value={agCount} onChange={setAgCount} />
+                  <StudioSlider label="Size" min={1} max={5} step={0.1} value={agParticleSize} onChange={setAgParticleSize} />
+                  <StudioSlider label="Ring Radius" min={40} max={200} step={5} value={agRingRadius} onChange={setAgRingRadius} />
+                  <StudioSlider label="Magnet" min={80} max={320} step={10} value={agMagnetRadius} onChange={setAgMagnetRadius} />
+                  <StudioSlider label="Strength" min={0.2} max={2.5} step={0.1} value={agFieldStrength} onChange={setAgFieldStrength} />
+                  <StudioSlider label="Wave Speed" min={0} max={3} step={0.1} value={agWaveSpeed} onChange={setAgWaveSpeed} />
+                  <StudioSlider label="Rotation" min={-2} max={2} step={0.05} value={agRotationSpeed} onChange={setAgRotationSpeed} />
+                  <ParameterCard label="Field Mode">
+                    <ButtonGroup
+                      value={agFieldMode}
+                      onValueChange={(v) => v && setAgFieldMode(v as 'attract' | 'repel')}
+                      className="h-7 p-0.5 bg-zinc-100 dark:bg-zinc-950/60 border border-zinc-200 dark:border-white/5 rounded-lg [&_button]:!h-6 [&_button]:!text-[10px] [&_button]:!px-2.5 cursor-pointer"
+                    >
+                      <ButtonGroupItem value="attract">Attract</ButtonGroupItem>
+                      <ButtonGroupItem value="repel">Repel</ButtonGroupItem>
+                    </ButtonGroup>
+                  </ParameterCard>
+                  <ParameterCard label="Shape">
+                    <ButtonGroup
+                      value={agParticleShape}
+                      onValueChange={(v) =>
+                        v && setAgParticleShape(v as 'capsule' | 'sphere' | 'box' | 'tetrahedron')
+                      }
+                      className="h-7 p-0.5 bg-zinc-100 dark:bg-zinc-950/60 border border-zinc-200 dark:border-white/5 rounded-lg [&_button]:!h-6 [&_button]:!text-[10px] [&_button]:!px-2 cursor-pointer"
+                    >
+                      <ButtonGroupItem value="capsule">Cap</ButtonGroupItem>
+                      <ButtonGroupItem value="sphere">Dot</ButtonGroupItem>
+                      <ButtonGroupItem value="box">Box</ButtonGroupItem>
+                      <ButtonGroupItem value="tetrahedron">Tri</ButtonGroupItem>
+                    </ButtonGroup>
+                  </ParameterCard>
+                </div>
+              )}
+
+              {activeBg === 'prismatic-burst' && (
+                <div className="space-y-2 pb-6">
+                  <ParameterCard label="Canvas BG"><ColorPicker value={pbCanvasBg} onChange={setPbCanvasBg} /></ParameterCard>
+                  <ParameterCard label="Color 1"><ColorPicker value={pbColor1} onChange={setPbColor1} /></ParameterCard>
+                  <ParameterCard label="Color 2"><ColorPicker value={pbColor2} onChange={setPbColor2} /></ParameterCard>
+                  <ParameterCard label="Color 3"><ColorPicker value={pbColor3} onChange={setPbColor3} /></ParameterCard>
+                  <StudioSlider label="Intensity" min={0.4} max={2.5} step={0.05} value={pbIntensity} onChange={setPbIntensity} />
+                  <StudioSlider label="Speed" min={0.1} max={2.5} step={0.05} value={pbSpeed} onChange={setPbSpeed} />
+                  <StudioSlider label="Rays" min={3} max={20} step={1} value={pbRayCount} onChange={setPbRayCount} />
+                  <StudioSlider label="Distort" min={0} max={2} step={0.05} value={pbDistort} onChange={setPbDistort} />
+                </div>
+              )}
+
+              {activeBg === 'aurora' && (
+                <div className="space-y-2 pb-6">
+                  <ParameterCard label="Sky BG"><ColorPicker value={auCanvasBg} onChange={setAuCanvasBg} /></ParameterCard>
+                  <ParameterCard label="Stop 1"><ColorPicker value={auStop1} onChange={setAuStop1} /></ParameterCard>
+                  <ParameterCard label="Stop 2"><ColorPicker value={auStop2} onChange={setAuStop2} /></ParameterCard>
+                  <ParameterCard label="Stop 3"><ColorPicker value={auStop3} onChange={setAuStop3} /></ParameterCard>
+                  <StudioSlider label="Amplitude" min={0.2} max={2} step={0.05} value={auAmplitude} onChange={setAuAmplitude} />
+                  <StudioSlider label="Blend" min={0.1} max={1} step={0.05} value={auBlend} onChange={setAuBlend} />
+                  <StudioSlider label="Speed" min={0.1} max={2.5} step={0.05} value={auSpeed} onChange={setAuSpeed} />
+                </div>
+              )}
+
+              {activeBg === 'galaxy' && (
+                <div className="space-y-2 pb-6">
+                  <ParameterCard label="Space BG"><ColorPicker value={gxCanvasBg} onChange={setGxCanvasBg} /></ParameterCard>
+                  <StudioSlider label="Density" min={0.2} max={1.5} step={0.05} value={gxDensity} onChange={setGxDensity} />
+                  <StudioSlider label="Speed" min={0.1} max={2.5} step={0.05} value={gxSpeed} onChange={setGxSpeed} />
+                  <StudioSlider label="Glow" min={0.2} max={1.5} step={0.05} value={gxGlow} onChange={setGxGlow} />
+                  <StudioSlider label="Hue Shift" min={0} max={360} step={5} value={gxHue} onChange={setGxHue} />
+                  <StudioSlider label="Saturation" min={0} max={1} step={0.05} value={gxSaturation} onChange={setGxSaturation} />
+                  <StudioSlider label="Twinkle" min={0} max={1} step={0.05} value={gxTwinkle} onChange={setGxTwinkle} />
+                </div>
+              )}
+
+              {activeBg === 'laser-flow' && (
+                <div className="space-y-2 pb-6">
+                  <ParameterCard label="Canvas BG"><ColorPicker value={laCanvasBg} onChange={setLaCanvasBg} /></ParameterCard>
+                  <ParameterCard label="Beam Color"><ColorPicker value={laColor} onChange={setLaColor} /></ParameterCard>
+                  <StudioSlider label="Horiz Offset" min={-0.4} max={0.4} step={0.02} value={laHoriz} onChange={setLaHoriz} />
+                  <StudioSlider label="Vert Horizon" min={-0.4} max={0.3} step={0.02} value={laVert} onChange={setLaVert} />
+                  <StudioSlider label="Beam Width" min={0.3} max={2.2} step={0.05} value={laWidth} onChange={setLaWidth} />
+                  <StudioSlider label="Fog" min={0} max={1.8} step={0.05} value={laFog} onChange={setLaFog} />
+                  <StudioSlider label="Flow Speed" min={0.1} max={2.5} step={0.05} value={laSpeed} onChange={setLaSpeed} />
+                </div>
+              )}
             </div>
           </div>
 
@@ -1414,6 +2081,91 @@ export default function LightfallDemo() {
                 twinkle={lfTwinkle}
                 zoom={lfZoom}
                 backgroundGlow={lfBackgroundGlow}
+              />
+            )}
+            {activeBg === 'line-spiral' && (
+              <LineSpiral
+                colors={[lsColor1, lsColor2, lsColor3]}
+                backgroundColor={lsCanvasBg}
+                lines={lsLines}
+                layers={lsLayers}
+                twist={lsTwist}
+                thickness={lsThickness}
+                speed={lsSpeed}
+                spin={lsSpin}
+                warp={lsWarp}
+                streaks={lsStreaks}
+                glow={lsGlow}
+              />
+            )}
+            {activeBg === 'acid-squares' && (
+              <AcidSquares
+                colors={[asColor1, asColor2, asColor3]}
+                backgroundColor={asCanvasBg}
+                tileSize={asTileSize}
+                gap={asGap}
+                roundness={asRoundness}
+                bulge={asBulge}
+                rotation={asRotation}
+                gloss={asGloss}
+                waveScale={asWaveScale}
+                speed={asSpeed}
+              />
+            )}
+            {activeBg === 'antigravity' && (
+              <Antigravity
+                colors={[agColor1, agColor2, agColor3]}
+                count={agCount}
+                particleSize={agParticleSize}
+                particleShape={agParticleShape}
+                fieldMode={agFieldMode}
+                ringRadius={agRingRadius}
+                magnetRadius={agMagnetRadius}
+                fieldStrength={agFieldStrength}
+                waveSpeed={agWaveSpeed}
+                rotationSpeed={agRotationSpeed}
+                className="bg-transparent"
+              />
+            )}
+            {activeBg === 'prismatic-burst' && (
+              <PrismaticBurst
+                colors={[pbColor1, pbColor2, pbColor3]}
+                backgroundColor={pbCanvasBg}
+                intensity={pbIntensity}
+                speed={pbSpeed}
+                rayCount={pbRayCount}
+                distort={pbDistort}
+              />
+            )}
+            {activeBg === 'aurora' && (
+              <Aurora
+                colorStops={[auStop1, auStop2, auStop3]}
+                backgroundColor={auCanvasBg}
+                amplitude={auAmplitude}
+                blend={auBlend}
+                speed={auSpeed}
+              />
+            )}
+            {activeBg === 'galaxy' && (
+              <Galaxy
+                backgroundColor={gxCanvasBg}
+                density={gxDensity}
+                speed={gxSpeed}
+                glowIntensity={gxGlow}
+                hueShift={gxHue}
+                saturation={gxSaturation}
+                twinkleIntensity={gxTwinkle}
+              />
+            )}
+            {activeBg === 'laser-flow' && (
+              <LaserFlow
+                color={laColor}
+                backgroundColor={laCanvasBg}
+                horizontalBeamOffset={laHoriz}
+                verticalBeamOffset={laVert}
+                beamWidth={laWidth}
+                fogIntensity={laFog}
+                flowSpeed={laSpeed}
               />
             )}
           </div>

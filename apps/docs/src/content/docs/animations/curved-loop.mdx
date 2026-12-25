@@ -1,0 +1,151 @@
+# Curved Loop
+
+Interactive draggable marquee text that flows seamlessly along a customizable curved SVG path with VibeUIJS aesthetic presets.
+
+## Preview
+
+<ComponentPreview>
+  <CurvedLoopBasicDemo />
+
+```tsx
+import { CurvedLoop } from '@/components/ui/curved-loop'
+
+export default function CurvedLoopDemo() {
+  return (
+    <CurvedLoop
+      marqueeText="VibeUIJS Design System"
+      speed={1.6}
+      curveAmount={180}
+      interactive={true}
+    />
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="curved-loop" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <CurvedLoopPresetsDemo />
+
+```tsx
+import { CurvedLoop } from '@/components/ui/curved-loop'
+
+export default function CurvedLoopPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <div className="rounded-xl border border-border bg-card p-4 overflow-hidden">
+        <CurvedLoop variant="glass" marqueeText="VibeUIJS Glass" curveAmount={150} speed={1.2} />
+      </div>
+      <div className="rounded-xl border border-border bg-zinc-950 p-4 overflow-hidden">
+        <CurvedLoop variant="glow" marqueeText="VibeUIJS Glow" curveAmount={-140} speed={1.4} />
+      </div>
+      <div className="rounded-none border-2 border-foreground bg-background p-4 overflow-hidden">
+        <CurvedLoop variant="retro" marqueeText="VIBEUIJS RETRO" curveAmount={120} speed={1.5} />
+      </div>
+      <div className="rounded-none border border-emerald-500/50 bg-[#020c08] p-4 overflow-hidden">
+        <CurvedLoop variant="cyberpunk" marqueeText="VIBEUIJS_NET" curveAmount={-130} speed={1.8} />
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview vibeDeps="badge, button">
+  <CurvedLoopRealWorldDemo />
+
+```tsx
+'use client'
+
+import * as React from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { CurvedLoop } from '@/components/ui/curved-loop'
+
+export default function CurvedLoopInteractive() {
+  const [dir, setDir] = React.useState<'left' | 'right'>('left')
+  return (
+    <div className="flex w-full flex-col items-center justify-center gap-4 py-8 overflow-hidden">
+      <CurvedLoop
+        marqueeText="Drag to Steer • VibeUIJS Motion"
+        variant="glow"
+        curveAmount={dir === 'left' ? 190 : -190}
+        direction={dir}
+        speed={1.8}
+      />
+      <div className="flex items-center gap-3">
+        <Badge variant="glass">Interactive SVG Path</Badge>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => setDir((d) => (d === 'left' ? 'right' : 'left'))}
+        >
+          Flip Curve ({dir})
+        </Button>
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`CurvedLoop` measures a single phrase via `SVGTextElement.getComputedTextLength()`, repeats it seamlessly around a quadratic Bezier `<path>`, and advances `startOffset` on `requestAnimationFrame`. When `interactive` is enabled, pointer dragging scrubs the path directly and updates travel direction.
+
+## Props
+
+### CurvedLoop
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Selects the VibeUIJS typographic aesthetic preset."
+  />
+  <PropRow
+    prop="marqueeText"
+    type="string"
+    default="-"
+    description="Repeating text rendered along the curved SVG path."
+  />
+  <PropRow
+    prop="speed"
+    type="number"
+    default="1.6"
+    description="Base scroll velocity along the path."
+  />
+  <PropRow
+    prop="curveAmount"
+    type="number"
+    default="220"
+    description="Vertical bend of the quadratic curve (negative arches up, positive dips down)."
+  />
+  <PropRow
+    prop="direction"
+    type="'left' | 'right'"
+    default="'left'"
+    description="Initial loop travel direction."
+  />
+  <PropRow
+    prop="interactive"
+    type="boolean"
+    default="true"
+    description="Allows pointer dragging to scrub and reverse the loop direction."
+  />
+  <PropRow
+    prop="textClassName"
+    type="string"
+    default="-"
+    description="Extra utility classes applied to the SVG text elements."
+  />
+</PropsTable>
