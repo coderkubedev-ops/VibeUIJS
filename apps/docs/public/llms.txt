@@ -97,7 +97,7 @@
 - [Animated Shiny Text](https://vibeuijs.com/docs/animations/animated-shiny-text.md): `npx vibeuijs add animated-shiny-text`
 - [Aurora Text](https://vibeuijs.com/docs/animations/aurora-text.md): `npx vibeuijs add aurora-text`
 - [Blur Fade](https://vibeuijs.com/docs/animations/blur-fade.md): `npx vibeuijs add blur-fade`
-- [Border Beam](https://vibeuijs.com/docs/animations/border-beam.md): `npx vibeuijs add border-beam`
+- [Border Beam](https://vibeuijs.com/docs/components/border-beam.md): `npx vibeuijs add border-beam`
 - [Comic Text](https://vibeuijs.com/docs/animations/comic-text.md): `npx vibeuijs add comic-text`
 - [Dia Text Reveal](https://vibeuijs.com/docs/animations/dia-text-reveal.md): `npx vibeuijs add dia-text-reveal`
 - [Dock](https://vibeuijs.com/docs/animations/dock.md): `npx vibeuijs add dock`
@@ -105,8 +105,8 @@
 - [Kinetic Text](https://vibeuijs.com/docs/animations/kinetic-text.md): `npx vibeuijs add kinetic-text`
 - [Line Shadow Text](https://vibeuijs.com/docs/animations/line-shadow-text.md): `npx vibeuijs add line-shadow-text`
 - [Magic Card](https://vibeuijs.com/docs/animations/magic-card.md): `npx vibeuijs add magic-card`
-- [Marquee](https://vibeuijs.com/docs/animations/marquee.md): `npx vibeuijs add marquee`
-- [Message Scroller](https://vibeuijs.com/docs/animations/message-scroller.md): `npx vibeuijs add message-scroller`
+- [Marquee](https://vibeuijs.com/docs/components/marquee.md): `npx vibeuijs add marquee`
+- [Message Scroller](https://vibeuijs.com/docs/components/message-scroller.md): `npx vibeuijs add message-scroller`
 - [Morphing Text](https://vibeuijs.com/docs/animations/morphing-text.md): `npx vibeuijs add morphing-text`
 - [Number Ticker](https://vibeuijs.com/docs/animations/number-ticker.md): `npx vibeuijs add number-ticker`
 - [Orbiting Circles](https://vibeuijs.com/docs/animations/orbiting-circles.md): `npx vibeuijs add orbiting-circles`
@@ -118,7 +118,7 @@
 - [Terminal](https://vibeuijs.com/docs/animations/terminal.md): `npx vibeuijs add terminal`
 - [Text 3d Flip](https://vibeuijs.com/docs/animations/text-3d-flip.md): `npx vibeuijs add text-3d-flip`
 - [Text Animate](https://vibeuijs.com/docs/animations/text-animate.md): `npx vibeuijs add text-animate`
-- [Text Glitch](https://vibeuijs.com/docs/animations/text-glitch.md): `npx vibeuijs add text-glitch`
+- [Text Glitch](https://vibeuijs.com/docs/components/text-glitch.md): `npx vibeuijs add text-glitch`
 - [Text Reveal](https://vibeuijs.com/docs/animations/text-reveal.md): `npx vibeuijs add text-reveal`
 - [Typing Animation](https://vibeuijs.com/docs/animations/typing-animation.md): `npx vibeuijs add typing-animation`
 - [Video Text](https://vibeuijs.com/docs/animations/video-text.md): `npx vibeuijs add video-text`
@@ -138,7 +138,7 @@
 
 ### Application Blocks
 
-- [Dashboard 02](https://vibeuijs.com/blocks/dashboard-02): `npx vibeuijs add dashboard-02`
+- [Dashboard 02](https://vibeuijs.com/docs/blocks/dashboard-02): `npx vibeuijs add dashboard-02`
 - [Auth 01](https://vibeuijs.com/blocks/auth-01): `npx vibeuijs add auth-01`
 - [Chat 01](https://vibeuijs.com/blocks/chat-01): `npx vibeuijs add chat-01`
 - [Crypto Glass 01](https://vibeuijs.com/blocks/crypto-glass-01): `npx vibeuijs add crypto-glass-01`

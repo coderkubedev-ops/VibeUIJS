@@ -383,6 +383,32 @@ function buildRegistry() {
       '',
     ].join('\n')
 
+  const docsContentDir = path.resolve(
+    __dirname,
+    '../../../apps/docs/src/content/docs',
+  )
+  const blockPagesDir = path.resolve(
+    __dirname,
+    '../../../apps/docs/src/components/blocks',
+  )
+  const resolveDocUrl = (name: string, fallbackFolder: string) => {
+    for (const folder of ['components', 'animations', 'backgrounds']) {
+      if (fs.existsSync(path.join(docsContentDir, folder, `${name}.mdx`))) {
+        return `${baseUrl}/docs/${folder}/${name}.md`
+      }
+    }
+    return `${baseUrl}/docs/${fallbackFolder}/${name}.md`
+  }
+  const resolveBlockUrl = (name: string) => {
+    if (fs.existsSync(path.join(blockPagesDir, name, 'page.tsx'))) {
+      return `${baseUrl}/blocks/${name}`
+    }
+    if (fs.existsSync(path.join(docsContentDir, 'blocks', `${name}.mdx`))) {
+      return `${baseUrl}/docs/blocks/${name}`
+    }
+    return `${baseUrl}/blocks/${name}`
+  }
+
   const llmsTxt = [
     '# VibeUIJS',
     '',
@@ -403,25 +429,17 @@ function buildRegistry() {
     '',
     '## Components & Templates',
     '',
-    formatSection(
-      'UI Primitives',
-      byCategory('components'),
-      (n) => `${baseUrl}/docs/components/${n}.md`,
+    formatSection('UI Primitives', byCategory('components'), (n) =>
+      resolveDocUrl(n, 'components'),
     ),
-    formatSection(
-      'Motion & Text Animations',
-      byCategory('animations'),
-      (n) => `${baseUrl}/docs/animations/${n}.md`,
+    formatSection('Motion & Text Animations', byCategory('animations'), (n) =>
+      resolveDocUrl(n, 'animations'),
     ),
-    formatSection(
-      'WebGL Backgrounds',
-      byCategory('backgrounds'),
-      (n) => `${baseUrl}/docs/backgrounds/${n}.md`,
+    formatSection('WebGL Backgrounds', byCategory('backgrounds'), (n) =>
+      resolveDocUrl(n, 'backgrounds'),
     ),
-    formatSection(
-      'Application Blocks',
-      byCategory('blocks'),
-      (n) => `${baseUrl}/blocks/${n}`,
+    formatSection('Application Blocks', byCategory('blocks'), (n) =>
+      resolveBlockUrl(n),
     ),
   ].join('\n')
 
