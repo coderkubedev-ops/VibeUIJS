@@ -182,7 +182,7 @@ const jsonLd = {
       alternateName: 'VibeUIJS CLI',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Any',
-      softwareVersion: '0.2.2',
+      softwareVersion: '0.2.3',
       license: 'https://opensource.org/licenses/MIT',
       author: { '@id': `${SITE_URL}/#jenish-sabhadiya` },
       creator: { '@id': `${SITE_URL}/#jenish-sabhadiya` },
