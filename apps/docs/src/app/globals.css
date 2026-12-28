@@ -960,6 +960,18 @@
   display: none !important;
 }
 
+/* Subtle, theme-aware styling for Google Search Scroll-to-Text Fragment (#:~:text=...) */
+::target-text {
+  background-color: color-mix(in srgb, var(--primary) 16%, transparent);
+  color: var(--foreground);
+  border-radius: 3px;
+}
+
+.dark ::target-text {
+  background-color: color-mix(in srgb, var(--primary) 26%, transparent);
+  color: var(--foreground);
+}
+
 @property --border-angle {
   syntax: "<angle>";
   inherits: false;
