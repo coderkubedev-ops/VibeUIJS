@@ -944,7 +944,7 @@ export default config`
 
                 <div className="space-y-2 text-xs">
                   {[
-                    '92+ accessible components & templates',
+                    '130+ accessible components & templates',
                     'Zero runtime lock-in with clean Tailwind CSS',
                     'Built-in CLI for automated updates & doctor',
                     'Interactive background shader effects',

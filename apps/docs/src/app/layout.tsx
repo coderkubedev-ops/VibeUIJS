@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     template: '%s | VibeUIJS',
   },
   description:
-    'VibeUIJS offers 110+ accessible React & Next.js components, CLI presets, Motion animations, WebGL shaders, and application blocks built on Tailwind CSS v4.',
+    'VibeUIJS offers 130+ accessible React & Next.js components, CLI presets, Motion animations, WebGL shaders, and application blocks built on Tailwind CSS v4.',
   keywords: [
     'vibeuijs',
     'vibeuijs kit',
@@ -80,14 +80,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'VibeUIJS - The Modern React & Tailwind CSS Component Library',
     description:
-      'Build stunning web applications with 110+ accessible React and Next.js components, copy-paste CLI, Motion animations, WebGL background shaders, and full application blocks.',
+      'Build stunning web applications with 130+ accessible React and Next.js components, copy-paste CLI, Motion animations, WebGL background shaders, and full application blocks.',
     url: SITE_URL,
     siteName: 'VibeUIJS',
     locale: 'en_US',
     type: 'website',
     images: [
       {
-        url: `${SITE_URL}/api/og?title=VibeUIJS&category=Component%20Library&desc=110%2B%20Accessible%20React%20Components%2C%20Motion%20Animations%20%26%20WebGL%20Shaders`,
+        url: `${SITE_URL}/api/og?title=VibeUIJS&category=Component%20Library&desc=130%2B%20Accessible%20React%20Components%2C%20Motion%20Animations%20%26%20WebGL%20Shaders`,
         width: 1200,
         height: 630,
         alt: 'VibeUIJS - The Modern React & Tailwind CSS Component Library',
@@ -104,10 +104,10 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'VibeUIJS - The Modern React & Tailwind CSS Component Library',
     description:
-      '110+ production-ready themed React components, Motion animations, and WebGL backgrounds built on Radix UI and Tailwind CSS v4.',
+      '130+ production-ready themed React components, Motion animations, and WebGL backgrounds built on Radix UI and Tailwind CSS v4.',
     creator: '@vibeuijs',
     images: [
-      `${SITE_URL}/api/og?title=VibeUIJS&category=Component%20Library&desc=110%2B%20Accessible%20React%20Components%2C%20Motion%20Animations%20%26%20WebGL%20Shaders`,
+      `${SITE_URL}/api/og?title=VibeUIJS&category=Component%20Library&desc=130%2B%20Accessible%20React%20Components%2C%20Motion%20Animations%20%26%20WebGL%20Shaders`,
     ],
   },
   robots: {
@@ -144,7 +144,7 @@ const jsonLd = {
       name: 'VibeUIJS',
       alternateName: ['VibeUIJS Kit', 'vibeuijs', 'VibeUIJS React', 'Vibe UI', 'vibeui'],
       description:
-        'A premium, production-ready React component library with 110+ themed components, animations, WebGL shaders, and full application blocks.',
+        'A premium, production-ready React component library with 130+ themed components, animations, WebGL shaders, and full application blocks.',
       publisher: { '@id': `${SITE_URL}/#organization` },
     },
     {
@@ -192,7 +192,7 @@ const jsonLd = {
         priceCurrency: 'USD',
       },
       description:
-        'Premium React & Next.js component library with 110+ themed, accessible components, Motion animations, and WebGL shaders for modern web applications.',
+        'Premium React & Next.js component library with 130+ themed, accessible components, Motion animations, and WebGL shaders for modern web applications.',
     },
   ],
 }

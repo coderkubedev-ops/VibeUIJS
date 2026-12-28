@@ -149,7 +149,7 @@ export function SafariBasicDemo() {
           <div className="flex items-center justify-between">
             <Badge variant="glow">VibeUIJS v2.4</Badge>
             <span className="text-xs font-mono text-muted-foreground">
-              120+ primitives ready
+              130+ primitives ready
             </span>
           </div>
           <div className="space-y-2 max-w-md">

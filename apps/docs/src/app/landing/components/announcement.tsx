@@ -14,8 +14,8 @@ export function Announcement() {
     >
       <Link href="/docs/introduction" className="inline-flex items-center gap-1.5 max-w-full truncate">
         <span className="truncate">
-          <span className="sm:hidden">VibeUIJS • 110+ Components & Blocks</span>
-          <span className="hidden sm:inline">Introducing VibeUIJS • 110+ Components & Blocks</span>
+          <span className="sm:hidden">VibeUIJS • 130+ Components & Blocks</span>
+          <span className="hidden sm:inline">Introducing VibeUIJS • 130+ Components & Blocks</span>
         </span>
         <ArrowRight className="size-3.5 shrink-0" />
       </Link>

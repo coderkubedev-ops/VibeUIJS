@@ -17,7 +17,7 @@
 
 ---
 
-**VibeUIJS** is a professional collection of **119 curated React & Next.js items** built on top of **Radix UI** primitives, **Tailwind CSS (v3 & v4)**, and **Motion**. It provides copy-and-paste components, interactive animations, WebGL & canvas backgrounds, and full application blocks with native support for multiple design styles.
+**VibeUIJS** is a professional collection of **135 curated React & Next.js items** built on top of **Radix UI** primitives, **Tailwind CSS (v3 & v4)**, and **Motion**. It provides copy-and-paste components, interactive animations, WebGL & canvas backgrounds, and full application blocks with native support for multiple design styles.
 
 > [!NOTE]
 > **How VibeUIJS Works:** VibeUIJS is a **copy-and-paste component system** (like shadcn/ui). Use the official CLI: `npx vibeuijs init` and `npx vibeuijs add <component>` (or install `@vibeuijs/ui`) to add components directly into your project with 100% code ownership.

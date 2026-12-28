@@ -3193,7 +3193,14 @@ export default async function DocsPage({ params }: PageProps) {
                   )}
                 >
                   <MDXRemote
-                    source={fileContent}
+                    source={
+                      isComponentPage
+                        ? fileContent.replace(
+                            /^\s*#\s+[^\r\n]+\r?\n(?:\s*\r?\n)?(?:(?![#<`])\S[^\r\n]*(?:\r?\n(?![#<`])\S[^\r\n]*)*\r?\n)?/,
+                            '',
+                          )
+                        : fileContent
+                    }
                     components={{
                       ...mdxComponents,
                       ComponentPreview: (

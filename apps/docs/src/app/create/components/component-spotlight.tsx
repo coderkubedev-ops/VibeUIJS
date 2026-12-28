@@ -407,7 +407,7 @@ export function ComponentSpotlight({
             <AnimatedList delay={900}>
               {[
                 { title: 'Preset exported', desc: 'CLI command copied cleanly' },
-                { title: 'Registry validated', desc: 'All 100+ items resolved' },
+                { title: 'Registry validated', desc: 'All 135 items resolved' },
                 { title: 'Theme updated', desc: `Applied ${variant} tokens` },
               ].map((item, i) => (
                 <Card key={i} variant={variant} className="p-3">

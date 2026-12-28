@@ -182,7 +182,7 @@ export async function GET(request: NextRequest) {
                   color: '#c084fc',
                 }}
               >
-                110+ Components & Blocks
+                130+ Components & Blocks
               </div>
               <div
                 style={{

@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'VibeUIJS - The Modern React & Tailwind CSS Component Library',
     short_name: 'VibeUIJS',
     description:
-      'VibeUIJS offers 110+ accessible React & Next.js components, CLI presets, Motion animations, WebGL shaders, and application blocks built on Tailwind CSS v4.',
+      'VibeUIJS offers 130+ accessible React & Next.js components, CLI presets, Motion animations, WebGL shaders, and application blocks built on Tailwind CSS v4.',
     start_url: '/',
     display: 'standalone',
     background_color: '#09090b',

@@ -182,7 +182,7 @@ const FEATURE_MATRIX: { category: string; rows: MatrixRow[] }[] = [
     rows: [
       {
         feature: 'Full Component Primitives',
-        tooltip: 'Access to the complete library of 90+ accessible Radix-based components.',
+        tooltip: 'Access to the complete library of 130+ accessible Radix-based components.',
         starter: true,
         pro: true,
         enterprise: true,

@@ -11,13 +11,13 @@
 
 <br/>
 
-**[📖 VibeUIJS Documentation](https://vibeuijs.com/)** · **[🧩 110+ Components & Blocks](https://vibeuijs.com/docs/components)** · **[🎨 VibeUIJS Studio](https://vibeuijs.com/studio)**
+**[📖 VibeUIJS Documentation](https://vibeuijs.com/)** · **[🧩 130+ Components & Blocks](https://vibeuijs.com/docs/components)** · **[🎨 VibeUIJS Studio](https://vibeuijs.com/studio)**
 
 </div>
 
 ---
 
-`@vibeuijs/ui` is the official package distribution of VibeUIJS. It contains **110+ beautiful, highly accessible React components, animations, WebGL background shaders, and blocks** built with **React 19**, **Radix UI**, and **Tailwind CSS v4**, featuring custom styling variants (`glass`, `glow`, `retro`, `cyberpunk`).
+`@vibeuijs/ui` is the official package distribution of VibeUIJS. It contains **130+ beautiful, highly accessible React components, animations, WebGL background shaders, and blocks** built with **React 19**, **Radix UI**, and **Tailwind CSS v4**, featuring custom styling variants (`glass`, `glow`, `retro`, `cyberpunk`).
 
 ## ⚙️ Installation
 
