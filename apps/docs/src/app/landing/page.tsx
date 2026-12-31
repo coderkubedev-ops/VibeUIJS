@@ -2,22 +2,19 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Layers } from 'lucide-react'
 import { Header } from '../../components/header'
 import { Footer } from '../../components/footer'
-import { Button } from '@vibeuijs/ui'
 import { Announcement } from './components/announcement'
-import {
-  PageActions,
-  PageHeader,
-  PageHeaderDescription,
-  PageHeaderHeading,
-} from './components/page-header'
+import { HeroRibbon } from './components/hero-ribbon'
+import { HeroComponentSearch } from './components/hero-search'
 import { CardsDemo } from './components/cards-demo'
-
-const title = 'Modern React components with curated vibes'
-const description =
-  'VibeUIJS provides 130+ accessible, copy-paste React components, motion effects, and application blocks with Glass, Glow, Retro, and Cyberpunk presets.'
+import { PlatformStats } from './components/platform-stats'
+import { BrowseByTags } from './components/browse-by-tags'
+import { BrowseByCategories } from './components/browse-by-categories'
+import { DeveloperExperience } from './components/developer-experience'
+import { WhyVibeuijs } from './components/why-vibeuijs'
+import { FaqSection } from './components/faq-section'
 
 export default function LandingPage() {
   React.useEffect(() => {
@@ -27,46 +24,78 @@ export default function LandingPage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col relative overflow-x-hidden">
-      {/* 🔮 Liquid Glass Ambient Refraction Blobs */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="liquid-glass-blob absolute top-[3%] left-[-10%] sm:left-[-5%] h-[280px] w-[280px] sm:h-[500px] sm:w-[500px] rounded-full bg-sky-400/25 blur-[70px] sm:blur-[120px] dark:bg-sky-600/15 animate-blob-1" />
-        <div className="liquid-glass-blob absolute top-[20%] right-[-12%] sm:right-[-10%] h-[320px] w-[320px] sm:h-[600px] sm:w-[600px] rounded-full bg-blue-500/20 blur-[80px] sm:blur-[130px] dark:bg-blue-600/15 animate-blob-2" />
-        <div className="liquid-glass-blob absolute bottom-[25%] left-[2%] sm:left-[10%] h-[300px] w-[300px] sm:h-[550px] sm:w-[550px] rounded-full bg-pink-500/15 blur-[70px] sm:blur-[120px] dark:bg-pink-600/10 animate-blob-3" />
-        <div className="liquid-glass-blob absolute bottom-[5%] right-[2%] sm:right-[10%] h-[260px] w-[260px] sm:h-[450px] sm:w-[450px] rounded-full bg-indigo-500/20 blur-[70px] sm:blur-[110px] dark:bg-indigo-600/10 animate-blob-1" />
-      </div>
-
-      {/* Navigation Header */}
+    <div className="min-h-screen bg-[#050505] text-[#F5F5F5] flex flex-col relative overflow-x-clip">
+      {/* Floating Capsule Navigation */}
       <Header />
 
       {/* Main Content Area */}
       <main className="flex flex-1 flex-col">
-        {/* Section 1: Hero PageHeader & Announcement */}
-        <PageHeader>
-          <Announcement />
-          <PageHeaderHeading className="max-w-4xl">{title}</PageHeaderHeading>
-          <PageHeaderDescription>{description}</PageHeaderDescription>
-          <PageActions>
-            <Button asChild size="sm" className="h-10 sm:h-9 w-full sm:w-auto rounded-lg px-5 font-semibold text-xs sm:text-sm shadow-sm">
-              <Link href="/docs/introduction" className="flex items-center justify-center gap-1.5">
-                <span>Get Started</span>
-                <ArrowRight className="size-3.5" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="sm" className="h-10 sm:h-9 w-full sm:w-auto rounded-lg px-5 font-semibold text-xs sm:text-sm">
-              <Link href="/blocks" className="flex items-center justify-center">
-                <span>Browse Blocks</span>
-              </Link>
-            </Button>
-          </PageActions>
-        </PageHeader>
+        {/* Hero Banner with Iridescent Flowing Liquid-Glass Ribbon */}
+        <section
+          aria-label="Hero"
+          className="relative -mt-[76px] pt-[152px] sm:pt-[172px] lg:pt-[192px] pb-24 sm:pb-32 border-b border-white/[0.07] bg-[#050505] overflow-hidden"
+        >
+          <HeroRibbon />
 
-        {/* Section 2: Mobile Dashboard Preview & Desktop Cards Showcase */}
-        <div className="mx-auto w-full flex-grow p-0">
-          <div className="mx-auto w-full overflow-x-clip">
-            <CardsDemo />
+          <div className="relative z-10 mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+            <Announcement />
+
+            <h1 className="mt-7 max-w-4xl text-4xl sm:text-6xl lg:text-[4.5rem] font-extrabold tracking-[-0.035em] text-[#F5F5F5] leading-[1.05] text-balance">
+              Build Better Interfaces.{' '}
+              <span className="block sm:inline">Faster with React.</span>
+            </h1>
+
+            <p className="mt-6 max-w-xl text-base sm:text-lg text-[#A1A1AA] leading-relaxed text-balance">
+              Beautifully crafted components. Powerful UI blocks. Faster
+              development.
+            </p>
+
+            <div className="mt-8 w-full">
+              <HeroComponentSearch />
+            </div>
+
+            <div className="mt-8 flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center gap-3.5">
+              <Link
+                href="/docs/components/accordion"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#F5F5F5] px-6 text-sm font-semibold text-[#050505] hover:bg-white shadow-sm transition-all duration-200"
+              >
+                <span>Explore Components</span>
+                <ArrowRight className="size-4" />
+              </Link>
+
+              <Link
+                href="/blocks"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.05] px-6 text-sm font-semibold text-[#F5F5F5] backdrop-blur-md hover:bg-white/[0.1] hover:border-white/[0.22] transition-all duration-200"
+              >
+                <Layers className="size-4 text-[#A1A1AA]" />
+                <span>Browse UI Blocks</span>
+              </Link>
+            </div>
           </div>
+        </section>
+
+        {/* Remaining Homepage Sections (Unmodified) */}
+        <div className="mx-auto w-full flex-grow">
+          <CardsDemo />
         </div>
+
+        {/* Platform Statistics */}
+        <PlatformStats />
+
+        {/* Browse by Tags */}
+        <BrowseByTags />
+
+        {/* Browse by Categories */}
+        <BrowseByCategories />
+
+        {/* Developer Experience */}
+        <DeveloperExperience />
+
+        {/* Why Vibeuijs */}
+        <WhyVibeuijs />
+
+        {/* FAQ */}
+        <FaqSection />
       </main>
 
       {/* Site Footer */}

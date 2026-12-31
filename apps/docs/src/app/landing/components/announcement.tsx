@@ -3,22 +3,21 @@
 import React from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { Badge } from '@vibeuijs/ui'
 
 export function Announcement() {
   return (
-    <Badge
-      asChild
-      variant="secondary"
-      className="cursor-pointer bg-muted/80 hover:bg-muted text-foreground border border-border/50 px-3 py-1 text-xs font-medium inline-flex items-center gap-1.5 transition-all max-w-[92vw] sm:max-w-none shadow-xs"
+    <Link
+      href="/docs/introduction"
+      className="group inline-flex items-center gap-2.5 rounded-full border border-white/[0.1] bg-white/[0.04] px-4 py-1.5 text-xs font-medium text-[#D4D4D8] backdrop-blur-md hover:border-violet-400/40 hover:bg-white/[0.07] hover:text-white transition-all duration-200 max-w-[92vw]"
     >
-      <Link href="/docs/introduction" className="inline-flex items-center gap-1.5 max-w-full truncate">
-        <span className="truncate">
-          <span className="sm:hidden">VibeUIJS • 130+ Components & Blocks</span>
-          <span className="hidden sm:inline">Introducing VibeUIJS • 130+ Components & Blocks</span>
-        </span>
-        <ArrowRight className="size-3.5 shrink-0" />
-      </Link>
-    </Badge>
+      <span
+        className="size-1.5 rounded-full bg-violet-400 shrink-0"
+        aria-hidden="true"
+      />
+      <span className="truncate">
+        Introducing Vibeuijs – 110+ Components &amp; Blocks
+      </span>
+      <ArrowRight className="size-3.5 shrink-0 text-[#A1A1AA] group-hover:translate-x-0.5 group-hover:text-violet-300 transition-all duration-200" />
+    </Link>
   )
 }

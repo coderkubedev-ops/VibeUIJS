@@ -5,14 +5,14 @@ import { useRouter } from 'next/navigation'
 import { Search, FileText, Component, ArrowRight, Layers } from 'lucide-react'
 import { Dialog, DialogContent, DialogTrigger } from '@vibeuijs/ui'
 
-interface SearchItem {
+export interface SearchItem {
   title: string
   subtitle?: string
   category: 'Documentation' | 'Components' | 'Blocks'
   href: string
 }
 
-const SEARCH_ITEMS: SearchItem[] = [
+export const SEARCH_ITEMS: SearchItem[] = [
   {
     title: 'Introduction',
     category: 'Documentation',
@@ -1337,16 +1337,16 @@ export function SearchDialog() {
       <DialogTrigger asChild>
         <button
           type="button"
-          className="hidden sm:flex items-center gap-2 h-9 w-64 rounded-lg border border-input bg-background/50 px-3 text-sm text-muted-foreground hover:bg-muted/50 hover:text-foreground transition-all duration-200 cursor-pointer"
+          className="hidden sm:flex items-center gap-2 h-8 w-52 lg:w-60 rounded-md border border-border bg-card/80 px-2.5 text-sm text-muted-foreground hover:border-foreground/25 hover:bg-card hover:text-foreground transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-violet-500"
         >
           <Search
-            className="h-4 w-4 shrink-0 text-muted-foreground/75"
+            className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
             aria-hidden="true"
           />
           <span className="flex-1 text-left text-xs text-muted-foreground whitespace-nowrap truncate">
-            Search documentation...
+            Search docs...
           </span>
-          <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-0.5 rounded border bg-muted px-1.5 font-mono text-[9px] font-medium text-muted-foreground opacity-100 shadow-sm">
+          <kbd className="pointer-events-none inline-flex h-4.5 select-none items-center gap-0.5 rounded border border-border bg-background px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
             <span>⌘</span>K
           </kbd>
         </button>

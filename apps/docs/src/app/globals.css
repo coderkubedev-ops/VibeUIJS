@@ -479,47 +479,47 @@
   }
 
   .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.745 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    --background: #0a0a0a;
+    --foreground: #f5f5f5;
+    --card: #141414;
+    --card-foreground: #f5f5f5;
+    --popover: #141414;
+    --popover-foreground: #f5f5f5;
+    --primary: #f5f5f5;
+    --primary-foreground: #0a0a0a;
+    --secondary: #1c1c1c;
+    --secondary-foreground: #f5f5f5;
+    --muted: #1a1a1a;
+    --muted-foreground: #999999;
+    --accent: #1f1f1f;
+    --accent-foreground: #f5f5f5;
     --destructive: oklch(0.60 0.22 27);
-    --destructive-foreground: oklch(0.985 0 0);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
+    --destructive-foreground: #f5f5f5;
+    --border: #262626;
+    --input: #262626;
+    --ring: #8b5cf6;
 
-    --chart-1: oklch(0.985 0 0);
-    --chart-2: oklch(0.708 0 0);
-    --chart-3: oklch(0.556 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.205 0 0);
+    --chart-1: #8b5cf6;
+    --chart-2: #a78bfa;
+    --chart-3: #737373;
+    --chart-4: #404040;
+    --chart-5: #262626;
 
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.439 0 0);
+    --sidebar: #111111;
+    --sidebar-foreground: #f5f5f5;
+    --sidebar-primary: #8b5cf6;
+    --sidebar-primary-foreground: #f5f5f5;
+    --sidebar-accent: #1c1c1c;
+    --sidebar-accent-foreground: #f5f5f5;
+    --sidebar-border: #262626;
+    --sidebar-ring: #8b5cf6;
 
-    --surface: oklch(0.2 0 0);
-    --surface-foreground: oklch(0.708 0 0);
-    --code: oklch(0.2 0 0);
-    --code-foreground: oklch(0.708 0 0);
-    --spin-color-1: #a78bfa;
-    --spin-color-2: #22d3ee;
+    --surface: #141414;
+    --surface-foreground: #999999;
+    --code: #141414;
+    --code-foreground: #f5f5f5;
+    --spin-color-1: #8b5cf6;
+    --spin-color-2: #a78bfa;
   }
 
   /* ==========================================================================
@@ -1437,6 +1437,84 @@ div[data-slot="chart"] {
 
 .animate-blob-3 {
   animation: float-blob-3 28s infinite ease-in-out;
+}
+
+/* Hero gradient line art animations */
+@keyframes hero-line-drift {
+  0% {
+    stroke-dashoffset: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    stroke-dashoffset: -120;
+    transform: translate3d(0, -6px, 0);
+  }
+  100% {
+    stroke-dashoffset: -240;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-line-drift-reverse {
+  0% {
+    stroke-dashoffset: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    stroke-dashoffset: 110;
+    transform: translate3d(0, 5px, 0);
+  }
+  100% {
+    stroke-dashoffset: 220;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-float-subtle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.animate-hero-line {
+  animation: hero-line-drift 22s linear infinite;
+}
+
+.animate-hero-line-reverse {
+  animation: hero-line-drift-reverse 26s linear infinite;
+}
+
+.animate-hero-float {
+  animation: hero-float-subtle 14s ease-in-out infinite;
+}
+
+@keyframes hero-ribbon-float {
+  0%,
+  100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-0.6%, -0.8%, 0);
+  }
+}
+
+.animate-hero-ribbon {
+  animation: hero-ribbon-float 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-line,
+  .animate-hero-line-reverse,
+  .animate-hero-float,
+  .animate-hero-ribbon {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
 /* Ensure Radix UI dialog/select unmount edge cases never leave the document unclickable */
