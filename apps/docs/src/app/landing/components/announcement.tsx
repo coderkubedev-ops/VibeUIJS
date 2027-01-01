@@ -15,7 +15,7 @@ export function Announcement() {
         aria-hidden="true"
       />
       <span className="truncate">
-        Introducing Vibeuijs – 110+ Components &amp; Blocks
+        Introducing VibeUIJS – 130+ Components &amp; Blocks
       </span>
       <ArrowRight className="size-3.5 shrink-0 text-[#A1A1AA] group-hover:translate-x-0.5 group-hover:text-violet-300 transition-all duration-200" />
     </Link>

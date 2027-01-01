@@ -16,7 +16,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'what-is-vibeuijs',
     question: 'What is Vibeuijs?',
     answer:
-      'Vibeuijs is a collection of 110+ accessible React and Next.js components, Motion animations, WebGL background shaders, and full application blocks built on Radix UI primitives and Tailwind CSS.',
+      'VibeUIJS is a collection of 130+ accessible React and Next.js components, Motion animations, WebGL background shaders, and full application blocks built on Radix UI primitives and Tailwind CSS.',
   },
   {
     id: 'built-for-react',

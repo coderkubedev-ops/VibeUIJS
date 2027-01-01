@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Lock } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { cn } from '../../../lib/utils'
 import { docsConfig } from '../../../config/docs'
 import {
@@ -97,11 +97,9 @@ function ShowcaseTile({
 export function CardsDemo({
   embedded = false,
   hideFeatured = false,
-  isAuthenticated = false,
 }: {
   embedded?: boolean
   hideFeatured?: boolean
-  isAuthenticated?: boolean
 }) {
   const publicGrid = (
     <div
@@ -305,51 +303,8 @@ export function CardsDemo({
       {/* Curated Asymmetric 3-Column Showcase */}
       {publicGrid}
 
-      {/* Locked Component Preview (Logged-out) or Full Collection (Authenticated) */}
-      {isAuthenticated ? (
-        <div className="mt-5">{extendedGrid}</div>
-      ) : (
-        <div className="relative mt-5 max-h-[360px] sm:max-h-[400px] overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none select-none opacity-65"
-          >
-            {extendedGrid}
-          </div>
-
-          {/* Dark Gradient Overlay */}
-          <div
-            className="absolute inset-0 z-10 flex flex-col items-center justify-end pb-10 sm:pb-14 px-4 text-center backdrop-blur-[3px]"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(8,8,8,0.12) 0%, rgba(8,8,8,0.78) 42%, #080808 88%)',
-            }}
-          >
-            <div className="max-w-md flex flex-col items-center">
-              <div className="mb-4 flex size-11 items-center justify-center rounded-full border border-[#292929] bg-[#141414] text-violet-400 shadow-lg">
-                <Lock className="size-4.5" aria-hidden="true" />
-              </div>
-
-              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#F5F5F5]">
-                Unlock the Complete Library
-              </h3>
-
-              <p className="mt-2 text-sm text-[#999999] leading-relaxed">
-                Sign in to explore all components, discover more UI patterns and
-                access the complete collection.
-              </p>
-
-              <Link
-                href="/blocks/auth-01"
-                className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#F5F5F5] px-6 text-sm font-semibold text-[#080808] hover:bg-white shadow-lg transition-all duration-150"
-              >
-                <span>Sign in to Unlock All</span>
-                <ArrowRight className="size-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Full Extended Collection */}
+      <div className="mt-5">{extendedGrid}</div>
     </section>
   )
 }

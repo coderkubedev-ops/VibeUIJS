@@ -3,37 +3,37 @@ import LandingPage from './landing/page'
 
 export const metadata: Metadata = {
   title:
-    'Vibeuijs - The Modern React & Tailwind CSS Component Library (110+ Components)',
+    'VibeUIJS - The Modern React & Tailwind CSS Component Library (130+ Components)',
   description:
-    'Build stunning interfaces with 110+ accessible React and Next.js components, copy-paste CLI, Motion animations, WebGL background shaders, and full application blocks.',
+    'Build stunning interfaces with 130+ accessible React and Next.js components, copy-paste CLI, Motion animations, WebGL background shaders, and full application blocks.',
   alternates: {
     canonical: 'https://vibeuijs.com',
   },
   openGraph: {
     title:
-      'Vibeuijs - The Modern React & Tailwind CSS Component Library (110+ Components)',
+      'VibeUIJS - The Modern React & Tailwind CSS Component Library (130+ Components)',
     description:
-      'Build stunning interfaces with 110+ accessible React and Next.js components, copy-paste CLI, Motion animations, WebGL background shaders, and full application blocks.',
+      'Build stunning interfaces with 130+ accessible React and Next.js components, copy-paste CLI, Motion animations, WebGL background shaders, and full application blocks.',
     url: 'https://vibeuijs.com',
-    siteName: 'Vibeuijs',
+    siteName: 'VibeUIJS',
     type: 'website',
     images: [
       {
-        url: 'https://vibeuijs.com/api/og?title=Vibeuijs&category=Component%20Library&desc=110%2B%20Accessible%20React%20Components%2C%20Motion%20Animations%20%26%20WebGL%20Shaders',
+        url: 'https://vibeuijs.com/api/og?title=VibeUIJS&category=Component%20Library&desc=130%2B%20Accessible%20React%20Components%2C%20Motion%20Animations%20%26%20WebGL%20Shaders',
         width: 1200,
         height: 630,
-        alt: 'Vibeuijs - The Modern React & Tailwind CSS Component Library',
+        alt: 'VibeUIJS - The Modern React & Tailwind CSS Component Library',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
     title:
-      'Vibeuijs - The Modern React & Tailwind CSS Component Library (110+ Components)',
+      'VibeUIJS - The Modern React & Tailwind CSS Component Library (130+ Components)',
     description:
-      'Build stunning interfaces with 110+ accessible React and Next.js components, copy-paste CLI, Motion animations, WebGL background shaders, and full application blocks.',
+      'Build stunning interfaces with 130+ accessible React and Next.js components, copy-paste CLI, Motion animations, WebGL background shaders, and full application blocks.',
     images: [
-      'https://vibeuijs.com/api/og?title=VibeUIJS&category=Component%20Library&desc=110%2B%20Accessible%20React%20Components%2C%20Motion%20Animations%20%26%20WebGL%20Shaders',
+      'https://vibeuijs.com/api/og?title=VibeUIJS&category=Component%20Library&desc=130%2B%20Accessible%20React%20Components%2C%20Motion%20Animations%20%26%20WebGL%20Shaders',
     ],
   },
 }
