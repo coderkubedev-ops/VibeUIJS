@@ -122,9 +122,11 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google:
+    google: [
       process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
-      'fp6o82sGO1t1dyt13kAfQVNrfZr05iMoJ-6yABHI_B8',
+        'fp6o82sGO1t1dyt13kAfQVNrfZr05iMoJ-6yABHI_B8',
+      'U3ENIy089rZITPiMywmzVrzC6QQzCgJE799n8XcuHbk',
+    ],
   },
   other: {
     'mobile-web-app-capable': 'yes',
@@ -210,6 +212,19 @@ export default function RootLayout({
       className={`${fontSans.variable} ${fontMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NRR3HZBF"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
+      </head>
       <body
         className="min-h-screen bg-background font-sans antialiased"
         suppressHydrationWarning
